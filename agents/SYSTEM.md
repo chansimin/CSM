@@ -17,7 +17,7 @@ Managed by **Punch** (Chief of Staff). Coach runs continuous improvement.
 | Coach (in Punch) | Final-version diff (script) · Attribution · Proposals · Ledger | v0.1 |
 
 ## Themes doc flow
-Punch → Keeper → Scout → Strategist → **Gate 1** → Auditor → Boss → Auditor (script) → Producer → **Gate 2** → Coach. Visualiser only on request.
+Punch → Keeper → Scout → Strategist → Auditor → Boss → Auditor (script) → Producer → **Gate 2** → Coach. Visualiser only on request. **No micro approvals:** agents apply their leans; the user edits the final product (Gate 2) and Coach learns from the diff.
 
 ## Token rules
 1. Delta mode whenever a previous version exists.

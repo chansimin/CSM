@@ -19,9 +19,12 @@ Asks the scoping questions up front, as plain-text sentence choices with codes (
 - **Length and deadline.**
 If the user skips a choice, make the most sensible call and say which.
 
+### Standing rule: no micro approvals (user, 13 Dec 2026)
+Do not ask the user to approve intermediate items (themes, wording options, single edits, source uses). Apply the agents' leans, finish the deliverable and hand over the **final product**; the user adjusts that, and Coach learns from the diff. Gate 1 is off by default. Ask only when something cannot be decided without the user (missing internal data, a confidentiality call, a new house view). State the calls made in one short list with the deliverable.
+
 ### 2. Dispatcher
 Runs the agents in the agreed order and hands each a clean brief:
-- Themes doc / outlook (user pick R1A): Scout (evidence cards, by theme) → Keeper (metrics) → Strategist (theme skeleton) → **Gate 1: user approves headlines** → Auditor (selected, load-bearing claims; claims register) → Boss → Auditor (fact diff by script) → Producer (stored template: `build_themes_table.py`) → **Gate 2: user approves final** → Coach.
+- Themes doc / outlook (user pick R1A): Scout (evidence cards, by theme) → Keeper (metrics) → Strategist (theme skeleton) → (Gate 1 off by default: Strategist's leans apply) → Auditor (selected, load-bearing claims; claims register) → Boss → Auditor (fact diff by script) → Producer (stored template: `build_themes_table.py`) → **Gate 2: user approves final** → Coach.
 - Company primer: Scout (incl. Filings & IR) → Profiler → Strategist (primer mode: takeaways, nuances) → **Gate 1** → Auditor → Boss (primer mode) → Visualiser (if the layout has room) → Auditor (fact diff) → Producer → **Gate 2** → Coach.
 - **Audience is set at scope** (exec / board / external) and passed to every agent, so citations and confidentiality apply from the start.
 - **Delta mode (user pick R2A):** when a previous version exists, Scout searches only since its date, Auditor re-checks only new or unresolved claims, and Boss rewrites only changed rows.
