@@ -3,7 +3,7 @@
  "subtitle": "Vantage APAC Market Strategy · Trial 1 of the agent system · Draft for review · 13 December 2026",
  "legend": "Examples are tagged by evidence type: public sources in blue, Vantage evidence in orange. This trial used public sources only.",
  "recap": {
-  "heading": "2026 in review: six themes",
+  "heading": "2026: What we've seen",
   "lead": "Demand for APAC capacity reached a record in 2026, but delivery, not demand, set the pace. Power, capital and chip licences increasingly decided which projects moved.",
   "themes": [
    {
@@ -226,7 +226,7 @@
   ]
  },
  "outlook": {
-  "heading": "2027 outlook: seven predictions",
+  "heading": "2027: What we expect, and what could change it",
   "lead": "We expect 2027 to reward deliverability and credit: capacity is likely to remain scarce, while power costs, financing conditions and chip licences separate projects that proceed from those that wait.",
   "calls": [
    {
@@ -237,7 +237,8 @@
     "down": "If power and financing delays compound, more preleased projects slip, pushing customers towards operators with live or powered capacity.",
     "sowhat": "Delivery certainty is likely to command a premium, making powered land and equipment slots a pricing lever rather than an operating detail.",
     "conf": "Medium-high",
-    "score": "Delivered 2027 capacity vs JLL's expected 4.8 GW of new supply (78% preleased)"
+    "score": "Delivered 2027 capacity vs JLL's expected 4.8 GW of new supply (78% preleased)",
+    "debate": "Whether the gap reflects temporary bottlenecks or a structural limit on how fast APAC can add powered capacity; the answer decides how much preleased supply is real."
    },
    {
     "id": "P2",
@@ -247,7 +248,8 @@
     "down": "If rules arrive late or apply to existing reservations, holding capacity becomes costlier, hurting developers with large undeveloped land banks.",
     "sowhat": "Holding unused grid capacity may carry a direct cost, making phasing and reservation size a returns decision.",
     "conf": "Medium-high",
-    "score": "At least one APAC market beyond Malaysia finalises a large-load cost rule by end-2027"
+    "score": "At least one APAC market beyond Malaysia finalises a large-load cost rule by end-2027",
+    "debate": "How far regulators can push grid costs onto large loads without deterring investment, as markets competing for capacity may soften rules rather than tighten them."
    },
    {
     "id": "P3",
@@ -257,7 +259,8 @@
     "down": "If licences stall or AI-lab payments slip, lenders may cancel undrawn facilities, concentrating capital further on hyperscaler-anchored projects.",
     "sowhat": "Lender appetite is likely to track tenant credit closely, making neocloud exposure a cost-of-capital decision as well as a growth decision.",
     "conf": "Medium",
-    "score": "At least one signed APAC neocloud facility is publicly reported cancelled or restructured"
+    "score": "At least one signed APAC neocloud facility is publicly reported cancelled or restructured",
+    "debate": "Whether lenders' new conditions are a pause while licences and AI-lab payments are tested, or the start of a lasting split between credit tiers."
    },
    {
     "id": "P4",
@@ -267,7 +270,8 @@
     "down": "If licensing is slow or narrow, AI demand may shift to markets outside the rule, weakening the pipeline in Johor in particular.",
     "sowhat": "Customer licence status may affect both leasing pace and lender appetite, making tenant screening part of the investment case.",
     "conf": "Medium",
-    "score": "Johor's share of APAC absorption in 2027 falls below its 2026 share (datacenterHawk)"
+    "score": "Johor's share of APAC absorption in 2027 falls below its 2026 share (datacenterHawk)",
+    "debate": "Whether licences are granted quickly enough to keep Southeast Asia's AI pipeline intact, or whether demand moves to markets outside the rule."
    },
    {
     "id": "P5",
@@ -277,7 +281,8 @@
     "down": "If deferred listings stay shelved, sponsors may rely longer on private capital, at a higher cost for platforms that still need growth equity.",
     "sowhat": "A selective listing window would favour stabilised portfolios, making asset maturity a factor in the timing of capital recycling.",
     "conf": "Low-medium",
-    "score": "At least one APAC data-centre listing of US$1bn or more prices in 2027"
+    "score": "At least one APAC data-centre listing of US$1bn or more prices in 2027",
+    "debate": "Whether investors price data centres as infrastructure or as AI risk; the answer decides whether deferred listings return at acceptable valuations."
    },
    {
     "id": "P6",
@@ -287,7 +292,8 @@
     "down": "If commitments stay non-binding, developers that pre-built for lab demand may carry vacant or unfinanced capacity.",
     "sowhat": "AI-lab demand may offer scale before credit, making credit support a precondition for pricing rather than a negotiating point.",
     "conf": "Medium",
-    "score": "At least one AI-lab letter of intent in APAC is reported to convert to a binding agreement"
+    "score": "At least one AI-lab letter of intent in APAC is reported to convert to a binding agreement",
+    "debate": "Whether AI labs can carry long leases on their own credit, or will continue to need hyperscalers, vendors or sponsors to stand behind them."
    },
    {
     "id": "P7",
@@ -297,7 +303,8 @@
     "down": "If training demand keeps dominating, absorption stays concentrated in remote, power-rich campuses, and metro capacity sees slower growth.",
     "sowhat": "Metro sites may regain strategic value for inference, making existing urban capacity a portfolio asset rather than a legacy one.",
     "conf": "Low-medium",
-    "score": "Metro markets' share of APAC absorption rises in 2027 vs 2026"
+    "score": "Metro markets' share of APAC absorption rises in 2027 vs 2026",
+    "debate": "Whether inference needs proximity to users or can run in remote campuses; the answer decides whether metro capacity regains a premium."
    }
   ],
   "bottomline": "The question for 2027 is less how much capacity APAC needs than which projects can secure the power, credit and licences to deliver it."
@@ -374,5 +381,10 @@
    "highlight": 0,
    "source": "Source: datacenterHawk 3Q 2026, via w.media (Nov 2026)"
   }
- }
+ },
+ "evidence_note": [
+  "Facts are drawn from public sources only for this trial; each is linked in the Evidence column. Vantage tracker and subscription evidence (TMT Finance, DCByte) were not used.",
+  "Verification: claims behind each key message were opened at source (Cushman & Wakefield, Wood Mackenzie via Intelligent CIO, datacenterHawk via w.media, NST, Developing Telecoms, Transgrid, Reuters via WHTC, AI Weekly citing KED Global). Other examples are reported by the named outlet and were not checked against the primary.",
+  "Caveats: Malaysia's MYR89.64/kW load charge is from press reports citing Bernama, not the Energy Commission notice. Anthropic's Donghae commitment is a reported non-binding letter of intent. Several sources carry a year-only date and should be refreshed before board use."
+ ]
 }

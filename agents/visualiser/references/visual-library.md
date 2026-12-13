@@ -15,3 +15,6 @@ Seeded 13 Dec 2026 from past Vantage APAC Market Strategy work. Status: **in use
 | 9 | Site map + capacity bars | Where a company's sites are and how big | Sites in one city | Samsung and SoftBank primers | in use |
 | 10 | Announcements timeline | Latest moves in order | Fewer than four events | Primers, latest announcements | in use |
 | 11 | Recap → outlook arc | Two-page story: what we saw, what we expect | Single-page notes | Key Themes 2026–2027 structure | in use |
+
+## Trial 1 verdicts (13 Dec 2026)
+- Pipeline vs ready-to-build bar, Malaysia load-charge bar, absorption-by-market bar: **cut** for the key-themes doc. The user prefers the table layout for this document type. Keep these for decks or primers.

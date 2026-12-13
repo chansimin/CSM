@@ -120,6 +120,7 @@ Use the same terms across a set of messages: *IG-anchored, non-IG, China-linked,
 | Upside / Downside (swing factors) | One conditional sentence each: **trigger → consequence → who it affects**. No bracketed facts | ≤ 40 words each |
 | So what for Vantage | The **implication** for Vantage's economics or choices, not an instruction. Link the market change to what it now drives for us, as in "[Market factor] now sets/shapes our [X], making [Y] a [type of] decision" | ≤ 30 words |
 | Examples | 3–5 per theme. Each is **point, then proof**: a short claim, a colon, then the specific facts, then the source as a linked name in brackets with the date, e.g. "Hyperscalers paid more: Amazon paid 18–21bps extra on long bonds, and Alphabet and Meta paid 10–15bps premiums ([Axios](url), Jul 2026)". Tag each as Vantage or public evidence | ≤ 40 words each |
+| Key debate (outlook table) | One sentence naming the open question and its two sides, often "Whether X or Y; the answer decides Z" (added trial 1) | ≤ 35 words |
 | Bottom line | One sentence reframing the question the reader should be asking | ≤ 30 words |
 
 ### D8a. Write Examples as point, then proof

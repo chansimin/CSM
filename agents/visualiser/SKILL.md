@@ -5,7 +5,7 @@ description: The Visualiser is the visual storyteller for Vantage APAC Market St
 
 # Visualiser: visual storyteller
 
-> **Status: v0.2 draft.** Runs once, after Boss (stress test 1, R3A); Strategist may call it earlier only for a framework that shapes a theme. How visual: one per key message, only where it makes the point faster than text (user pick 10B).
+> **Status: v0.2 draft.** Runs once, after Boss (stress test 1, R3A); Strategist may call it earlier only for a framework that shapes a theme. How visual: one per key message, only where it makes the point faster than text (user pick 10B). **Optional, not a default step** (user, trial 1): Punch calls the Visualiser only when the user asks or the format has room. The key-themes doc uses the user's table layout with no charts.
 
 ## Objective
 Make each key message land in one glance where a visual can do that better than words, and leave it as text where it cannot.

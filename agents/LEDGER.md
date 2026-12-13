@@ -23,3 +23,6 @@ Live view: Punch's agent hotel (Coach's room). Level = major version.
 | 13 Dec 2026 | Producer | — → 0.1 | First stored build script: agents/producer/scripts/build_themes.py (content JSON → Word, charts, calls tracker, Q&A) | Trial 1 |
 | 13 Dec 2026 | Auditor script | — | fact_diff: link pattern fixed; repeats labelled "more/fewer mentions" vs genuinely new facts | Trial 1 |
 | 13 Dec 2026 | Scout | 0.1 → 0.2 | 22 public sources added from trial 1 | Trial 1 (source intake) |
+| 13 Dec 2026 | Producer | 0.1 → 0.2 | Key-themes format = user's table layout: KEY MESSAGE · SUPPORTING STATEMENTS · EVIDENCE · SO WHAT, and KEY PREDICTIONS · KEY DEBATE · UPSWING ~ DOWNSWING TO MONITOR (build_themes_table.py) | User, trial 1 |
+| 13 Dec 2026 | Visualiser | 0.2 | Optional, not a default step; no charts in the key-themes doc | User, trial 1 |
+| 13 Dec 2026 | Boss | 4.1 | New element: Key debate (one sentence, both sides) | User, trial 1 |
