@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Punch's agent hotel</title>
+<meta name="claude:search" content="An isometric pixel-art hotel where each room houses one AI agent of a market strategy team. Click a character to open its card: objective, sub-agents, training status, open questions with pickable answers, and a box to leave it a message. A pipeline strip shows how work moves between agents, with a continuous-improvement loop. Retro virtual-hotel, pixel room, agent org chart.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#8fd3f4,#0f2238);--ink:light-dark(#10223a,#eef4fb);--soft:light-dark(#3d5470,#a9bfd6);
+--panel:light-dark(#ffffff,#16304d);--line:light-dark(#10223a,#5d7c9e);--acc:#ff7a1a;--chip:light-dark(#e6f4fb,#1f3d5f);
+--blk:#d93a2b;--fix:#f2a516;--note:#4a90c8;--ok:#2f9e5b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.px{font-family:"Pixelify Sans",Nunito,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:28px}h3{font-size:19px;margin:18px 0 8px}
+header{padding:20px max(4vw,16px) 6px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+header p{margin:0;color:var(--soft);max-width:60ch}
+main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;padding:8px max(4vw,16px) 20px;max-width:1500px;margin:0 auto}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+#scene{width:100%;height:auto;display:block;touch-action:manipulation}
+#scene .hit{cursor:pointer}
+#scene .hit:focus{outline:none}
+#scene .hit:focus-visible .floor-out{stroke:var(--acc);stroke-width:5}
+.tag{font:700 20px "Pixelify Sans",sans-serif;fill:#10223a}
+.bob{animation:bob 1.6s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.bob{animation:none}}
+aside{background:var(--panel);border:3px solid var(--line);box-shadow:6px 6px 0 var(--line);padding:18px 18px 22px;align-self:start;position:relative}
+@media(min-width:901px){aside{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+.badge{display:inline-block;font:700 14px "Pixelify Sans",sans-serif;padding:3px 9px;border:2px solid var(--line);margin:8px 6px 0 0}
+.b-built{background:#bdf0cf;color:#10223a}.b-training{background:#ffd38a;color:#10223a}.b-planned{background:#d9e2ec;color:#10223a}.b-new{background:#ffb7c9;color:#10223a}.b-active{background:#a8dcff;color:#10223a}
+.role{color:var(--soft);margin:4px 0 0}
+ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
+.q{border:2px solid var(--line);padding:12px;margin:12px 0;background:var(--chip)}
+.q p{margin:0 0 8px;font-weight:800}
+.opt{display:block;width:100%;text-align:left;font:15px/1.4 Nunito,sans-serif;color:var(--ink);background:var(--panel);border:2px solid var(--line);padding:9px 10px;margin:6px 0;min-height:44px;cursor:pointer}
+.opt b{font-family:"Pixelify Sans",sans-serif;margin-right:6px}
+.opt.on{background:var(--acc);color:#10223a;border-color:#10223a}
+.opt:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.lean{font:700 12px Nunito,sans-serif;color:var(--soft);margin-left:4px}
+textarea,input[type=text]{width:100%;font:16px Nunito,sans-serif;padding:8px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
+textarea{min-height:60px;resize:vertical}
+.btn{font:700 15px "Pixelify Sans",sans-serif;background:var(--ink);color:var(--panel);border:0;padding:10px 16px;min-height:44px;cursor:pointer;margin-top:6px}
+.msg{border-left:4px solid var(--acc);padding:4px 10px;margin:6px 0;background:var(--chip)}
+.msg small{color:var(--soft);display:block}
+.status{font-size:14px;color:var(--soft);margin:6px 0 0}
+.find{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;margin:4px 0;font-size:15px}
+.sev{font:700 12px "Pixelify Sans",sans-serif;padding:2px 6px;color:#fff;height:fit-content;white-space:nowrap}
+.s-B{background:var(--blk)}.s-F{background:var(--fix);color:#10223a}.s-N{background:var(--note)}.s-P{background:var(--ok)}
+.verdict{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.verdict div{border:2px solid var(--line);padding:6px 10px;text-align:center}
+.verdict strong{display:block;font:700 26px "Pixelify Sans",sans-serif}
+section.flow{padding:10px max(4vw,16px) 36px;max-width:1500px;margin:0 auto}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.step{font:700 15px "Pixelify Sans",sans-serif;background:var(--panel);border:2px solid var(--line);padding:8px 12px;cursor:pointer;color:var(--ink);min-height:44px}
+.step small{display:block;font:600 12px Nunito,sans-serif;color:var(--soft)}
+.arr{font:700 18px "Pixelify Sans",sans-serif;color:var(--soft)}
+.loop{border:3px dashed var(--acc);padding:10px 14px;margin-top:10px;background:var(--panel)}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:10px}
+.board button{all:unset;cursor:pointer;background:var(--panel);border:2px solid var(--line);padding:10px 12px;min-height:44px}
+.board button:focus-visible{outline:3px solid var(--acc)}
+.board b{font-family:"Pixelify Sans",sans-serif}
+.foot{color:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Punch's agent hotel</h1>
+    <p>Every agent has a room. Click a character to see what it does, answer its open questions, or leave it a message. Answers are saved here for Claude to read: say "check the hotel" in chat.</p>
+  </div>
+  <p class="px" id="tally"></p>
+</header>
+<main>
+  <div><svg id="scene" viewBox="-615 -105 1230 715" role="img" aria-label="Isometric hotel floor with nine agent rooms"></svg></div>
+  <aside id="card" aria-live="polite"></aside>
+</main>
+<section class="flow">
+  <h2>How work moves through the hotel</h2>
+  <div class="steps" id="flowThemes"></div>
+  <div class="steps" id="flowPrimer"></div>
+  <div class="loop"><b class="px">Coach's loop.</b> After every deliverable, Coach asks for the final version you used, compares it with the last agent output, logs each change against the agent that should have caught it, and proposes a rule change when a pattern repeats. You approve every change; the agent's version goes up.</div>
+  <h3>Open questions across the hotel</h3>
+  <div class="board" id="board"></div>
+  <p class="foot">Customer-discussion names are anonymised on this page. Status as of 13 Dec 2026.</p>
+</section>
+<script>
+{
+const A=[
+{id:"punch",name:"Punch",role:"Chief of Staff · runs the hotel",status:"active",ver:"v0 draft",gx:1,gy:1,room:"Lobby",floor:"#f3d9a4",wall:"#c8553d",shirt:"#2b6cb0",hair:"#3a2a1f",acc:"clip",furn:"desk",
+obj:"Scopes each request (template, audience, deadline), runs the agents in order, and owns continuous improvement through Coach.",
+subs:["Scoper: asks template, audience and length up front, as sentence choices with codes","Dispatcher: runs the agents in order with a clean brief for each","Coach: continuous improvement (own room)"],
+notes:["Until the skill is packaged, Claude acts as Punch in chat.","Nothing runs on a schedule unless you ask."],qs:["q7"]},
+{id:"coach",name:"Coach",role:"Continuous improvement · reports to Punch",status:"new",ver:"v0 draft",gx:0,gy:1,room:"Improvement lab",floor:"#d7f0dc",wall:"#2f9e5b",shirt:"#ff7a1a",hair:"#111",acc:"cap",furn:"board",
+obj:"Makes every deliverable teach the system something: asks for the final version, logs what changed and who should have caught it, and proposes rule changes.",
+subs:["Asks for the final version you used, every time","Diffs the last agent output against your final","Attributes each change to an agent and a type: fact, source, confidentiality, framing, wording, structure, layout","Proposes a rule change after two repeats, or one fact or confidentiality miss","Versions each approved change and keeps a changelog","Reports, on request, how each agent is improving"],
+ledger:true,qs:["q6","q8"]},
+{id:"boss",name:"Boss",role:"CEO · style and messages",status:"built",ver:"v4",gx:0,gy:0,room:"Penthouse",floor:"#e9e0f7",wall:"#6b4fa0",shirt:"#1f2a3a",hair:"#9aa3ad",acc:"tie",furn:"desk",
+obj:"Makes every output compelling for board members and executives: insight first, accurate, balanced, absorbable in one read. Changes how things are said, never the facts or the view.",
+subs:["Themes mode: headlines, supporting statements, swing factors, so whats","Primer mode: takeaways, section leads, tighter descriptive text"],
+notes:["Two headline shapes: strategic reframe and measured contrast.","Returns a full rewrite, a change log and flags for the author."],qs:[]},
+{id:"auditor",name:"Auditor",role:"Evidence and compliance · in training",status:"training",ver:"v0",gx:1,gy:0,room:"Evidence vault",floor:"#dfe8f1",wall:"#3e5c76",shirt:"#7a1f2b",hair:"#c47a2c",acc:"lens",furn:"cabinets",
+obj:"Every claim is true, sourced, dated, tagged and safe for its audience. Verifies, flags and tags; never rewrites style.",
+subs:["Source verifier: checks each figure against its source, primary first","Consistency checker: reconciles with the trackers, catches double counts","Confidentiality screen: rules by audience","Tagger: Vantage or public evidence","Disclosure check: caveats, subscription and translation marks, Legal flags","Second pass after Boss: confirms no fact changed"],
+test:true,qs:["q1","q2","q3","q4","q5"]},
+{id:"profiler",name:"Profiler",role:"Company primer builder · next after Auditor",status:"planned",ver:"#3",gx:2,gy:0,room:"Primer studio",floor:"#fbe3d6",wall:"#b04a00",shirt:"#4a7c59",hair:"#2a1a10",acc:"folder",furn:"table",
+obj:"Builds the factual base of a company primer to the Samsung and SoftBank template, ready for Strategist and Boss.",
+subs:["Structure mapper","Asset census: de-duplicates across company lists, DCByte and press","Business model and funding","Announcements timeline"],qs:[]},
+{id:"strategist",name:"Strategist",role:"Thinking partner and red team",status:"planned",ver:"#4",gx:0,gy:2,room:"War room",floor:"#e3e7ee",wall:"#1f5fa8",shirt:"#5b3c88",hair:"#5a3b1a",acc:"none",furn:"table",
+obj:"Turns verified evidence into a view and stress-tests it before Boss writes it.",
+subs:["Theme builder: recap and outlook, two-speed framing, swing factors","Red team: firm call or hypothesis","Capital and valuation analyst","Insight writer: takeaways, nuances, what to watch"],qs:[]},
+{id:"scout",name:"Scout",role:"Research and intelligence",status:"planned",ver:"#5",gx:2,gy:1,room:"Radio room",floor:"#fff1c2",wall:"#8a6d1f",shirt:"#2f9e5b",hair:"#e0b04a",acc:"bino",furn:"radio",
+obj:"Finds the newest, strongest evidence with sources. Forms no view.",
+subs:["News scout","Deal and financing scout: TMT Finance on request only, via your Chrome extension","Policy scout","Filings and IR scout: SEC, DART, EDINET, DCByte"],qs:[]},
+{id:"keeper",name:"Keeper",role:"Tracker and data custodian",status:"planned",ver:"#7",gx:1,gy:2,room:"Archive",floor:"#efe6da",wall:"#6d5843",shirt:"#3e5c76",hair:"#d9d9d9",acc:"book",furn:"shelves",
+obj:"Keeps the APAC lease financing tracker accurate under fixed rules. Runs only on request.",
+subs:["Facility-level news first; never assume balance sheet","Approval queue: named tenants only, no unconcluded deals","GPU financing tracked separately"],notes:["36 TMT digest IDs are waiting for your extension results."],qs:[]},
+{id:"producer",name:"Producer",role:"Formats and layout",status:"planned",ver:"#6",gx:2,gy:2,room:"Print shop",floor:"#e6f4fb",wall:"#1f3a5f",shirt:"#c8553d",hair:"#222",acc:"paper",furn:"printer",
+obj:"Turns approved content into the right format without changing any words.",
+subs:["Themes Word doc: A4 landscape, Arial, navy headers, evidence colours","Primer layouts: maps, structure charts, capacity bars"],qs:[]}];
+
+const Q={
+q1:{agent:"auditor",t:"Confidentiality: does it vary by audience?",o:[
+["1A","Strictest everywhere: customer-discussion names are anonymised in every document, exec team included."],
+["1B","Tiered: the exec team may see names; board documents anonymise customer discussions; external outputs also drop tracker figures and subscription detail unless approved."],
+["1C","Tiered as in 1B, but when the audience is unclear Auditor applies the strictest rule and flags it.",1]]},
+q2:{agent:"auditor",t:"What should Auditor hand back?",o:[
+["2A","A verdict first, then issues by severity (Blocker, Fix before board, Note), then a one-line passed list.",1],
+["2B","An annotated copy: the full document with a status tag after every claim, plus an issues table."],
+["2C","An issues table only, in document order."]]},
+q3:{agent:"auditor",t:"Unconcluded deals by third parties (the lab deal 'in talks' with NTT DATA in Osaka): in or out?",o:[
+["3A","Out: exclude every unconcluded deal, ours and third parties'."],
+["3B","Exclude ours always; allow third-party deals in talks only if publicly reported, worded 'in talks' and tagged public.",1],
+["3C","Exclude ours always; allow third-party deals in talks from any source, worded 'in talks'."]]},
+q4:{agent:"auditor",t:"How should Auditor word a fix? (tested on the Applied Digital June comparison)",o:[
+["4A","Flag and instruction: “Conflicting: filings show 6.75% (Mar 2026) and 9.25% (Nov 2025), not c.7% in June. Fix: cite the filing or cut the comparison.”"],
+["4B","Flag and ready-to-paste text: “Replace ‘versus c.7% at par for a similar building in June’ with ‘versus 6.75% on its March 2026 notes (Applied Digital filing)’.”"],
+["4C","Both: the flag, then the replacement text as an option you can accept.",1]]},
+q5:{agent:"auditor",t:"What happens to an item Auditor cannot verify?",o:[
+["5A","Keep it, add 'reportedly', and list it in the caveats."],
+["5B","Move it out of Examples into the caveats only."],
+["5C","Cut it, and suggest a sourced replacement if one exists."],
+["5D","Depends: keep it with 'reportedly' if other examples carry the theme; cut it if it is the only proof.",1]]},
+q6:{agent:"coach",t:"What should the improvement agent be called?",o:[["6A","Coach",1],["6B","Kaizen"],["6C","Mirror"]]},
+q7:{agent:"punch",t:"Where should Coach keep the improvement ledger?",o:[
+["7A","In this hotel: Claude reads and writes it, and you see it in Coach's room."],
+["7B","As a changelog file inside each agent's skill, re-uploaded with the zip."],
+["7C","Both: the hotel as the live view, and the skill changelog as the record.",1]]},
+q8:{agent:"coach",t:"First ledger entry: is the Key Themes v2 (Boss) you uploaded the final version?",o:[
+["8A","Yes, the uploaded v2 is final; log it as the baseline."],
+["8B","No, I edited it after; I'll upload the final in chat."],
+["8C","It isn't final yet; log it once Auditor has run."]]}};
+
+const T=[
+["B","2026 T3","Applied Digital 'c.7% at par in June' conflicts with filings (6.75% Mar 2026, 9.25% Nov 2025)."],
+["B","2027 T5","Japan subsidy 'up to 50%' stated plainly; reported elsewhere as one-third."],
+["B","2026 T2, 2027 T4","Lab deal 'in talks' with NTT DATA may breach the unconcluded-deal rule (see question 3)."],
+["F","2027 T7, T8","Crusoe and Nscale lease re-pricing rests on unnamed sources but is stated as fact; WSJ missing from the source list."],
+["F","2027 T8","'Third lab-linked project to stall' is not separately confirmed."],
+["F","2027 T4","Microsoft walking away from c.2 GW in 2025 has no source."],
+["F","2027 T4, T8","NVIDIA US$32bn comes from a post; check the 10-Q."],
+["F","2027 T2","'Edge/TNB' is not in the source list; 2026 T4 cites NST and Reuters for the same fact."],
+["F","2027 T7","Bridge DC bid multiples have no source."],
+["F","2027 T1","AirTrunk H1 2027 listing has no source in that cell."],
+["F","2026 T6","Lane Cove and Perth withdrawals have no source."],
+["F","2027 T6","Remote Access Security Act has no source."],
+["N","2026 T1","Johor vacancy (Knight Frank): no link or date."],
+["N","2026 T4, 2027 T2","Transformer lead times read as a mismatch (step-up vs high-capacity)."],
+["N","2027 T1","A blog is the only source for GPU debt maturities."],
+["N","Many","Several sources undated; no access dates."],
+["P","Doc-wide","Customer-discussion lab anonymised; RM89.64 worded 'reportedly'; Legal caveat on BIS; TMT marked as subscription; every example tagged."]];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let answers={},msgs=[],db=null,dbState="loading",sel="punch",drafts={};
+
+/* ---------- isometric drawing ---------- */
+const TW=64,TH=32,R=5,S=6,WH=78;
+const P=(x,y,z=0)=>[(x-y)*TW/2,(x+y)*TH/2-z];
+const pts=a=>a.map(p=>p.join(",")).join(" ");
+const shade=(h,f)=>{const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const m=v=>Math.max(0,Math.min(255,Math.round(f>0?v+(255-v)*f:v*(1+f))));return"#"+[m(r),m(g),m(b)].map(v=>v.toString(16).padStart(2,"0")).join("")};
+function box(x,y,w,d,h,c,z=0){
+  const t=[P(x,y,z+h),P(x+w,y,z+h),P(x+w,y+d,z+h),P(x,y+d,z+h)];
+  const l=[P(x,y+d,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x,y+d,z+h)];
+  const r=[P(x+w,y,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x+w,y,z+h)];
+  const sh=[P(x+.15,y+d,0),P(x+w+.15,y+d,0),P(x+w+.4,y+d+.25,0),P(x+.4,y+d+.25,0)];
+  return `<polygon points="${pts(sh)}" fill="#000" opacity=".12"/><polygon points="${pts(l)}" fill="${shade(c,-.22)}"/><polygon points="${pts(r)}" fill="${shade(c,-.38)}"/><polygon points="${pts(t)}" fill="${shade(c,.12)}" stroke="${shade(c,.45)}" stroke-width="1"/>`}
+function furniture(a,ox,oy){
+  const k=a.furn;let s="";
+  if(k==="desk")s+=box(ox+1.2,oy+1.6,2.2,1,26,"#8b5a2b")+box(ox+3.9,oy+.4,.6,.6,34,"#2f9e5b");
+  if(k==="cabinets")s+=box(ox+.2,oy+1,.8,.8,52,"#7d8b99")+box(ox+.2,oy+2,.8,.8,52,"#7d8b99")+box(ox+2,oy+1.8,1.8,.9,24,"#8b5a2b")+box(ox+2.6,oy+2,.5,.4,10,"#f5f0e1",24);
+  if(k==="table")s+=box(ox+1.5,oy+1.5,2,1.6,22,"#a0522d")+box(ox+3.9,oy+.3,.5,.5,30,"#2f9e5b");
+  if(k==="board")s+=box(ox+.3,oy+.6,.25,2.4,58,"#fafafa")+box(ox+2,oy+2.2,1.6,1,22,"#e0b04a");
+  if(k==="radio")s+=box(ox+1,oy+1,1.6,1,30,"#555e68")+box(ox+1.6,oy+1.3,.15,.15,70,"#999",30)+box(ox+3.4,oy+3.2,.9,.9,18,"#c8553d");
+  if(k==="shelves")s+=box(ox+.2,oy+.5,.7,3.5,64,"#7a5230")+box(ox+.9,oy+.2,3.4,.6,64,"#7a5230")+box(ox+2.2,oy+2.4,1.4,.9,22,"#8b5a2b");
+  if(k==="printer")s+=box(ox+1,oy+.6,2,1.2,34,"#d9dde2")+box(ox+1.3,oy+.8,1.4,.8,4,"#ffffff",34)+box(ox+3.4,oy+2.6,.9,.9,20,"#1f3a5f");
+  return s}
+function avatar(a,x,y){
+  const [sx,sy]=P(x,y),u=2.4,r=(px,py,w,h,c)=>`<rect x="${(px*u).toFixed(1)}" y="${(py*u).toFixed(1)}" width="${(w*u).toFixed(1)}" height="${(h*u).toFixed(1)}" fill="${c}"/>`;
+  let g=`<ellipse cx="0" cy="0" rx="18" ry="7" fill="#000" opacity=".18"/>`;
+  g+=`<g class="bob" shape-rendering="crispEdges">`;
+  g+=r(-4,-8,3,8,"#2a2f3a")+r(1,-8,3,8,"#2a2f3a")+r(-5,-1,4,1,"#111")+r(1,-1,4,1,"#111");
+  g+=r(-6,-20,12,12,a.shirt)+r(-8,-19,2,9,shade(a.shirt,-.25))+r(6,-19,2,9,shade(a.shirt,-.25))+r(-8,-10,2,2,"#f1c7a0")+r(6,-10,2,2,"#f1c7a0");
+  g+=r(-5,-31,10,11,"#f1c7a0")+r(-5,-33,10,4,a.hair)+r(-6,-32,2,6,a.hair)+r(-2,-26,2,2,"#111")+r(2,-26,2,2,"#111")+r(-1,-22,3,1,"#b5654a");
+  if(a.acc==="tie")g+=r(-1,-20,2,8,"#d93a2b");
+  if(a.acc==="lens")g+=`<circle cx="${10*u}" cy="${-14*u}" r="${3*u}" fill="#cfe8ff" stroke="#333" stroke-width="2.4"/>`+r(8,-11,1,4,"#333");
+  if(a.acc==="clip")g+=r(6,-17,5,7,"#f5f0e1")+r(7,-18,3,1,"#888");
+  if(a.acc==="cap")g+=r(-6,-35,12,3,"#ff7a1a")+r(4,-33,5,1,"#ff7a1a")+r(-1,-20,2,6,"#fff");
+  if(a.acc==="book")g+=r(6,-15,4,6,"#b04a00");
+  if(a.acc==="bino")g+=r(-4,-27,3,3,"#333")+r(1,-27,3,3,"#333");
+  if(a.acc==="paper")g+=r(6,-16,4,5,"#fff");
+  if(a.acc==="folder")g+=r(6,-16,5,5,"#e0b04a");
+  g+=`</g>`;
+  const open=a.qs.filter(q=>!answers[q]).length;
+  if(open)g+=`<g transform="translate(26,-150)"><rect x="-2" y="-2" width="34" height="30" fill="#10223a"/><rect x="0" y="0" width="30" height="26" fill="#fff"/><path d="M6 26 L6 34 L14 26Z" fill="#fff" stroke="#10223a" stroke-width="2"/><text x="15" y="20" text-anchor="middle" class="tag" font-size="18">${open}?</text></g>`;
+  return `<g transform="translate(${sx},${sy})">${g}</g>`}
+function room(a){
+  const ox=a.gx*S,oy=a.gy*S,on=a.id===sel;let s="";
+  for(let i=0;i<R;i++)for(let j=0;j<R;j++)s+=`<polygon points="${pts([P(ox+i,oy+j),P(ox+i+1,oy+j),P(ox+i+1,oy+j+1),P(ox+i,oy+j+1)])}" fill="${(i+j)%2?a.floor:shade(a.floor,-.07)}"/>`;
+  s+=`<polygon class="floor-out" points="${pts([P(ox,oy),P(ox+R,oy),P(ox+R,oy+R),P(ox,oy+R)])}" fill="none" stroke="${on?"#ff7a1a":shade(a.floor,-.3)}" stroke-width="${on?5:2}"/>`;
+  s+=`<polygon points="${pts([P(ox,oy),P(ox,oy+R),P(ox,oy+R,WH),P(ox,oy,WH)])}" fill="${shade(a.wall,-.12)}"/>`;
+  s+=`<polygon points="${pts([P(ox,oy),P(ox+R,oy),P(ox+R,oy,WH),P(ox,oy,WH)])}" fill="${a.wall}"/>`;
+  s+=`<polygon points="${pts([P(ox+1.4,oy,24),P(ox+3.2,oy,24),P(ox+3.2,oy,60),P(ox+1.4,oy,60)])}" fill="#bfe6fa" stroke="${shade(a.wall,.4)}" stroke-width="3"/>`;
+  s+=`<polygon points="${pts([P(ox,oy+1.6,0),P(ox,oy+2.8,0),P(ox,oy+2.8,52),P(ox,oy+1.6,52)])}" fill="${shade(a.wall,-.35)}"/>`;
+  s+=`<polyline points="${pts([P(ox,oy+R,WH),P(ox,oy,WH),P(ox+R,oy,WH)])}" fill="none" stroke="${shade(a.wall,.35)}" stroke-width="4"/>`;
+  s+=furniture(a,ox,oy)+avatar(a,ox+2.8,oy+3.2);
+  const nm=a.name.length*12+24,[nx,ny]=P(ox+2.8,oy+3.2);
+  s+=`<g transform="translate(${nx},${ny-96})"><rect x="${-nm/2}" y="-19" width="${nm}" height="28" fill="${on?"#ff7a1a":"#10223a"}"/><text text-anchor="middle" y="3" class="tag" style="fill:${on?"#10223a":"#fff"}">${esc(a.name)}</text></g>`;
+  return `<g class="hit" tabindex="0" role="button" aria-label="${esc(a.name)}, ${esc(a.role)}" data-id="${a.id}">${s}</g>`}
+function drawScene(){
+  const order=[...A].sort((p,q)=>(p.gx+p.gy)-(q.gx+q.gy)||p.gx-q.gx);
+  const base=[P(-1,-1),P(3*S,-1),P(3*S,3*S),P(-1,3*S)];
+  const base2=base.map(([x,y])=>[x,y+18]);
+  $("#scene").innerHTML=`<polygon points="${pts([base[3],base[2],base2[2],base2[3]])}" fill="#6b4a33"/><polygon points="${pts([base[2],base[1],base2[1],base2[2]])}" fill="#4f3624"/><polygon points="${pts(base)}" fill="#c9b48f"/>`+order.map(room).join("")}
+
+/* ---------- card ---------- */
+const lab={built:"Built",training:"In training",planned:"Planned",new:"New",active:"Active"};
+function qHTML(id){
+  const q=Q[id],a=answers[id]||{},d=drafts[id]??a.note??"";
+  return `<div class="q"><p>${esc(q.t)}</p>${q.o.map(([c,t,l])=>`<button class="opt${a.choice===c?" on":""}" data-q="${id}" data-c="${c}" aria-pressed="${a.choice===c}"><b>${c}</b>${esc(t)}${l?`<span class="lean">Claude's lean</span>`:""}</button>`).join("")}
+  <label for="n-${id}" class="status">Or write your own / add a comment</label><textarea id="n-${id}" data-note="${id}">${esc(d)}</textarea><button class="btn" data-save="${id}">Save answer</button></div>`}
+function card(){
+  const a=A.find(x=>x.id===sel);let h=`<h2>${esc(a.name)}</h2><p class="role">${esc(a.role)}</p><span class="badge b-${a.status}">${lab[a.status]}</span><span class="badge">${esc(a.ver)}</span>`;
+  h+=`<h3>Objective</h3><p style="margin:0">${esc(a.obj)}</p><h3>Sub-agents</h3><ul>${a.subs.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`;
+  if(a.notes)h+=`<ul>${a.notes.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`;
+  if(a.test){const n=k=>T.filter(t=>t[0]===k).length;
+    h+=`<h3>Test run 1: Key Themes v2 (Boss)</h3><p class="status" style="margin-top:0">Draft verdict: not ready for the board. Document-internal checks only; web checks come next.</p><div class="verdict"><div><strong style="color:var(--blk)">${n("B")}</strong>blockers</div><div><strong style="color:var(--fix)">${n("F")}</strong>fix before board</div><div><strong style="color:var(--note)">${n("N")}</strong>notes</div></div>`+
+    T.map(([s,w,t])=>`<div class="find"><span class="sev s-${s}">${{B:"Blocker",F:"Fix",N:"Note",P:"Passed"}[s]}</span><span><b>${esc(w)}:</b> ${esc(t)}</span></div>`).join("")}
+  if(a.ledger)h+=`<h3>Improvement ledger</h3><p class="status" style="margin-top:0">Empty so far. The first entry waits on your answer to question 8: Coach needs the final version of Key Themes v2 to compare.</p>`;
+  if(a.qs.length)h+=`<h3>Questions for you</h3>`+a.qs.map(qHTML).join("");
+  const mine=msgs.filter(m=>m.agent===a.id);
+  h+=`<h3>Say something to ${esc(a.name)}</h3>${mine.map(m=>`<div class="msg">${esc(m.text)}<small>${esc(m.when||"")}</small></div>`).join("")}
+  <label for="m-in" class="status">Feedback, a rule, a nickname, anything: Claude reads it next turn.</label><textarea id="m-in">${esc(drafts["msg-"+a.id]||"")}</textarea><button class="btn" id="m-send">Send</button>`;
+  h+=`<p class="status" id="save-st">${dbState==="ok"?"Saved answers sync to Claude.":dbState==="off"?"Saving isn't available in this view: copy your picks into the chat instead.":"Connecting to storage…"}</p>`;
+  $("#card").innerHTML=h}
+function board(){
+  const open=Object.keys(Q).filter(k=>!answers[k]);
+  $("#tally").textContent=open.length?`${open.length} open question${open.length>1?"s":""}`:"All questions answered";
+  $("#board").innerHTML=Object.keys(Q).map(k=>{const q=Q[k],a=A.find(x=>x.id===q.agent),an=answers[k];
+    return `<button data-go="${a.id}"><b>${esc(a.name)}</b> · ${esc(q.t)}<br><span class="status">${an?"Answered: "+esc(an.choice||"own words"):"Open"}</span></button>`}).join("")}
+const flowT=[["punch","Punch","scope"],["scout","Scout","find"],["auditor","Auditor","check facts"],["strategist","Strategist","think"],["boss","Boss","write"],["auditor","Auditor","no facts changed"],["producer","Producer","produce"],["coach","Coach","final version"]];
+const flowP=[["punch","Punch","scope"],["scout","Scout","filings and IR"],["profiler","Profiler","build"],["auditor","Auditor","check"],["strategist","Strategist","insights"],["boss","Boss","primer mode"],["auditor","Auditor","recheck"],["producer","Producer","produce"],["coach","Coach","final version"]];
+const flow=(f,t)=>`<span class="px" style="width:100%">${t}</span>`+f.map(([id,n,s],i)=>`${i?'<span class="arr">→</span>':""}<button class="step" data-go="${id}">${n}<small>${s}</small></button>`).join("");
+function render(){drawScene();card();board()}
+function go(id){if(!A.some(a=>a.id===id))return;sel=id;if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);render();if(innerWidth<=900)$("#card").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+const stamp=()=>{const d=new Date();return d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})};
+async function save(path,data){const st=$("#save-st");
+  if(!db){if(st)st.textContent="Not saved: storage isn't available here. Paste your pick into the chat.";return false}
+  try{await db.doc(path).set(data);return true}catch(e){if(st)st.textContent="Couldn't save just now. Try again, or paste it into the chat.";return false}}
+
+$("#flowThemes").innerHTML=flow(flowT,"Themes doc or outlook");
+$("#flowPrimer").innerHTML=flow(flowP,"Company primer");
+document.addEventListener("click",async e=>{
+  const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}
+  const h=e.target.closest("#scene .hit");if(h){go(h.dataset.id);return}
+  const o=e.target.closest(".opt");if(o){const id=o.dataset.q,c=o.dataset.c,note=$("#n-"+id)?.value||"";
+    answers[id]={choice:c,note,when:stamp(),agent:Q[id].agent,question:Q[id].t,text:Q[id].o.find(x=>x[0]===c)[1]};render();await save("answers/"+id,answers[id]);return}
+  const sv=e.target.closest("[data-save]");if(sv){const id=sv.dataset.save,note=$("#n-"+id).value.trim(),prev=answers[id]||{};
+    answers[id]={...prev,choice:prev.choice||"",note,when:stamp(),agent:Q[id].agent,question:Q[id].t};delete drafts[id];render();
+    if(await save("answers/"+id,answers[id]))$("#save-st").textContent="Saved.";return}
+  if(e.target.id==="m-send"){const t=$("#m-in").value.trim();if(!t)return;const m={agent:sel,text:t,when:stamp(),at:Date.now()};
+    msgs.push(m);delete drafts["msg-"+sel];render();if(await save("msgs/"+m.at,m))$("#save-st").textContent="Sent. Claude will read it next turn.";}});
+document.addEventListener("input",e=>{if(e.target.dataset.note)drafts[e.target.dataset.note]=e.target.value;if(e.target.id==="m-in")drafts["msg-"+sel]=e.target.value});
+document.addEventListener("keydown",e=>{const h=e.target.closest&&e.target.closest("#scene .hit");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();go(h.dataset.id)}});
+addEventListener("hashchange",()=>{const id=location.hash.slice(1);if(id&&id!==sel)go(id)});
+const h0=location.hash.slice(1);if(A.some(a=>a.id===h0))sel=h0;
+render();
+
+const use=window.claude?.use?window.claude.use("db"):Promise.resolve(null);
+const timer=setTimeout(()=>{if(dbState==="loading"){dbState="off";card()}},10000);
+use.then(d=>{db=d;if(!d){clearTimeout(timer);dbState="off";card();return}
+  d.collection("answers").onSnapshot(s=>{clearTimeout(timer);dbState="ok";const n={};s.docs.forEach(x=>{n[x.id]=x.data()});answers=n;render()},()=>{clearTimeout(timer);dbState="off";card()});
+  d.collection("msgs").onSnapshot(s=>{msgs=s.docs.map(x=>x.data()).sort((p,q)=>(p.at||0)-(q.at||0));card()},()=>{});
+}).catch(()=>{clearTimeout(timer);dbState="off";card()});
+}
+</script>
+</body>
+</html>
