@@ -1,0 +1,26 @@
+# v3 · Scout · Delta cards (gaps vs v2) · 13 Dec 2026
+
+Delta mode: v2 cards (`01-cards-v2-base.md`, 61 cards) plus trial 1 cards (`trials/trial-1/01-scout-evidence-cards.md`, audited) plus the 4 new searches below, which cover lenses v2 missed: 3 pricing, 5b equity/M&A, 10 technology, 11 geography. Searches used: 4 of 20.
+
+## Lens 5b · Equity, M&A and valuations
+- **D1** [P] APAC's share of global DC M&A rose to 45% in 2026 from 11% (Dealogic via Mingtiandi) · https://www.mingtiandi.com/real-estate/data-centres/kkr-singtel-buying-out-data-centre-giant-stt-gdc-in-10-9b-deal/ · Reported
+- **D2** [P] KKR and Singtel are taking full ownership of STT GDC at c.S$13.8bn (US$10.9bn) enterprise value · Verdict · https://www.verdict.co.uk/kkr-singtel-to-acquire-stt-gdc/ · Reported
+- **D3** [P] Bain sought a buyer for ≥40% of Bridge Data Centres at c.US$5bn valuation (Apr 2026) · https://invezz.com/ca/news/2026/04/23/bain-capital-eyes-dollar5b-valuation-in-bridge-data-centres-stake-sale/ · Reported
+- **D4** [P] Digital Edge explored a sale at up to c.US$10bn; PDG ran a strategic review for a minority sale · w.media · https://w.media/?p=39681 · Reported
+- **D5** [P] Blue Owl put the Stack APAC sale on hold after failing to agree valuation with a BlackRock-backed group (sought >US$30bn) · The Edge Malaysia · https://theedgemalaysia.com/node/829241 (Dec 2026) · Reported, check
+- **D6** [P] Q1 2026 DC M&A value c.US$16.5bn (White & Case) · https://mergers.whitecase.com/explorer/charticle/print/3699296 · Reported
+
+## Lens 3 · Pricing and returns
+- **D7** [P] Hyperscale rates (100+ MW deals) rose 28–34% in 2026 in Seoul, Osaka, Melbourne, Tokyo and Singapore; Melbourne +32%, Tokyo +31%, Singapore +28%, Sydney +16%, Hong Kong flat · datacenterHawk 3Q26 · https://datacenterhawk.com/cmsstatic/3q26-apac-report.pdf · Reported (primary PDF available)
+- **D8** [P] Johor has the lowest rates for 100+ MW deals, c.half of Northern Virginia's · datacenterHawk 3Q26 (same) · Reported
+- **D9** [P] Asking rents for 250–500 kW were stable in Q1 2026: Singapore c.US$403/kW/month, Tokyo US$280, Sydney US$188 · CBRE · https://www.cbre.com/insights/reports/global-data-center-trends-2026 · Reported
+- **D10** [P] Japan is APAC's costliest build market at US$19.2m/MW, Singapore US$17.9m/MW · Cushman & Wakefield · https://www.cushmanwakefield.com/en/singapore/news/apac-dc-market-faces-structural-cost-shift-amid-rising-ai-requirements · Reported
+
+## Lens 10 · Technology
+- **D11** [P] APAC AI halls now support 140–150 kW per rack (PDG Tokyo TY1 >140 kW; STT GDC Bangkok ≥150 kW) vs 3–10 kW for air-cooled legacy halls · Mordor/Vertiv · https://www.mordorintelligence.com/industry-reports/asia-pacific-data-center-sustainable-cooling-market · Unverified (vendor/research aggregator)
+- **D12** [P] Liquid-cooling retrofit c.US$2m/MW vs >US$11m/MW greenfield, but conversions disrupt tenants · STL Partners · https://stlpartners.com/?p=522064 · Reported
+- **D13** [P] Inference demand is concentrating in metros (Singapore, Osaka, Mumbai, Seoul) for latency and sovereignty · CapitaLand · https://www.capitaland.com/en/about-capitaland/newsroom/perspectives/insights/2026/asia-pacific-vs-the-united-states--two-fundamentally-different-d.html · Reported
+- **D14** [P] Data-centre availability across major APAC markets fell 43% y/y in Q1 2026; Singapore vacancy 2% · CBRE via w.media · https://w.media/special-report-hyperscale-ai-drive-apacs-dc-growth-amid-power-regulatory-constraints-cbre/ · Reported
+
+## Lens 11 · Geography (adds to trial 1 E12–E16)
+- **D15** [P] Transgrid points new connections to regional NSW, such as the Hunter and Riverina · Transgrid (Aug 2026) · https://www.transgrid.com.au/media/d2raj504/20260820-sydney-basin-network-capacity-update.pdf · Verified (PDF)
