@@ -34,3 +34,4 @@ Checked at source with `scripts/check_source.py` (curl + keyword grep; ~1k token
 - WSJ/Wells Fargo quote: no public copy found. Kept WSJ and added Moody's (public, verified) as a second source on the same T3 row.
 - Scout rule R5 added (paywall → public alternative or leave out).
 - Example counts: [10, 11, 11, 9, 10, 9, 10].
+- v3.3: The Information (paywalled) on Blackstone/Coatue passing on Lambda; public alternative AI Weekly verified. Added to T4 (now 10 examples). Counts: [10, 11, 11, 10, 10, 9, 10].

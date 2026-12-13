@@ -1,5 +1,5 @@
 {
- "title": "APAC Data Centre Key Themes 2026 and Predictions for 2027 (v3.2)",
+ "title": "APAC Data Centre Key Themes 2026 and Predictions for 2027 (v3.3)",
  "recap": {
   "heading": "2026: What we've seen",
   "lead": "Capital, power and delivery capability, rather than demand, separated the market in 2026: buyers kept pre-committing, but financing, location and valuations increasingly rewarded those who could prove delivery.",
@@ -302,6 +302,12 @@
       "Daloopa",
       "https://daloopa.com/blog/analyst-pov/ai-data-center-cap-rates-neoclouds-vs-reits",
       "2026"
+     ],
+     [
+      "Equity priced customer concentration: Blackstone and Coatue, reported leads of Lambda's up to US$4bn pre-IPO round at a US$14.5bn pre-money valuation, passed; one Anthropic deal accounts for US$35bn of Lambda's US$50bn backlog",
+      "AI Weekly, citing The Information",
+      "https://aiweekly.co/alerts/blackstone-coatue-pass-on-lambdas-145b-pre-ipo-round",
+      "Dec 2026"
      ]
     ]
    },
@@ -601,7 +607,7 @@
  },
  "evidence_note": [
   "Facts are drawn from Vantage internal tracking and research, TMT Finance* and public sources; public sources are linked. * marks subscription content.",
-  "Verification (Auditor v0.4): load-bearing public claims were checked at source on 13 Dec 2026 (Wood Mackenzie via Intelligent CIO, datacenterHawk, Cushman & Wakefield, Transgrid, NST, Developing Telecoms, Reuters via WHTC, The Edge, Mingtiandi, Fortune, The Tech Capital, Kitco/Reuters, Light Reading, Korea Times, Shulman, Moody's, GCN citing Bloomberg). Other public examples are as reported by the named outlet; WSJ (paywalled; the timing point is corroborated by Moody's) and Morgan Stanley Research (slide seen via a social post) are Reported, and both concern US neoclouds. Internal examples follow the Vantage tracker as of 2026 YTD.",
+  "Verification (Auditor v0.4): load-bearing public claims were checked at source on 13 Dec 2026 (Wood Mackenzie via Intelligent CIO, datacenterHawk, Cushman & Wakefield, Transgrid, NST, Developing Telecoms, Reuters via WHTC, The Edge, Mingtiandi, Fortune, The Tech Capital, Kitco/Reuters, Light Reading, Korea Times, Shulman, Moody's, GCN citing Bloomberg, AI Weekly citing The Information). Other public examples are as reported by the named outlet; WSJ (paywalled; the timing point is corroborated by Moody's) and Morgan Stanley Research (slide seen via a social post) are Reported, and both concern US neoclouds. Internal examples follow the Vantage tracker as of 2026 YTD.",
   "Caveats: Malaysia's MYR89.64/kW load charge is from press reports citing Bernama, not the Energy Commission notice. Anthropic's Donghae commitment is a reported non-binding letter of intent; Anthropic–NTT DATA Osaka is in talks. Japan's subsidy is reported at up to 50% for fully decarbonised data centres; other rates vary by source. Australian causer-pays and 'use it or pay for it' items are proposals under consultation."
  ],
  "qa": [
