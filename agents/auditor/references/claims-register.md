@@ -13,7 +13,20 @@ Auditor's verdicts, reused across runs (re-check after 90 days). Seeded from tes
 | Lane Cove and Perth withdrawals | Unsourced | — | 13 Dec 2026 |
 | AirTrunk targeting an H1 2027 IPO | Unsourced | — | 13 Dec 2026 |
 | Microsoft walked away from c.2 GW in 2025 | Unsourced | — | 13 Dec 2026 |
-| Malaysia connection charge RM89.64/kW | Reported | NST, AOL/Reuters; not checked against TNB or the Energy Commission | 13 Dec 2026 |
+| Malaysia load charge MYR89.64/kW (from MYR8.50) for new DCs; ≥30% renewables | Reported (named secondary, opened) | Developing Telecoms citing Bernama, 4 Dec 2026; not checked against the Energy Commission | 13 Dec 2026 |
 | NVIDIA US$32bn neocloud commitments (10-Q) | Unverified (quoted from a post) | — | 13 Dec 2026 |
 | Remote Access Security Act (proposed) | Unsourced | — | 13 Dec 2026 |
 | DayOne: Vision Fund stake | Unverified (F-1 principal shareholders not retrieved) | — | 13 Dec 2026 |
+| APAC DC pipeline record 26.5 GW H1 2026 (4.8 GW UC, 21.7 GW planned) | Verified | Cushman & Wakefield release, 5 Aug 2026 | 13 Dec 2026 |
+| APAC pipeline 137 GW; 53 GW (38%) advanced enough to progress | Verified (as Wood Mackenzie's estimate) | Intelligent CIO, 10 Dec 2026 | 13 Dec 2026 |
+| 94% of APAC leasing in 2026 preleased; Melbourne 1,546 MW, Johor 1,279 MW, Jakarta 973 MW, Sydney 710 MW absorbed so far in 2026 | Verified (as datacenterHawk's data) | w.media, 23 Nov 2026 | 13 Dec 2026 |
+| Malaysia: large DCs bear cost of extra power infrastructure; task force vets proposals | Verified | NST, 2 Dec 2026 | 13 Dec 2026 |
+| Sydney basin limited capacity; >20 GW enquiries; augmentation could unlock up to 2 GW | Verified | Transgrid letter, 20 Aug 2026 | 13 Dec 2026 |
+| Lenders may require US licence before drawdown; Zankore up to US$3.1bn undrawn, syndication stalled; SEA DC syndicated loans US$48bn since 2023 (Natixis); Nvidia guarantees | Verified | Reuters via WHTC, 4 Dec 2026 | 13 Dec 2026 |
+| Aolani Cloud US$480m loan frozen | Unverified — cut | Not in cited Reuters piece | 13 Dec 2026 |
+| US chip rule: licences for Indonesia, Malaysia, Singapore, Thailand, Brazil; effective 19 Nov 2026 | Verified | Reuters via WHTC, 4 Dec 2026 (Akin Gump 403) | 13 Dec 2026 |
+| US chip rule: US-HQ end-user exemption; comments due 19 Jan 2027 | Unverified — cut | Akin Gump inaccessible | 13 Dec 2026 |
+| Anthropic non-binding LOI + exclusive talks, GS 2.4 GW Donghae | Reported | AI Weekly citing KED Global, 1 Dec 2026 | 13 Dec 2026 |
+| AirTrunk ¥191.6bn TOK1 green loan | Unverified — cut | Wikipedia only | 13 Dec 2026 |
+| Firmus withdrew ASX listing application | Unverified — cut | Blog only | 13 Dec 2026 |
+| Meta 168 MW first phase at Reliance Jamnagar | Unverified — cut | Not in opened source | 13 Dec 2026 |

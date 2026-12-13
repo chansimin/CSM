@@ -1,0 +1,378 @@
+{
+ "title": "APAC Data Centre Key Themes 2026 and Predictions for 2027",
+ "subtitle": "Vantage APAC Market Strategy · Trial 1 of the agent system · Draft for review · 13 December 2026",
+ "legend": "Examples are tagged by evidence type: public sources in blue, Vantage evidence in orange. This trial used public sources only.",
+ "recap": {
+  "heading": "2026 in review: six themes",
+  "lead": "Demand for APAC capacity reached a record in 2026, but delivery, not demand, set the pace. Power, capital and chip licences increasingly decided which projects moved.",
+  "themes": [
+   {
+    "headline": "Demand reached a record in 2026, but delivery set the pace, as little of the pipeline was ready to build.",
+    "statements": [
+     "Customers committed early, with nearly all APAC leasing signed before the capacity was built.",
+     "The real constraint was readiness: power, permits and equipment, rather than demand, decided which projects moved."
+    ],
+    "sowhat": "Deliverable, powered capacity now shapes our pricing power more than headline pipeline does, making delivery certainty a commercial asset.",
+    "visual": "v1",
+    "examples": [
+     [
+      "Pipeline at a record: the APAC development pipeline reached 26.5 GW in H1 2026, with 4.8 GW under construction and 21.7 GW planned",
+      "Cushman & Wakefield",
+      "https://www.cushmanwakefield.com/en/singapore/news/2026/08/apac-dc-h1-2026",
+      "Aug 2026"
+     ],
+     [
+      "Little of it is ready: of a 137 GW APAC pipeline, only 53 GW (38%) is advanced enough to progress, according to Wood Mackenzie",
+      "Intelligent CIO",
+      "https://www.intelligentcio.com/apac/2026/12/10/apac-data-centre-pipeline-reaches-137-gw-but-just-38-is-advanced-enough-to-progress/",
+      "Dec 2026"
+     ],
+     [
+      "Demand was pre-committed: 94% of APAC leasing in 2026 was preleased, according to datacenterHawk",
+      "w.media",
+      "https://w.media/?p=45530",
+      "Nov 2026"
+     ],
+     [
+      "Power ranked first: CBRE ranks power availability as the most pressing development issue, ahead of construction costs",
+      "CBRE",
+      "https://www.cbre.com/insights/reports/2026-asia-pacific-data-centre-trends-and-outlook",
+      "May 2026"
+     ]
+    ]
+   },
+   {
+    "headline": "Power became a priced and rationed input in 2026: governments began charging large loads for grid capacity and allocating it selectively.",
+    "statements": [
+     "Policymakers moved to stop households funding data-centre grid costs and to deter speculative capacity reservations.",
+     "The real shift was who pays: in some markets, a connection now carries an upfront cost and may carry a use-it-or-pay obligation."
+    ],
+    "sowhat": "Grid access now carries an upfront price in some markets, making power reservations a capital decision rather than a planning step.",
+    "visual": "v2",
+    "examples": [
+     [
+      "Malaysia moved costs to data centres: large data centres will bear the cost of additional power plants and grid infrastructure, with a task force vetting new proposals",
+      "NST",
+      "https://www.nst.com.my/amp/news/nation/2026/12/1591085/data-centres-pay-extra-power-capacity-not-households",
+      "Dec 2026"
+     ],
+     [
+      "Malaysia raised the load charge: new data centres pay MYR89.64/kW, up from MYR8.50/kW, and must source at least 30% of power from renewables",
+      "Developing Telecoms",
+      "https://developingtelecoms.com/telecom-technology/energy-sustainability/21234-new-data-centre-projects-in-malaysia-to-pay-ten-times-more-for-electricity.html",
+      "Dec 2026"
+     ],
+     [
+      "Australia is consulting on who pays: the AEMC opened consultation on cost recovery for network augmentations",
+      "AEMC",
+      "https://www.aemc.gov.au/sites/default/files/2026-09/Cost%20recovery%20for%20network%20augmentations%20-%20Consultation%20paper%201_0.pdf",
+      "Sep 2026"
+     ],
+     [
+      "Reserved capacity may carry a charge: Transgrid has proposed a 'use it or pay for it' rule for data-centre connections",
+      "w.media",
+      "https://w.media/transgrid-pushes-use-it-or-pay-for-it-rule-to-manage-data-centre-demand-surge/",
+      "2026"
+     ],
+     [
+      "Singapore allocated rather than opened: 200 MW was awarded to four operators under DC-CFA2, with efficiency and renewables conditions",
+      "DCD",
+      "https://www.datacenterdynamics.com/en/news/singapore-govt-allocates-200mw-of-power-for-four-data-center-developers-on-jurong-island/",
+      "2026"
+     ]
+    ]
+   },
+   {
+    "headline": "Leasing moved towards markets with available power, but the new hubs still depend on grid upgrades to scale.",
+    "statements": [
+     "Melbourne overtook Johor and Sydney in absorption as Sydney's grid approached its limit for large new loads.",
+     "The real divide was grid headroom: Japan and India steered new campuses towards regions with room to connect."
+    ],
+    "sowhat": "Site selection now turns on grid headroom as much as on proximity to demand, making early network engagement part of the market-entry decision.",
+    "visual": "v3",
+    "examples": [
+     [
+      "Melbourne led APAC: 1,546 MW absorbed so far in 2026, ahead of Johor (1,279 MW), Jakarta (973 MW) and Sydney (710 MW), according to datacenterHawk",
+      "w.media",
+      "https://w.media/?p=45530",
+      "Nov 2026"
+     ],
+     [
+      "Sydney is near its limit: Transgrid has limited capacity for further large connections, has received enquiries for more than 20 GW, and sees augmentation unlocking up to 2 GW",
+      "Transgrid",
+      "https://www.transgrid.com.au/media/d2raj504/20260820-sydney-basin-network-capacity-update.pdf",
+      "Aug 2026"
+     ],
+     [
+      "Japan funds regional models: MIC selected FY2026 watt-bit demonstration projects, including a Kyushu Electric-led distributed data-centre model",
+      "MIC",
+      "https://www.soumu.go.jp/main_sosiki/joho_tsusin/eng/pressrelease/2026/7/15_1.html",
+      "Jul 2026"
+     ],
+     [
+      "India's coast gains scale: Google and AdaniConneX are developing a gigawatt-scale AI campus in Visakhapatnam, at c.US$15bn over five years",
+      "Outlook Business",
+      "https://www.outlookbusiness.com/explainers/indias-data-centre-boom-adani-reliance-bharti-in-fast-lane-in-a-crowded-field",
+      "2026"
+     ]
+    ]
+   },
+   {
+    "headline": "Capital became a dividing line in 2026: lenders kept funding strong credits, while neocloud loans and listings stalled.",
+    "statements": [
+     "Banks kept lending to Asian data centres but added conditions, especially where AI chips or newer borrowers were involved.",
+     "The real divide was credit and certainty: strong tenants and licensed chips drew capital, while other projects waited."
+    ],
+    "sowhat": "Tenant credit and chip-licence certainty now shape our cost of capital, making customer mix a financing decision as much as a commercial one.",
+    "visual": null,
+    "examples": [
+     [
+      "Lending continued at scale: syndicated loans for Southeast Asian data centres have totalled US$48bn since 2023, according to Natixis",
+      "Reuters via WHTC",
+      "https://whtc.com/2026/12/04/new-us-chip-curbs-prompt-tighter-bank-scrutiny-of-asia-ai-data-centre-financing/",
+      "Dec 2026"
+     ],
+     [
+      "Neocloud facilities stalled: Indonesia's Zankore signed an up to US$3.1bn facility in September, but syndication stalled and it remains undrawn",
+      "Reuters via WHTC",
+      "https://whtc.com/2026/12/04/new-us-chip-curbs-prompt-tighter-bank-scrutiny-of-asia-ai-data-centre-financing/",
+      "Dec 2026"
+     ],
+     [
+      "Listings were deferred: AirTrunk reportedly delayed its US$1.5bn Singapore REIT IPO, and DayOne reportedly shelved its US IPO plans",
+      "Bisnow; DealStreetAsia",
+      "https://www.bisnow.com/news/national/data-center-capital-markets/data-center-firm-airtrunk-may-delay-1-5b-ipo",
+      "2026",
+      "https://dealstreetasia.com/stories/dayone-us-ipo-plans-501861"
+     ],
+     [
+      "Vendors stepped in: Nvidia has offered financial guarantees, residual-value support and compute-rental commitments",
+      "Reuters via WHTC",
+      "https://whtc.com/2026/12/04/new-us-chip-curbs-prompt-tighter-bank-scrutiny-of-asia-ai-data-centre-financing/",
+      "Dec 2026"
+     ],
+     [
+      "Global neoclouds felt the same pressure: Nscale paused its Anthropic-linked US campus while it seeks financing, targeting a Q1 2027 close",
+      "CNBC",
+      "https://www.cnbc.com/2026/12/11/the-tech-download-nscale-financing.html",
+      "Dec 2026"
+     ]
+    ]
+   },
+   {
+    "headline": "Export controls became a financing condition in Southeast Asia: licences began to shape which AI projects banks would fund.",
+    "statements": [
+     "New US rules require licences for advanced chips going to data centres in four Southeast Asian markets.",
+     "The real effect was on financing: lenders began to ask for licence evidence before releasing funds for chips."
+    ],
+    "sowhat": "Customer licence status now affects lender appetite for Southeast Asian campuses, making tenant due diligence part of the financing case.",
+    "visual": null,
+    "examples": [
+     [
+      "Licences are now required: rules effective 19 November require licences for advanced chip exports to Indonesia, Malaysia, Singapore and Thailand, as well as Brazil",
+      "Reuters via WHTC",
+      "https://whtc.com/2026/12/04/new-us-chip-curbs-prompt-tighter-bank-scrutiny-of-asia-ai-data-centre-financing/",
+      "Dec 2026"
+     ],
+     [
+      "Lenders may gate drawdowns: banks may require borrowers to show a US licence before drawing funds for chips",
+      "Reuters via WHTC",
+      "https://whtc.com/2026/12/04/new-us-chip-curbs-prompt-tighter-bank-scrutiny-of-asia-ai-data-centre-financing/",
+      "Dec 2026"
+     ],
+     [
+      "Projects face more scrutiny: BMI expects Southeast Asian data-centre projects to come under greater scrutiny under the new curbs",
+      "TechNode Global",
+      "https://technode.global/2026/11/20/new-us-chip-curbs-put-southeast-asian-data-center-projects-under-greater-scrutiny-bmi/",
+      "Nov 2026"
+     ]
+    ]
+   },
+   {
+    "headline": "AI labs and national programmes emerged as anchors for new Asian campuses, but most commitments remain at intent stage.",
+    "statements": [
+     "AI labs, hyperscalers and governments backed gigawatt-scale campuses in Korea and India.",
+     "The real gap was bankability: letters of intent and national targets do not yet carry the credit of signed leases."
+    ],
+    "sowhat": "AI-lab demand offers scale before it offers credit, making contract form and credit support as important as headline capacity.",
+    "visual": null,
+    "examples": [
+     [
+      "An AI lab is in exclusive talks in Korea: Anthropic reportedly signed a non-binding letter of intent and entered exclusive talks to anchor GS Group's planned 2.4 GW Donghae campus",
+      "AI Weekly, citing KED Global",
+      "https://aiweekly.co/alerts/anthropic-signs-loi-to-anchor-gss-24-gw-donghae-ai-campus",
+      "Dec 2026"
+     ],
+     [
+      "Hyperscaler-anchored scale moves faster: SK's Ulsan AI campus with AWS is nearing 900 MW, according to SK's chairman",
+      "Korea Times",
+      "https://www.koreatimes.co.kr/business/tech-science/20260913/sk-chairman-says-ulsan-ai-data-center-expansion-nearing-900-megawatts",
+      "Sep 2026"
+     ],
+     [
+      "Korea set a national target: the government plans 18.4 GW of AI data-centre capacity by 2035",
+      "Light Reading",
+      "https://www.lightreading.com/data-centers/south-korea-plans-massive-18-4gw-ai-data-center-buildout-by-2035",
+      "2026"
+     ],
+     [
+      "India draws lab interest: OpenAI is reportedly planning at least 1 GW in India under Stargate, with site and timing unconfirmed",
+      "DCD",
+      "https://www.datacenterdynamics.com/en/news/openai-plans-data-center-in-india-report/",
+      "2026"
+     ]
+    ]
+   }
+  ]
+ },
+ "outlook": {
+  "heading": "2027 outlook: seven predictions",
+  "lead": "We expect 2027 to reward deliverability and credit: capacity is likely to remain scarce, while power costs, financing conditions and chip licences separate projects that proceed from those that wait.",
+  "calls": [
+   {
+    "id": "P1",
+    "headline": "Demand is likely to stay ahead of delivery in 2027, but the gap may be widest for unpowered and non-IG projects.",
+    "expect": "Most new supply is already preleased, so delay rather than vacancy is the main risk. Outcomes depend on grid upgrades, equipment lead times and financing.",
+    "up": "If grid augmentations and equipment deliveries accelerate, more preleased capacity goes live on time, easing pressure on hyperscalers in constrained hubs.",
+    "down": "If power and financing delays compound, more preleased projects slip, pushing customers towards operators with live or powered capacity.",
+    "sowhat": "Delivery certainty is likely to command a premium, making powered land and equipment slots a pricing lever rather than an operating detail.",
+    "conf": "Medium-high",
+    "score": "Delivered 2027 capacity vs JLL's expected 4.8 GW of new supply (78% preleased)"
+   },
+   {
+    "id": "P2",
+    "headline": "Grid cost may become a standard line item in 2027: more markets are likely to make large loads pay for capacity.",
+    "expect": "Australia is the likeliest next market, given the AEMC consultation and Transgrid's proposals. The outcome depends on how regulators weigh household costs against investment.",
+    "up": "If rules are clear and stable, developers can price grid costs into contracts, improving certainty for well-capitalised operators.",
+    "down": "If rules arrive late or apply to existing reservations, holding capacity becomes costlier, hurting developers with large undeveloped land banks.",
+    "sowhat": "Holding unused grid capacity may carry a direct cost, making phasing and reservation size a returns decision.",
+    "conf": "Medium-high",
+    "score": "At least one APAC market beyond Malaysia finalises a large-load cost rule by end-2027"
+   },
+   {
+    "id": "P3",
+    "headline": "Debt is likely to remain available for IG-anchored projects in 2027, but neocloud borrowers may face cancellations and tighter terms.",
+    "expect": "Lenders are adding conditions rather than withdrawing. Neocloud outcomes depend on chip licences, vendor support and the payment record of AI-lab customers.",
+    "up": "If licences are granted quickly and vendor support expands, stalled neocloud facilities could syndicate, reopening a second tier of AI demand.",
+    "down": "If licences stall or AI-lab payments slip, lenders may cancel undrawn facilities, concentrating capital further on hyperscaler-anchored projects.",
+    "sowhat": "Lender appetite is likely to track tenant credit closely, making neocloud exposure a cost-of-capital decision as well as a growth decision.",
+    "conf": "Medium",
+    "score": "At least one signed APAC neocloud facility is publicly reported cancelled or restructured"
+   },
+   {
+    "id": "P4",
+    "headline": "Licensing may become a market divider in 2027: Southeast Asian AI capacity is likely to split between licensed and unlicensed demand.",
+    "expect": "Projects serving licensed customers are likely to proceed, while those relying on unlicensed demand may slow. The pace depends on how quickly licences are granted.",
+    "up": "If licences are granted quickly and predictably, Southeast Asian AI projects regain lender confidence, supporting Johor and Jakarta leasing.",
+    "down": "If licensing is slow or narrow, AI demand may shift to markets outside the rule, weakening the pipeline in Johor in particular.",
+    "sowhat": "Customer licence status may affect both leasing pace and lender appetite, making tenant screening part of the investment case.",
+    "conf": "Medium",
+    "score": "Johor's share of APAC absorption in 2027 falls below its 2026 share (datacenterHawk)"
+   },
+   {
+    "id": "P5",
+    "headline": "The listing window may reopen in 2027, but likely only for stabilised, IG-anchored platforms rather than developers or neoclouds.",
+    "expect": "We treat this as a hypothesis to test in 2027 rather than a firm call. It depends on equity markets' view of AI valuations and on the delayed listings returning.",
+    "up": "If stabilised platforms list successfully, valuation benchmarks firm and capital recycling becomes easier for established operators.",
+    "down": "If deferred listings stay shelved, sponsors may rely longer on private capital, at a higher cost for platforms that still need growth equity.",
+    "sowhat": "A selective listing window would favour stabilised portfolios, making asset maturity a factor in the timing of capital recycling.",
+    "conf": "Low-medium",
+    "score": "At least one APAC data-centre listing of US$1bn or more prices in 2027"
+   },
+   {
+    "id": "P6",
+    "headline": "AI-lab commitments in Asia may convert to binding leases in 2027, but mainly where a hyperscaler or sponsor supports the credit.",
+    "expect": "Letters of intent are likely to convert slowly. Conversion depends on lab funding, credit support and whether developers can finance the first phases.",
+    "up": "If a lab commitment converts with strong credit support, it sets a financeable template for direct AI-lab leasing in the region.",
+    "down": "If commitments stay non-binding, developers that pre-built for lab demand may carry vacant or unfinanced capacity.",
+    "sowhat": "AI-lab demand may offer scale before credit, making credit support a precondition for pricing rather than a negotiating point.",
+    "conf": "Medium",
+    "score": "At least one AI-lab letter of intent in APAC is reported to convert to a binding agreement"
+   },
+   {
+    "id": "P7",
+    "headline": "Inference demand may bring metro capacity back into focus in 2027, though large training campuses are likely to keep leading absorption.",
+    "expect": "We treat this as a hypothesis to test in 2027 rather than a firm call. JLL expects inference could overtake training as the main AI requirement in 2027.",
+    "up": "If inference grows as expected, latency-sensitive demand lifts leasing in metro markets with existing power, such as Tokyo, Singapore and Sydney.",
+    "down": "If training demand keeps dominating, absorption stays concentrated in remote, power-rich campuses, and metro capacity sees slower growth.",
+    "sowhat": "Metro sites may regain strategic value for inference, making existing urban capacity a portfolio asset rather than a legacy one.",
+    "conf": "Low-medium",
+    "score": "Metro markets' share of APAC absorption rises in 2027 vs 2026"
+   }
+  ],
+  "bottomline": "The question for 2027 is less how much capacity APAC needs than which projects can secure the power, credit and licences to deliver it."
+ },
+ "qa": [
+  [
+   "How much of the pipeline can actually be built?",
+   "Wood Mackenzie judges only 38% of a 137 GW APAC pipeline advanced enough to progress, so delivery, not demand, is the binding constraint (E2)."
+  ],
+  [
+   "Are banks pulling back from Asian data centres?",
+   "No: lending continues, with US$48bn of Southeast Asian syndicated loans since 2023, but conditions have tightened for neoclouds and chip-dependent borrowers (E24, E18)."
+  ],
+  [
+   "Does the new US chip rule affect our customers?",
+   "It requires licences for advanced chips going to Indonesia, Malaysia, Singapore and Thailand from 19 November; exposure depends on each tenant's licence position (E25)."
+  ],
+  [
+   "How firm is AI-lab demand in Asia?",
+   "Largely at intent stage: Anthropic's Donghae commitment is a reported non-binding letter of intent with exclusive talks (E28)."
+  ],
+  [
+   "What does Malaysia's new load charge mean for Johor?",
+   "New data centres pay MYR89.64/kW against MYR8.50/kW before, which raises the cost of reserving capacity that is not yet used (E7)."
+  ]
+ ],
+ "visuals": {
+  "v1": {
+   "type": "bar",
+   "title": "Most of the APAC pipeline is not yet ready to build",
+   "labels": [
+    "Total pipeline",
+    "Advanced enough to progress"
+   ],
+   "values": [
+    137,
+    53
+   ],
+   "unit": "GW",
+   "highlight": 1,
+   "source": "Source: Wood Mackenzie, via Intelligent CIO (Dec 2026)"
+  },
+  "v2": {
+   "type": "bar",
+   "title": "Malaysia's load charge for new data centres rose more than tenfold",
+   "labels": [
+    "Previous",
+    "New"
+   ],
+   "values": [
+    8.5,
+    89.64
+   ],
+   "unit": "MYR/kW",
+   "highlight": 1,
+   "source": "Source: Developing Telecoms, citing Bernama (Dec 2026)"
+  },
+  "v3": {
+   "type": "barh",
+   "title": "Melbourne led APAC absorption in 2026",
+   "labels": [
+    "Melbourne",
+    "Johor",
+    "Jakarta",
+    "Sydney"
+   ],
+   "values": [
+    1546,
+    1279,
+    973,
+    710
+   ],
+   "unit": "MW absorbed, 2026 to date",
+   "highlight": 0,
+   "source": "Source: datacenterHawk 3Q 2026, via w.media (Nov 2026)"
+  }
+ }
+}

@@ -5,7 +5,7 @@ description: The Visualiser is the visual storyteller for Vantage APAC Market St
 
 # Visualiser: visual storyteller
 
-> **Status: v0.2 draft.** Runs once, after Boss (stress test 1, R3A); Strategist may call it earlier only for a framework that shapes a theme. Open question: how visual to go (Q10).
+> **Status: v0.2 draft.** Runs once, after Boss (stress test 1, R3A); Strategist may call it earlier only for a framework that shapes a theme. How visual: one per key message, only where it makes the point faster than text (user pick 10B).
 
 ## Objective
 Make each key message land in one glance where a visual can do that better than words, and leave it as text where it cannot.

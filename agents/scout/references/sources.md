@@ -64,3 +64,28 @@ Seeded 13 Dec 2026 from Key Themes v2 (Boss) and the handover. New sources arriv
 - **TMT Finance** – On request via Chrome extension · Subscription · used by: scout, keeper
 - **Asia Loan Financing Pipeline** – 16 Oct 2026 · Subscription · used by: scout, keeper
 - **DCByte** – Mark as subscription; do not reproduce at length · Subscription · used by: scout, auditor
+
+## Added in trial 1 (13 Dec 2026)
+
+- **Cushman & Wakefield** – [www.cushmanwakefield.com](https://www.cushmanwakefield.com/en/singapore/news/2026/08/apac-dc-h1-2026) · Public · used by: scout, auditor · added: trial 1 (13 Dec 2026)
+- **w.media, citing datacenterHawk** – [w.media](https://w.media/?p=45530) · Public · used by: scout, auditor · added: trial 1 (13 Dec 2026)
+- **JLL** – [www.jll.com](https://www.jll.com/en-sea/insights/market-dynamics/asia-pacific-data-centre) · Public · used by: scout, auditor · added: trial 1 (13 Dec 2026)
+- **Developing Telecoms, citing Bernama** – [developingtelecoms.com](https://developingtelecoms.com/telecom-technology/energy-sustainability/21234-new-data-centre-projects-in-malaysia-to-pay-ten-times-more-for-electricity.html) · Public · used by: scout, auditor · added: trial 1 (13 Dec 2026)
+- **The Star** – [www.thestar.com.my](https://www.thestar.com.my/business/business-news/2026/09/08/data-centres-account-for-928-of-total-electricity-consumption) · Public · used by: scout, auditor · added: trial 1 (13 Dec 2026)
+- **DCD** – [www.datacenterdynamics.com](https://www.datacenterdynamics.com/en/news/singapore-govt-allocates-200mw-of-power-for-four-data-center-developers-on-jurong-island/) · Public · used by: scout, auditor · added: trial 1 (13 Dec 2026)
+- **Transgrid** – [www.transgrid.com.au](https://www.transgrid.com.au/media/d2raj504/20260820-sydney-basin-network-capacity-update.pdf) · Public · used by: scout, auditor · added: trial 1 (13 Dec 2026)
+- **MIC** – [www.soumu.go.jp](https://www.soumu.go.jp/main_sosiki/joho_tsusin/eng/pressrelease/2026/7/15_1.html) · Public · used by: scout, auditor · added: trial 1 (13 Dec 2026)
+- **Korea Herald** – [www.koreaherald.com](https://www.koreaherald.com/article/10514856) · Public · used by: scout, auditor · added: trial 1 (13 Dec 2026)
+- **Outlook Business** – [www.outlookbusiness.com](https://www.outlookbusiness.com/explainers/indias-data-centre-boom-adani-reliance-bharti-in-fast-lane-in-a-crowded-field) · Public · used by: scout, auditor · added: trial 1 (13 Dec 2026)
+- **Reuters via WHTC** – [whtc.com](https://whtc.com/2026/12/04/new-us-chip-curbs-prompt-tighter-bank-scrutiny-of-asia-ai-data-centre-financing/) · Public · used by: scout, auditor · added: trial 1 (13 Dec 2026)
+- **Wikipedia** – [en.wikipedia.org](https://en.wikipedia.org/wiki/AirTrunk) · Public · used by: scout, auditor · added: trial 1 (13 Dec 2026)
+- **FourWeekMBA** – [fourweekmba.com](https://fourweekmba.com/ai-airtrunk-delays-1-5b-ipo-after-nvidia-backed-firmus-exit/) · Public · used by: scout, auditor · added: trial 1 (13 Dec 2026)
+- **Akin Gump** – [www.akingump.com](https://www.akingump.com/en/insights/alerts/bis-issues-interim-final-rule-restricting-remote-access-to-advanced-semiconductors-adding-five-countries-to-advanced-computing-license-requirements-and-formally-rescinding-ai-diffusion-rule) · Public · used by: scout, auditor · added: trial 1 (13 Dec 2026)
+- **TechNode Global** – [technode.global](https://technode.global/2026/11/20/new-us-chip-curbs-put-southeast-asian-data-center-projects-under-greater-scrutiny-bmi/) · Public · used by: scout, auditor · added: trial 1 (13 Dec 2026)
+- **AI Weekly** – [aiweekly.co](https://aiweekly.co/alerts/anthropic-signs-loi-to-anchor-gss-24-gw-donghae-ai-campus) · Public · used by: scout, auditor · added: trial 1 (13 Dec 2026)
+- **Korea Times** – [www.koreatimes.co.kr](https://www.koreatimes.co.kr/business/tech-science/20260913/sk-chairman-says-ulsan-ai-data-center-expansion-nearing-900-megawatts) · Public · used by: scout, auditor · added: trial 1 (13 Dec 2026)
+- **Light Reading** – [www.lightreading.com](https://www.lightreading.com/data-centers/south-korea-plans-massive-18-4gw-ai-data-center-buildout-by-2035) · Public · used by: scout, auditor · added: trial 1 (13 Dec 2026)
+- **DCD** – [www.datacenterdynamics.com](https://www.datacenterdynamics.com/en/news/openai-plans-data-center-in-india-report/) · Public · used by: scout, auditor · added: trial 1 (13 Dec 2026)
+- **Business Today** – [www.businesstoday.in](https://www.businesstoday.in/technology/news/story/from-mumbai-to-jamnagar-indias-data-centre-map-is-rapidly-expanding-shows-report-538760-2026-06-23) · Public · used by: scout, auditor · added: trial 1 (13 Dec 2026)
+- **JLL** – [www.jll.com](https://www.jll.com/en-uk/insights/market-outlook/global-data-centers) · Public · used by: scout, auditor · added: trial 1 (13 Dec 2026)
+- **Cushman & Wakefield** – [www.cushmanwakefield.com](https://www.cushmanwakefield.com/en/insights/apac-data-centre-construction-cost-guide) · Public · used by: scout, auditor · added: trial 1 (13 Dec 2026)

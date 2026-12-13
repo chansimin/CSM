@@ -18,3 +18,8 @@ Live view: Punch's agent hotel (Coach's room). Level = major version.
 | 13 Dec 2026 | Strategist (planned) | — | Trimmed to Theme builder + Red team; Calls tracker added; Insight writer → primer mode |
 | 13 Dec 2026 | Keeper (planned) | — | Metrics script added |
 | 13 Dec 2026 | Producer (planned) | — | Build scripts stored in the skill |
+| 13 Dec 2026 | Auditor | 0.2 → 0.3 | Round 1 picks: Q1 confidentiality on request only · Q2 verdict first (2A) · Q3 3C · Q4 4C · Q5 5C, public sources in Scout's repository only | User picks |
+| 13 Dec 2026 | Visualiser | 0.2 | Q10 = 10B (one visual per key message, only where faster than text) | User pick |
+| 13 Dec 2026 | Producer | — → 0.1 | First stored build script: agents/producer/scripts/build_themes.py (content JSON → Word, charts, calls tracker, Q&A) | Trial 1 |
+| 13 Dec 2026 | Auditor script | — | fact_diff: link pattern fixed; repeats labelled "more/fewer mentions" vs genuinely new facts | Trial 1 |
+| 13 Dec 2026 | Scout | 0.1 → 0.2 | 22 public sources added from trial 1 | Trial 1 (source intake) |

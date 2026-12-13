@@ -27,7 +27,7 @@ PATTERNS = {
     "percent": r"\d[\d.]*\s?(?:–\d[\d.]*)?\s?%",
     "quantity": r"\d[\d,.]*\s?(?:–\d[\d,.]*)?\s?(?:GW|MW|kW|bps|x|weeks|years|lenders|GPUs)\b",
     "date": r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s(?:\d{1,2},?\s)?20\d\d\b|\b\d{1,2}\s(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s20\d\d\b|\bH[12]\s20\d\d\b|\bQ[1-4]\s20\d\d\b",
-    "link": r"https?://\S+",
+    "link": r"https?://[^\s)\]]+",
     "name": r"\b(?:[A-Z][a-zA-Z&.\-]+(?:\s(?:[A-Z][a-zA-Z&.\-]+|of|and|&))*)",
 }
 STOP = set("The A An In On At For To Of And But While As If This That These Those It Its Our We Upside Downside Examples Key So What Vantage Evidence Public Bottom Capital Costs Securing Record Regulation Policy Rising Higher Winners".split())
@@ -51,9 +51,11 @@ def main(a, b):
             changed = True
             print(f"## {k}")
             for f, n in sorted(lost.items()):
-                print(f"- only in BEFORE ({n}x): {f}")
+                tag = "fewer mentions" if f in fb[k] else "only in BEFORE"
+                print(f"- {tag} ({n}x): {f}")
             for f, n in sorted(new.items()):
-                print(f"+ only in AFTER ({n}x): {f}")
+                tag = "more mentions" if f in fa[k] else "only in AFTER"
+                print(f"+ {tag} ({n}x): {f}")
     if not changed:
         print("No fact differences found.")
 
