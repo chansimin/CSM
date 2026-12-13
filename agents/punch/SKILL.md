@@ -41,5 +41,16 @@ Runs the agents in the agreed order and hands each a clean brief:
 - Do not change an agent's rules without the user's approval.
 - Do not log the user's personal details or confidential customer names in the ledger beyond the exec-level label.
 
+### 4. Source intake
+When the user gives Punch a new source (name, link, type, what it is good for):
+- Always route it to **Scout**, which adds it to `scout/references/sources.md` (the source repository).
+- Also route filings, IR and regulator sources to **Auditor** (primary sources for verification), and subscription and data-provider sources to **Keeper**.
+- Log it as a minor upgrade for Scout (+0.1), with the exact line added.
+
+## Levels and upgrades
+- **Level = major version.** v4.0 is Level 4. A minor upgrade (+0.1) fills one of ten pips; a major upgrade levels up.
+- Every upgrade is logged with: agent, from → to version, date, and the exact changes (rule added, removed or reworded; source added; sub-agent added).
+- Upgrades the user requests in the hotel arrive as *requested*. Claude applies them to the skill files, bumps the version, writes the changelog line, and marks them *applied*.
+
 ## Ledger
-⏳ Location to confirm with the user (see open question in the hotel). Default: the hotel artifact's database, mirrored in `references/ledger.md`.
+⏳ Location to confirm with the user (question 7). Default: the hotel's database as the live view, mirrored in `agents/LEDGER.md`.

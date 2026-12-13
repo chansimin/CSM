@@ -1,0 +1,66 @@
+# Scout source repository
+
+Seeded 13 Dec 2026 from Key Themes v2 (Boss) and the handover. New sources arrive via Punch and are added here.
+
+## Lending and capital markets
+
+- **Commercial Observer** – [With data centers, lenders are getting a lot more selective](https://commercialobserver.com/2026/10/data-center-financing-risks-2026/) (Oct 2026) · Public · used by: scout
+- **CRE Daily** – [AI data center debt yields hit double digits](https://www.credaily.com/?p=224674) · Public · used by: scout
+- **Bisnow** – [Neoclouds rewriting the rules of data center financing](https://www.bisnow.com/news/national/data-center-capital-markets/neoclouds-rewriting-rules-data-center-financing-135570) · Public · used by: scout
+- **Clifford Chance** – [Risk and resilience in APAC's maturing data centre market](https://www.cliffordchance.com/content/dam/cliffordchance/briefings/2026/11/risk-and-resilience-in-asia-pacifics-maturing-data-centre-market.pdf) (Nov 2026) · Public · used by: scout
+- **DealStreetAsia** – [DayOne said to shelve US IPO plans](https://dealstreetasia.com/stories/dayone-us-ipo-plans-501861) · Public · used by: scout
+- **Bisnow** – [AirTrunk reportedly delaying US$1.5bn IPO](https://www.bisnow.com/news/national/data-center-capital-markets/data-center-firm-airtrunk-may-delay-1-5b-ipo) · Public · used by: scout
+- **Dave Friedman** – [Neoclouds hold more than US$20bn of GPU-backed debt](https://davefriedman.substack.com/p/neoclouds-hold-more-than-20-billion) · Public · used by: scout
+- **VoxEU** – [AI and a wave of debt](https://cepr.org/voxeu/columns/financing-ai-buildout-risks-go-balance-sheet) · Public · used by: scout
+- **Axios** – [The growing jitters over hyperscaler debt](https://axios.com/2026/07/27/debt-data-center-oracle-goole) (Jul 2026) · Public · used by: scout
+- **Fortune** – [AI boom debt blitz tests investor demand](https://fortune.com/2026/07/17/ai-boom-debt-blitz-investor-demand-hyperscaler-bond-issuance/) (Jul 2026) · Public · used by: scout
+- **CRE Daily** – [Data center CMBS AAA bonds widen 60bps since year-end](https://www.credaily.com/?p=224676) · Public · used by: scout
+- **GlobalCapital** – [Hyperscale data center ABS spreads grind to four-year tights](https://www.globalcapital.com/article/2fz3kduawf6m9r5qb7j7k/securitization/hyperscale-data-center-abs-spreads-grind-to-four-year-tights) · Public · used by: scout
+- **The Tech Capital** – [Applied Digital prices US$1.49bn of bonds for Meta-leased Louisiana data centre](https://thetechcapital.com/applied-digital-louisiana-bonds-meta-delta-forge-1/) (Dec 2026) · Public · used by: scout
+- **Taipei Times** – [Nscale pauses work on Anthropic site amid funding lags](https://taipeitimes.com/News/biz/archives/2026/12/12/2003869309) (Dec 2026) · Public · used by: scout
+- **CNBC** – [Nscale signed US$100bn in AI deals; now it's scrambling for financing](https://www.cnbc.com/2026/12/11/the-tech-download-nscale-financing.html) (Dec 2026) · Public · used by: scout
+- **Fortune** – [AI's financial engineering could turn a tech bust into a credit crisis](https://fortune.com/2026/12/03/ai-debt-financing-meta-coreweave-credit-crisis-exposure/) (Dec 2026) · Public · used by: scout
+
+## Policy, regulation and cyber
+
+- **ESG News** – [Japan launches US$1.34bn subsidy plan for clean energy demand](https://esgnews.com/japan-launches-1-34-billion-subsidy-plan-for-clean-energy-demand/) · Public · used by: scout
+- **ESG Post** – [Japan to deploy ¥210bn in subsidies to boost clean power use](https://esgpost.com/japan-to-deploy-¥210bn-in-subsidies-to-boost-clean-power-use/) · Public · used by: scout
+- **Shulman Advisory** – [Japan subsidy scheme detail](https://shulman-advisory.com/?p=5643) · Public · used by: scout
+- **White & Case** – [How Japan is balancing data centre growth and climate goals](https://www.whitecase.com/sites/default/files/2026-01/tmt-finance-how-japan-balancing-datacentre-growth-climate-goals.pdf) · Public · used by: scout
+- **DataCenterNews Asia** – [AI-driven cyberattacks surge in Asia Pacific, IBM warns](https://datacenternews.asia/story/ai-driven-cyberattacks-surge-in-asia-pacific-ibm-warns) · Public · used by: scout
+- **Cyble** – [Asia and Pacific Threat Landscape Q1 2026](https://cyble.com/reports/Asia-and-Pacific-Threat-Landscape-Q1-2026.pdf) · Public · used by: scout
+- **Lowy Institute** – [Defending data centres in crisis and conflict scenarios](https://www.lowyinstitute.org/publications/the-new-front-line-defending-data-centres-in-crisis-and-conflict-scenarios) · Public · used by: scout
+- **IT Brief** – [Asia Pacific cyber threats rise on AI, geopolitics](https://itbrief.com.au/story/asia-pacific-cyber-threats-rise-on-ai-geopolitics) · Public · used by: scout
+- **TechRepublic** – [South Korea's AI push leans on Nvidia infrastructure](https://www.techrepublic.com/article/news-nvidia-ai-deals-apac-south-korea/) · Public · used by: scout
+
+## Rents and valuations
+
+- **DCD** – [CBRE: demand outstrips supply, driving up rents and construction costs](https://datacenterdynamics.com/en/news/cbre-global-data-center-demand-continues-to-outstrip-supply-driving-up-rental-rates-and-construction-costs) · Public · used by: scout
+- **Intelligent CIO** – [APAC pipeline reaches 137 GW, but just 38% advanced enough to progress](https://www.intelligentcio.com/apac/2026/12/10/apac-data-centre-pipeline-reaches-137-gw-but-just-38-is-advanced-enough-to-progress/) (Dec 2026) · Public · used by: scout
+- **CBRE** – [2026 Asia Pacific data centre trends and outlook](https://www.cbre.com/insights/reports/2026-asia-pacific-data-centre-trends-and-outlook) · Public · used by: scout
+- **Daloopa** – [Applying the cap rate to AI data centers](https://daloopa.com/blog/analyst-pov/ai-data-center-cap-rates-neoclouds-vs-reits) · Public · used by: scout
+- **The AI Consulting Network** – [Blackstone/Amazon sale-leaseback at 7% cap rate](https://www.theaiconsultingnetwork.com/blog/blackstone-bxdc-amazon-data-center-sale-leaseback-7-cap-rate-cre-2026) · Public · used by: scout
+- **JLL** – [North America data center report, midyear 2026](https://www.jll.com/en-us/insights/market-dynamics/north-america-data-centers.html) · Public · used by: scout
+
+## Utilities and supply chain
+
+- **Data Centre Magazine** – [Wood Mackenzie: the grid challenges facing APAC data centres](https://datacentremagazine.com/news/wood-mackenzie-the-grid-challenges-facing-apac-data-centres) · Public · used by: scout
+- **Bloomberg Government** – [Data centres plan to boost on-site gas power 57-fold, BNEF says](https://news.bgov.com/health-law-and-business/data-centers-plan-to-boost-on-site-gas-power-57-fold-bnef-says) · Public · used by: scout
+- **NST** – [Data centres to pay for extra power capacity, not households](https://www.nst.com.my/amp/news/nation/2026/12/1591085/data-centres-pay-extra-power-capacity-not-households) (Dec 2026) · Public · used by: scout
+- **AOL/Reuters** – [Malaysia data centres battle higher power costs](https://www.aol.com/news/malaysia-data-centres-battle-higher-064916084.html) · Public · used by: scout
+- **King & Wood Mallesons** – [Who pays for the grid? New rules target data centre demand](https://www.mallesons.com/content/mallesons/au/en/insights/latest-thinking/who-pays-for-the-grid-new-rules-target-data-centre-demand) · Public · used by: scout
+- **w.media** – [Transgrid pushes 'use it or pay for it' rule](https://w.media/transgrid-pushes-use-it-or-pay-for-it-rule-to-manage-data-centre-demand-surge/) · Public · used by: scout
+- **AEMC** – [Cost recovery for network augmentations, consultation paper](https://www.aemc.gov.au/sites/default/files/2026-09/Cost%20recovery%20for%20network%20augmentations%20-%20Consultation%20paper%201_0.pdf) (Sep 2026) · Public · used by: scout
+- **pv magazine USA** – [Transformer lead times extend to four years](https://pv-magazine-usa.com/2026/05/11/u-s-transformer-market/) (May 2026) · Public · used by: scout
+- **Kitco/Reuters** – [Transformer buyers scramble for imports, factory slots](https://www.kitco.com/news/off-the-wire/2026-05-11/us-power-transformer-buyers-scramble-imports-factory-slots) (May 2026) · Public · used by: scout
+- **Tom's Hardware** – [Half of planned US data center builds delayed or cancelled](https://www.tomshardware.com/tech-industry/artificial-intelligence/half-of-planned-us-data-center-builds-have-been-delayed-or-canceled-growth-limited-by-shortages-of-power-infrastructure-and-parts-from-china-the-ai-build-out-flips-the-breakers) · Public · used by: scout
+
+## Vantage and subscription
+
+- **Vantage APAC lease financing tracker** – Tracker; 2026 YTD · Internal · used by: scout, keeper, auditor
+- **Vantage BIS IFR market implications assessment** – 3 Dec 2026 · Internal · used by: scout, auditor
+- **Vantage AI value-chain research** · Internal · used by: scout
+- **Vantage customer discussions** – Anonymise beyond exec team · Internal (confidential) · used by: auditor
+- **TMT Finance** – On request via Chrome extension · Subscription · used by: scout, keeper
+- **Asia Loan Financing Pipeline** – 16 Oct 2026 · Subscription · used by: scout, keeper
+- **DCByte** – Mark as subscription; do not reproduce at length · Subscription · used by: scout, auditor
