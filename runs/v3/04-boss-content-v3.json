@@ -1,5 +1,5 @@
 {
- "title": "APAC Data Centre Key Themes 2026 and Predictions for 2027 (v3)",
+ "title": "APAC Data Centre Key Themes 2026 and Predictions for 2027 (v3.2)",
  "recap": {
   "heading": "2026: What we've seen",
   "lead": "Capital, power and delivery capability, rather than demand, separated the market in 2026: buyers kept pre-committing, but financing, location and valuations increasingly rewarded those who could prove delivery.",
@@ -149,6 +149,12 @@
       "Reuters via WHTC",
       "https://whtc.com/2026/12/04/new-us-chip-curbs-prompt-tighter-bank-scrutiny-of-asia-ai-data-centre-financing/",
       "Dec 2026"
+     ],
+     [
+      "Hyperscalers keep scaling the channel: Microsoft reportedly plans to grow from c.12 GW to over 38 GW by 2032, with AI-specific capacity rising from c.2 GW to about a third, and US$329bn of leases yet to commence",
+      "GCN, citing Bloomberg",
+      "https://gcn.com/microsoft-plans-triple-azure-data-center/22054/",
+      "Sep 2026"
      ]
     ]
    },
@@ -220,10 +226,11 @@
       "vantage"
      ],
      [
-      "Credit risk is turning into delays: Wells Fargo says the issue is moving from the cost of funding to the timing of project execution",
-      "WSJ",
+      "Credit risk is turning into delays: Wells Fargo says the issue is moving from the cost of funding to the timing of project execution, and Moody's flags the gap between completion and energisation as a growing financing risk",
+      "WSJ; Moody's",
       "https://www.wsj.com/tech/ai/the-warnings-signs-flashing-red-about-americas-unprecedented-bet-on-ai-63324a4b",
-      "Dec 2026"
+      "Dec 2026",
+      "https://www.moodys.com/web/en/us/insights/credit-risk/private-credit/power-without-delivery.html"
      ],
      [
       "Neocloud debt moved to secured terms: CoreWeave's unsecured 2031 bonds widened from c.600bp in July to c.1,100–1,200bp by November, and new funding shifted to delayed-draw loans matched to contracts",
@@ -594,7 +601,7 @@
  },
  "evidence_note": [
   "Facts are drawn from Vantage internal tracking and research, TMT Finance* and public sources; public sources are linked. * marks subscription content.",
-  "Verification (Auditor v0.4): load-bearing public claims were checked at source on 13 Dec 2026 (Wood Mackenzie via Intelligent CIO, datacenterHawk, Cushman & Wakefield, Transgrid, NST, Developing Telecoms, Reuters via WHTC, The Edge, Mingtiandi, Fortune, The Tech Capital, Kitco/Reuters, Light Reading, Korea Times, Shulman). Other public examples are as reported by the named outlet; WSJ (paywalled) and Morgan Stanley Research (slide seen via a social post) are Reported, and both concern US neoclouds. Internal examples follow the Vantage tracker as of 2026 YTD.",
+  "Verification (Auditor v0.4): load-bearing public claims were checked at source on 13 Dec 2026 (Wood Mackenzie via Intelligent CIO, datacenterHawk, Cushman & Wakefield, Transgrid, NST, Developing Telecoms, Reuters via WHTC, The Edge, Mingtiandi, Fortune, The Tech Capital, Kitco/Reuters, Light Reading, Korea Times, Shulman, Moody's, GCN citing Bloomberg). Other public examples are as reported by the named outlet; WSJ (paywalled; the timing point is corroborated by Moody's) and Morgan Stanley Research (slide seen via a social post) are Reported, and both concern US neoclouds. Internal examples follow the Vantage tracker as of 2026 YTD.",
   "Caveats: Malaysia's MYR89.64/kW load charge is from press reports citing Bernama, not the Energy Commission notice. Anthropic's Donghae commitment is a reported non-binding letter of intent; Anthropic–NTT DATA Osaka is in talks. Japan's subsidy is reported at up to 50% for fully decarbonised data centres; other rates vary by source. Australian causer-pays and 'use it or pay for it' items are proposals under consultation."
  ],
  "qa": [

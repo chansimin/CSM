@@ -27,3 +27,4 @@ ID · point · fact · source name and link · date · tag (Vantage / public / s
 - **R2.** Always give a date; if only the year is known, say so.
 - **R3.** Mark subscription sources (TMT Finance, DCByte) and do not reproduce them at length.
 - **R4.** Our own unconcluded deals stay out.
+- **R5.** Paywalled or expert-call data: card it as a lead only, then spend 1–2 searches on a public source for the same point. Cite the public source if found; otherwise keep the lead out of the doc. Do not paraphrase paywalled figures into the doc.

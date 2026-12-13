@@ -28,3 +28,9 @@ Checked at source with `scripts/check_source.py` (curl + keyword grep; ~1k token
 | Boss | 2 new themes, 2 new predictions; kept rows reused | ~25k |
 | Producer + pass 2 | Scripts | ~5k |
 | **Total** | | **~90k** (trial 1 ~230k) |
+
+## v3.2 (13 Dec 2026): source intake, paywall alternatives
+- P Equity Research post (Microsoft workload split, WK expert call) is paywalled. Searched for a public alternative: no public source has the 1.1→4.1 GW inference split. Used GCN citing Bloomberg (Microsoft 12→38 GW by 2032, AI-specific c.2 GW → a third, US$329bn leases not commenced), verified at source. Added to T2 (now 11 examples). Inference split held as a lead (X8).
+- WSJ/Wells Fargo quote: no public copy found. Kept WSJ and added Moody's (public, verified) as a second source on the same T3 row.
+- Scout rule R5 added (paywall → public alternative or leave out).
+- Example counts: [10, 11, 11, 9, 10, 9, 10].
