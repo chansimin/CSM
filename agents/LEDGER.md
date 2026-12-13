@@ -38,3 +38,5 @@ Live view: Punch's agent hotel (Coach's room). Level = major version.
 | 13 Dec 2026 | Auditor | 0.3 → 0.4 | A9d: 1–2 load-bearing claims per theme, ≤12 pages, direct fetch, internal claims vs tracker | Review 2 |
 | 13 Dec 2026 | Strategist | 0.3 → 0.4 | Output budget: one-line lens scan and tests; examples written once in final form; delta mode | Review 2 |
 | 13 Dec 2026 | Scout | 0.2 → 0.3 | Search budget ≤20, one-line cards, delta mode | Review 2 |
+| 13 Dec 2026 | Auditor | 0.4 → 0.5 | check_source.py: page check by keyword grep (~1k tokens a page) replaces sub-agent fetches | v3 run |
+| 13 Dec 2026 | Run | v3 | Delta from v2 + trial 1; 7 themes, 8 predictions; ~90k tokens (target 110k) | v3 run |

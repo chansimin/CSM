@@ -82,6 +82,7 @@ def legend(doc):
     run(p, "Evidence:  ", True, SLATE)
     run(p, "■ ", color=ORANGE); run(p, "Vantage (internal tracker, research, customer discussions)   ", color=ORANGE)
     run(p, "■ ", color=BLUE); run(p, "Public sources (linked)", color=INK)
+    run(p, "   * subscription source", color=GREY, italic=True)
 
 
 def build(content, out):
@@ -108,7 +109,9 @@ def build(content, out):
             col = ORANGE if "vantage" in ex[4:] else BLUE
             p = para(row[2], k == 0); point, _, proof = text.partition(": ")
             run(p, "■ ", color=col); run(p, point + ": ", True, col); run(p, proof + " (", color=col)
-            names = src.split("; "); link(p, names[0], url, col)
+            names = src.split("; ")
+            if url: link(p, names[0], url, col)
+            else: run(p, names[0], color=col)
             if extra and len(names) > 1: run(p, "; ", color=col); link(p, names[1], extra, col)
             run(p, f", {date})", color=col)
         run(para(row[3], True), th["sowhat"])

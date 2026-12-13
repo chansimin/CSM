@@ -30,3 +30,15 @@ Auditor's verdicts, reused across runs (re-check after 90 days). Seeded from tes
 | AirTrunk ¥191.6bn TOK1 green loan | Unverified — cut | Wikipedia only | 13 Dec 2026 |
 | Firmus withdrew ASX listing application | Unverified — cut | Blog only | 13 Dec 2026 |
 | Meta 168 MW first phase at Reliance Jamnagar | Unverified — cut | Not in opened source | 13 Dec 2026 |
+| Applied Digital Delta Forge 1: 8.5% coupon, priced 95.607 | Verified | The Tech Capital, Dec 2026 | 13 Dec 2026 |
+| Applied Digital "c.7% at par in June" comparison | Unverified — cut | Not in source | 13 Dec 2026 |
+| Japan subsidy up to 50% for fully decarbonised DCs | Verified | Shulman Advisory, 18 Jan 2026 | 13 Dec 2026 |
+| KKR–Singtel buy remaining 82% of STT GDC; EV US$10.9bn; 75/25 | Verified | Mingtiandi | 13 Dec 2026 |
+| Blue Owl put Stack APAC sale on hold over valuation; buyers seek delivery-contingent payments | Verified | The Edge Malaysia, 13 Dec 2026 | 13 Dec 2026 |
+| Amazon 18–21bps extra yield on longest bonds | Verified | Fortune, 17 Jul 2026 | 13 Dec 2026 |
+| Blackstone BXDC 7.0% cap rate, 13 Amazon buildings, US$5.0bn | Verified | AI Consulting Network, 16 Nov 2026 | 13 Dec 2026 |
+| datacenterHawk: hyperscale rates +28–34%; Johor c.half NoVA | Verified | datacenterHawk 3Q26 APAC report | 13 Dec 2026 |
+| Korea 18.4 GW AI DCs by 2035 (c.US$650bn) | Verified | Light Reading, Dec 2026 | 13 Dec 2026 |
+| SK Telecom up to 15 GW by 2035 | Verified | Korea Times, 5 Jul 2026 | 13 Dec 2026 |
+| APAC 45% of global DC M&A (Dealogic) | Unverified — cut | Not on cited page | 13 Dec 2026 |
+| Bridge DC bids 14–15x vs 18x | Unverified — cut | Not in cited source | 13 Dec 2026 |
