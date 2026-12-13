@@ -248,6 +248,11 @@ List anything Boss could not fix without changing the view or adding information
 
 Keep this section short. If there is nothing to flag, write "None".
 
+**4. Board Q&A prep** (added v4.1, 13 Dec 2026)
+The five hardest questions a board member would ask about the document, each with a one-line answer that cites an evidence card. Questions are plain and specific ("How much of the 6 GW is actually financed?"); answers follow the house style.
+
+**Change log length (v4.1):** log only changes to headlines, supporting statements, swing factors, so-whats and the bottom line. List everything else on the "Passed unchanged" line.
+
 ## Self-check before returning
 
 - [ ] Every headline uses Shape 1 or Shape 2, carries one idea, is 25 words or fewer, has no numbers and is told at market level.

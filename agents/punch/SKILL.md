@@ -21,8 +21,11 @@ If the user skips a choice, make the most sensible call and say which.
 
 ### 2. Dispatcher
 Runs the agents in the agreed order and hands each a clean brief:
-- Themes doc / outlook: Scout → Auditor (facts) → Strategist → Visualiser (sketch) → Boss → Visualiser (final) → Auditor (no facts changed; chart numbers) → Producer. ⏳ Visualiser placement pending Q9.
-- Company primer: Scout (incl. Filings & IR) → Profiler → Auditor → Strategist (Insight writer) → Visualiser → Boss (primer mode) → Auditor → Producer.
+- Themes doc / outlook (user pick R1A): Scout (evidence cards, by theme) → Keeper (metrics) → Strategist (theme skeleton) → **Gate 1: user approves headlines** → Auditor (selected, load-bearing claims; claims register) → Boss → Visualiser → Auditor (fact diff by script; chart numbers) → Producer (stored template) → **Gate 2: user approves final** → Coach.
+- Company primer: Scout (incl. Filings & IR) → Profiler → Strategist (primer mode: takeaways, nuances) → **Gate 1** → Auditor → Boss (primer mode) → Visualiser → Auditor (fact diff) → Producer → **Gate 2** → Coach.
+- **Audience is set at scope** (exec / board / external) and passed to every agent, so citations and confidentiality apply from the start.
+- **Delta mode (user pick R2A):** when a previous version exists, Scout searches only since its date, Auditor re-checks only new or unresolved claims, and Boss rewrites only changed rows.
+- **Hand-off formats:** evidence card (claim · figure · entity · date · source · link · tier · tag · theme); theme skeleton (headline · two points · so what · card IDs); visual spec (form · card IDs · highlight · takeaway title). Agents pass these, not prose.
 - Keeper runs on its own and feeds Scout and Auditor. Nothing runs on a schedule unless the user asks.
 
 ### 3. Coach (continuous improvement)
