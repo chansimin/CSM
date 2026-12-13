@@ -21,8 +21,8 @@ If the user skips a choice, make the most sensible call and say which.
 
 ### 2. Dispatcher
 Runs the agents in the agreed order and hands each a clean brief:
-- Themes doc / outlook: Scout → Auditor (facts) → Strategist → Boss → Auditor (no facts changed) → Producer.
-- Company primer: Scout (incl. Filings & IR) → Profiler → Auditor → Strategist (Insight writer) → Boss (primer mode) → Auditor → Producer.
+- Themes doc / outlook: Scout → Auditor (facts) → Strategist → Visualiser (sketch) → Boss → Visualiser (final) → Auditor (no facts changed; chart numbers) → Producer. ⏳ Visualiser placement pending Q9.
+- Company primer: Scout (incl. Filings & IR) → Profiler → Auditor → Strategist (Insight writer) → Visualiser → Boss (primer mode) → Auditor → Producer.
 - Keeper runs on its own and feeds Scout and Auditor. Nothing runs on a schedule unless the user asks.
 
 ### 3. Coach (continuous improvement)
