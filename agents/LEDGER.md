@@ -40,3 +40,4 @@ Live view: Punch's agent hotel (Coach's room). Level = major version.
 | 13 Dec 2026 | Scout | 0.2 → 0.3 | Search budget ≤20, one-line cards, delta mode | Review 2 |
 | 13 Dec 2026 | Auditor | 0.4 → 0.5 | check_source.py: page check by keyword grep (~1k tokens a page) replaces sub-agent fetches | v3 run |
 | 13 Dec 2026 | Run | v3 | Delta from v2 + trial 1; 7 themes, 8 predictions; ~90k tokens (target 110k) | v3 run |
+| 13 Dec 2026 | Scout | 0.3 → 0.4 | Source intake: 2 X posts (commentary) + WSJ primary; new 'Commentary and views' section | User via Punch |

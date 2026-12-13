@@ -89,3 +89,9 @@ Seeded 13 Dec 2026 from Key Themes v2 (Boss) and the handover. New sources arriv
 - **Business Today** – [www.businesstoday.in](https://www.businesstoday.in/technology/news/story/from-mumbai-to-jamnagar-indias-data-centre-map-is-rapidly-expanding-shows-report-538760-2026-06-23) · Public · used by: scout, auditor · added: trial 1 (13 Dec 2026)
 - **JLL** – [www.jll.com](https://www.jll.com/en-uk/insights/market-outlook/global-data-centers) · Public · used by: scout, auditor · added: trial 1 (13 Dec 2026)
 - **Cushman & Wakefield** – [www.cushmanwakefield.com](https://www.cushmanwakefield.com/en/insights/apac-data-centre-construction-cost-guide) · Public · used by: scout, auditor · added: trial 1 (13 Dec 2026)
+
+## Commentary and views (social posts; never the sole source for a figure, Y4)
+
+- **Carl Quintanilla (X), quoting Wells Fargo via WSJ** – ["Credit risk is beginning to translate into project delays… moving from the cost of funding to the timing of project execution"](https://x.com/carlquintanilla/status/2131345010939269147) (11 Dec 2026) · Commentary · used by: strategist · added: via Punch (user)
+- **WSJ** – [The warning signs flashing red about America's unprecedented bet on AI](https://www.wsj.com/tech/ai/the-warnings-signs-flashing-red-about-americas-unprecedented-bet-on-ai-63324a4b) (Dec 2026) · Public (paywalled) · used by: scout, auditor · added: via Punch (user), primary for the Wells Fargo quote
+- **Shanu Mathew (X)** – [Risk-adjusting the AI infrastructure build-out](https://x.com/shanumathew93/status/2131983938293817456) (13 Dec 2026) · Commentary · used by: strategist (red team) · added: via Punch (user)
