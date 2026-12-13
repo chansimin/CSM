@@ -89,6 +89,18 @@ a{color:inherit}
  #dock{padding:6px}.chip{min-height:44px}
  #hint{font-size:12px}
 }
+details{border-top:2px dashed var(--line);margin-top:14px;padding-top:4px}
+summary{font:700 18px "Pixelify Sans",sans-serif;cursor:pointer;min-height:44px;display:flex;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;font-size:22px}details[open]>summary::after{content:"–"}
+.back{display:none;margin-bottom:12px}
+@media(max-width:600px){
+ .bar{flex-wrap:nowrap;padding:8px 12px 6px}.bar h1{font-size:20px;white-space:nowrap}.bar .btn{padding:6px 12px;min-height:44px;font-size:15px;white-space:nowrap}
+ main{padding:0 0 24px;gap:12px}
+ #stage{border-radius:0;border-left:0;border-right:0}
+ aside{border-radius:0;border-left:0;border-right:0;box-shadow:none;padding:14px 16px 24px}
+ .back{display:block}
+}
 </style>
 </head>
 <body>
@@ -354,32 +366,34 @@ const STYPES=["Public news","Filing / IR","Regulator / policy","Subscription","D
 function qBlock(k){const q=QA[k],a=answers[k]||{},d=drafts[k]??a.note??"";
   return `<div class="q"><p>${esc(q.t)}</p>${q.o.map(([c,t,l])=>`<button class="opt${a.choice===c?" on":""}" data-q="${k}" data-c="${esc(c)}"><b>${esc(c)}</b>${esc(q.kind==="name"?"":t)}${q.kind==="name"?esc(t):""}${l?'<span class="lean">lean</span>':""}</button>`).join("")}
   <label for="n-${k}">${q.kind==="name"?"Or your own name":q.kind==="pers"?"Or rewrite it":"Or your own answer"}</label><textarea id="n-${k}" data-note="${k}">${esc(d)}</textarea><button class="btn" data-savenote="${k}">Save</button></div>`}
+const openSec=new Set();const op=k=>openSec.has(k)?" open":"";
 function card(){
   const id=sel,a=A(id),v=verOf(id),hired=v!=null,lv=hired?Math.floor(parseFloat(v)):null,minor=hired?Math.round((parseFloat(v)-lv)*10):0;
   const mine=ups.filter(u=>u.agent===id).sort((p,q)=>(q.at||0)-(p.at||0)),pend=mine.filter(u=>u.status!=="applied").length;
-  let h=`<div class="who">${mini(id,72)}<div><h2>${esc(nameOf(id))}</h2><p class="role">${esc(a.role)}</p></div></div>`;
+  let h=`<button class="btn back" id="b-back">Back to the office</button><div class="who">${mini(id,72)}<div><h2>${esc(nameOf(id))}</h2><p class="role">${esc(a.role)}</p></div></div>`;
   h+=`<div class="lv">${hired?`<span class="lvb">Level ${lv}</span><span class="px">v${esc(v)}</span><span class="pips" aria-label="${minor} of 10 minor upgrades toward the next level">${Array.from({length:10},(_,i)=>`<i class="${i<minor?"on":""}"></i>`).join("")}</span>`:`<span class="lvb" style="background:#d9e2ec">Not hired yet</span>`}${pend?`<span class="pend">${pend} upgrade${pend>1?"s":""} requested</span>`:""}</div>`;
   h+=`<p class="note" style="margin:2px 0 0">Level = major version. Each minor upgrade fills a pip; a major upgrade levels up.</p>`;
   h+=`<h3>Personality</h3><p style="margin:0">${esc(persOf(id))}</p><h3>Job</h3><p style="margin:0">${esc(a.obj)}</p><h3>Sub-agents</h3><ul>${a.subs.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`;
   const open=QORDER.filter(k=>QA[k].a===id);if(open.length)h+=`<h3>Questions for you</h3>`+open.map(qBlock).join("");
-  if(id==="punch")h+=`<h3>Tell Punch about a new source</h3><p class="note" style="margin:0">Punch routes it to Scout's repository, plus Auditor for filings and regulators, and Keeper for subscriptions and data providers. Each one counts as a minor upgrade for Scout.</p>
+  if(id==="punch")h+=`<details data-sec="src"${op("src")}><summary>Tell Punch about a new source</summary><p class="note" style="margin:0">Punch routes it to Scout's repository, plus Auditor for filings and regulators, and Keeper for subscriptions and data providers. Each one counts as a minor upgrade for Scout.</p>
    <label for="s-name">Source name</label><input type="text" id="s-name" value="${esc(drafts.sname||"")}"><label for="s-url">Link</label><input type="url" id="s-url" value="${esc(drafts.surl||"")}" placeholder="https://">
    <label for="s-type">Type</label><select id="s-type">${STYPES.map(t=>`<option>${t}</option>`).join("")}</select><label for="s-use">What it's good for</label><input type="text" id="s-use" value="${esc(drafts.suse||"")}"><button class="btn" id="s-add">Give it to Punch</button>`;
   if(a.repo){const f=srcFilter.toLowerCase(),list=srcs.filter(s=>!f||(s.name+" "+s.title+" "+s.topic+" "+s.type).toLowerCase().includes(f));
-    h+=`<h3>Source repository (${srcs.length})</h3><input type="search" id="s-find" placeholder="Search sources" aria-label="Search sources" value="${esc(srcFilter)}"><div>${list.slice(0,80).map(s=>{const u=safeUrl(s.url);return `<div class="src"><b>${esc(s.name)}</b>${s.title?" – "+(u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s.title)}</a>`:esc(s.title)):""}<br><small>${esc(s.type)} · ${esc(s.topic||"")}${s.date?" · "+esc(s.date):""} · used by ${esc((s.routed||[]).map(nameOf).join(", "))}${s.status&&s.status!=="in repository"?" · "+esc(s.status):""}</small></div>`}).join("")||'<p class="note">No sources match.</p>'}</div>`}
-  if(a.test)h+=`<h3>Test run 1: Key Themes v2</h3><p class="note" style="margin:0">Draft verdict: not ready for the board. Document-internal checks only.</p>`+TEST.map(([s,w,t])=>`<div class="find"><span class="sev s-${s}">${{B:"Blocker",F:"Fix",N:"Note",P:"Passed"}[s]}</span><span><b>${esc(w)}:</b> ${esc(t)}</span></div>`).join("");
-  if(a.ledger){const all=ups.slice().sort((p,q)=>(q.at||0)-(p.at||0)).slice(0,30);h+=`<h3>Improvement ledger (all agents)</h3>`+(all.map(u=>`<div class="log${u.status!=="applied"?" req":""}"><b>${esc(nameOf(u.agent))}</b> ${u.status==="applied"?"v"+esc(u.to):"requested"}: ${esc(u.title||u.text)}<small>${esc(u.when||"")}</small></div>`).join("")||'<p class="note">Nothing logged yet.</p>')}
-  h+=`<h3>Changelog</h3>`+(mine.map(u=>`<div class="log${u.status!=="applied"?" req":""}"><b>${u.status==="applied"?(u.from?"v"+esc(u.from)+" → ":"")+"v"+esc(u.to):"Requested · "+esc(u.type||"")+" · "+esc(u.size||"")}</b> ${esc(u.title||"")}${(u.changes||[]).length?`<ul>${u.changes.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:u.text?`<div>${esc(u.text)}</div>`:""}<small>${esc(u.when||"")}${u.status==="applied"?"":" · waiting for Claude to apply"}</small></div>`).join("")||'<p class="note">No changes logged yet.</p>');
-  h+=`<h3>${hired?"Request an upgrade":"Request the first build"}</h3><label for="u-type">What kind</label><select id="u-type">${TYPES.map(t=>`<option${!hired&&t.startsWith("Hire")?" selected":""}>${t}</option>`).join("")}</select>
+    h+=`<details data-sec="repo"${op("repo")}><summary>Source repository (${srcs.length})</summary><input type="search" id="s-find" placeholder="Search sources" aria-label="Search sources" value="${esc(srcFilter)}"><div>${list.slice(0,80).map(s=>{const u=safeUrl(s.url);return `<div class="src"><b>${esc(s.name)}</b>${s.title?" – "+(u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s.title)}</a>`:esc(s.title)):""}<br><small>${esc(s.type)} · ${esc(s.topic||"")}${s.date?" · "+esc(s.date):""} · used by ${esc((s.routed||[]).map(nameOf).join(", "))}${s.status&&s.status!=="in repository"?" · "+esc(s.status):""}</small></div>`}).join("")||'<p class="note">No sources match.</p>'}</div></details>`}
+  if(a.test)h+=`<details data-sec="test"${op("test")}><summary>Test run 1: Key Themes v2</summary><p class="note" style="margin:0">Draft verdict: not ready for the board. Document-internal checks only.</p>`+TEST.map(([s,w,t])=>`<div class="find"><span class="sev s-${s}">${{B:"Blocker",F:"Fix",N:"Note",P:"Passed"}[s]}</span><span><b>${esc(w)}:</b> ${esc(t)}</span></div>`).join("")+"</details>";
+  if(a.ledger){const all=ups.slice().sort((p,q)=>(q.at||0)-(p.at||0)).slice(0,30);h+=`<details data-sec="led"${op("led")}><summary>Improvement ledger (all agents)</summary>`+(all.map(u=>`<div class="log${u.status!=="applied"?" req":""}"><b>${esc(nameOf(u.agent))}</b> ${u.status==="applied"?"v"+esc(u.to):"requested"}: ${esc(u.title||u.text)}<small>${esc(u.when||"")}</small></div>`).join("")||'<p class="note">Nothing logged yet.</p>')+"</details>"}
+  h+=`<details data-sec="log"${op("log")}><summary>Changelog (${mine.length})</summary>`+(mine.map(u=>`<div class="log${u.status!=="applied"?" req":""}"><b>${u.status==="applied"?(u.from?"v"+esc(u.from)+" → ":"")+"v"+esc(u.to):"Requested · "+esc(u.type||"")+" · "+esc(u.size||"")}</b> ${esc(u.title||"")}${(u.changes||[]).length?`<ul>${u.changes.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:u.text?`<div>${esc(u.text)}</div>`:""}<small>${esc(u.when||"")}${u.status==="applied"?"":" · waiting for Claude to apply"}</small></div>`).join("")||'<p class="note">No changes logged yet.</p>')+"</details>";
+  h+=`<details data-sec="up"${op("up")}><summary>${hired?"Request an upgrade":"Request the first build"}</summary><label for="u-type">What kind</label><select id="u-type">${TYPES.map(t=>`<option${!hired&&t.startsWith("Hire")?" selected":""}>${t}</option>`).join("")}</select>
    <label for="u-size">Size</label><select id="u-size"><option value="minor">Minor: +0.1 (fills a pip)</option><option value="major">Major: level up</option></select>
-   <label for="u-text">What exactly should change</label><textarea id="u-text">${esc(drafts["u-"+id]||"")}</textarea><label for="u-ex">Example (optional): ✓ good / ✗ bad</label><input type="text" id="u-ex"><button class="btn" id="u-go">Request upgrade</button>`;
+   <label for="u-text">What exactly should change</label><textarea id="u-text">${esc(drafts["u-"+id]||"")}</textarea><label for="u-ex">Example (optional): ✓ good / ✗ bad</label><input type="text" id="u-ex"><button class="btn" id="u-go">Request upgrade</button></details>`;
   h+=`<p class="status" id="save-st">${dbState==="ok"?"Everything here syncs to Claude.":dbState==="off"?"Saving isn't available in this view.":"Connecting to storage…"}</p>`;
   $("#card").innerHTML=h;chips()}
 
 /* ======================= events ======================= */
 document.addEventListener("click",async e=>{
   const t=e.target;
-  if(t.closest("#b-stand")){startStand();return}
+  if(t.closest("#b-stand")){startStand();if(compact())$("#stage").scrollIntoView({behavior:reduce?"auto":"smooth"});return}
+  if(t.id==="b-back"){$("#stage").scrollIntoView({behavior:reduce?"auto":"smooth"});return}
   const mob=t.closest(".mob");if(mob){const id=mob.dataset.id;if(id==="you")return;sel=id;const m=mobs[id];if(!stand)goTo("you",m.x+(m.x>WW-60?-36:36),m.fl);if(!stand)say(id,A(id).greet);paintAll();card();if(compact())$("#card").scrollIntoView({behavior:reduce?"auto":"smooth"});return}
   const wk=t.closest(".walk");if(wk&&!stand){const svg=$("#scene"),pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(svg.getScreenCTM().inverse());goTo("you",q.x,+wk.dataset.fl);return}
   const ch=t.closest("[data-ans]");if(ch){const c=ch.dataset.ans;if(c==="__stop"){say("punch","Stand-up paused. Call it again any time.");endStand();return}
@@ -396,6 +410,7 @@ async function addSource(name,url,type,use){
   srcs.unshift(s);say("punch","Thanks! Routing '"+name+"' to "+routed.map(nameOf).join(", ")+".");
   const u={agent:"scout",status:"requested",type:"New source",size:"minor",title:"New source",text:"Add to repository: "+name+(url?" ("+url+")":""),at,when:stamp()};ups.push(u);card();
   await save("sources/a"+at,s);await save("upgrades/s"+at,u)}
+document.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.sec){d.open?openSec.add(d.dataset.sec):openSec.delete(d.dataset.sec)}},true);
 document.addEventListener("input",e=>{const t=e.target;if(t.dataset.note)drafts[t.dataset.note]=t.value;if(t.id==="u-text")drafts["u-"+sel]=t.value;
   if(t.id==="s-name")drafts.sname=t.value;if(t.id==="s-url")drafts.surl=t.value;if(t.id==="s-use")drafts.suse=t.value;
   if(t.id==="s-find"){srcFilter=t.value;const pos=t.selectionStart;card();const f=$("#s-find");f.focus();f.setSelectionRange(pos,pos)}});
