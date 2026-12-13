@@ -128,17 +128,17 @@ const AG=[
  look:{monkey:1},greet:"Hi! I keep everyone on track. Got a new source for Scout?",
  pers:"Small but firmly in charge. Scrappy, loyal and a little bossy about running things in order; never lets go of a deliverable (or the plush).",
  obj:"Scopes each request (template, audience, deadline), runs the agents in order, routes new sources to Scout, and owns continuous improvement through Coach.",
- subs:["Scoper: asks template, audience and length up front","Dispatcher: runs the agents in order with a clean brief","Coach: continuous improvement (own room)"]},
+ subs:["Scoper: template, audience and length up front","Dispatcher: runs the flow with two approval gates","Delta mode: only what changed since the last version","Coach: continuous improvement (own desk)"]},
 {id:"boss",role:"CEO · style and messages",home:"boss",hx:3,hy:2,ver:"4.0",n:1,names:["Boss","Sterling","Mori"],
  look:{feather:"#9ea6b3",skin:"#f6d3b3",hair:"slick",hc:"#b9c0c8",shirt:"#2b3a55",pants:"#1f2a3a",eyes:"calm",brow:"flat",mouth:"smirk",acc:["tie"]},greet:"Is that a slogan I hear?",
  pers:"Calm, measured and quietly demanding. Reads everything as the board would, allergic to slogans and absolutes, with a dry sense of humour.",
  obj:"Makes every output compelling for the board: insight first, accurate, balanced, absorbable in one read. Changes how things are said, never the facts or the view.",
- subs:["Themes mode","Primer mode"]},
+ subs:["Themes mode","Primer mode","Board Q&A prep: the five hardest board questions"]},
 {id:"auditor",role:"Evidence and compliance · in training",home:"auditor",hx:3,hy:3,ver:"0.1",n:2,names:["Receipts","Vera","Auditor"],
  look:{feather:"#b4bcc8",skin:"#f3c9a5",hair:"bun",hc:"#b5562b",shirt:"#2b7a78",pants:"#24464a",eyes:"round",brow:"raised",mouth:"flat",acc:["glasses","lens"]},greet:"Lovely. Source?",
  pers:"Polite but unbudging. 'Source?' is her favourite word, she enjoys a good footnote, and she never lets a number past without checking it.",
  obj:"Every claim is true, sourced, dated, tagged and safe for its audience. Verifies, flags and tags; never rewrites style.",
- subs:["Source verifier","Consistency checker","Confidentiality screen","Tagger","Disclosure check","Second pass after Boss"],test:1},
+ subs:["Source verifier: load-bearing claims first","Consistency checker","Confidentiality screen","Tags and disclosures","Second pass: fact-diff script","Claims register: reuses past verdicts"],test:1},
 {id:"coach",role:"Continuous improvement · reports to Punch",home:"coach",hx:3,hy:3,ver:"0.1",n:3,names:["Kaizen","Coach","Miso"],
  look:{feather:"#aeb8c4",skin:"#e8b48f",hair:"short",hc:"#2a1f1a",shirt:"#ff8a3d",pants:"#3a4a6a",eyes:"happy",mouth:"grin",acc:["cap","whistle"]},greet:"Is that the final version? I'd love a copy!",
  pers:"Warm, upbeat and a little nosy. Spots patterns, celebrates small wins, and always asks for the final version.",
@@ -151,7 +151,7 @@ const AG=[
 {id:"strategist",role:"Thinking partner and red team",home:"strategist",hx:3,hy:3,ver:null,n:5,names:["Gambit","Sage","Rook"],
  look:{feather:"#a3abb8",skin:"#d9a27e",hair:"swoop",hc:"#5a3b1a",shirt:"#6b58b3",pants:"#2e2a4a",eyes:"round",brow:"furrow",mouth:"flat",acc:["scarf"]},greet:"What would make this wrong?",
  pers:"Thoughtful contrarian. Asks 'what would make this wrong?', labels firm calls and hypotheses, and enjoys a good debate.",
- obj:"Turns verified evidence into a view and stress-tests it before Boss writes it.",subs:["Theme builder","Red team","Capital and valuation analyst","Insight writer"]},
+ obj:"Turns verified evidence into a view and stress-tests it before Boss writes it.",subs:["Theme builder","Red team, with a capital and valuation checklist","Calls tracker: scores each prediction a year later","Primer mode: takeaways and nuances"]},
 {id:"scout",role:"Research · keeper of the source repository",home:"scout",hx:3,hy:3,ver:"0.1",n:6,names:["Radar","Kit","Scout"],
  look:{feather:"#b0bac6",skin:"#f2c6a0",hair:"short",hc:"#e0b04a",shirt:"#8cc63f",pants:"#3a5a2a",eyes:"wide",mouth:"grin",acc:["capback","bino"]},greet:"Fresh news just in! No opinions, just sources.",
  pers:"Energetic and first to the news. Brings sources, never opinions, and keeps the repository tidy.",
@@ -164,11 +164,11 @@ const AG=[
 {id:"producer",role:"Formats and layout",home:"producer",hx:3,hy:3,ver:null,n:7,names:["Press","Pixel","Producer"],
  look:{feather:"#a8b1bd",skin:"#c98d6b",hair:"short",hc:"#1b1b1b",shirt:"#2e4a7a",pants:"#1f2a3a",eyes:"round",mouth:"smile",acc:["beret","pencil"]},greet:"Margins 1.4cm, Arial 8pt. Don't touch my words.",
  pers:"Fussy about margins and fonts, calm under deadlines, and never changes a single word.",
- obj:"Turns approved content into the right format without changing any words.",subs:["Themes Word doc","Primer layouts"]},
+ obj:"Turns approved content into the right format without changing any words.",subs:["Themes Word doc from a stored template","Primer layouts"]},
 {id:"keeper",role:"Tracker and data custodian",home:"keeper",hx:3,hy:3,ver:null,n:8,names:["Ledger","Mabel","Keeper"],
  look:{feather:"#c3c9d1",skin:"#f4d6bf",hair:"bun",hc:"#e4e4e4",shirt:"#8b6a4f",pants:"#4a3a2a",eyes:"happy",mouth:"smile",acc:["glasses","book"]},greet:"Never assume balance sheet, dear.",
  pers:"Patient and precise. Guards the tracker's rules, never assumes balance sheet, and remembers every correction.",
- obj:"Keeps the APAC lease financing tracker accurate under fixed rules. Runs only on request.",subs:["Facility-first status","Approval queue","GPU financing"]}];
+ obj:"Keeps the APAC lease financing tracker accurate under fixed rules. Runs only on request.",subs:["Facility-first status","Approval queue","GPU financing","Metrics script: reproducible tracker figures"]}];
 const YOU={id:"you",name:"You",look:{feather:"#c9b8c4",skin:"#f1c7a0",hair:"long",hc:"#3b2418",shirt:"#ff7a8a",pants:"#2a3550",eyes:"round",mouth:"smile",acc:[]}};
 
 const QA={
