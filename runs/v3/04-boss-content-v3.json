@@ -139,6 +139,12 @@
       "Dec 2026"
      ],
      [
+      "Credit support is the next step: Morgan Stanley expects direct, stronger contractual credit support from higher-rated counterparties for neoclouds",
+      "Morgan Stanley Research",
+      "https://x.com/smallcapsnipa/status/2131461009869328458",
+      "Nov 2026"
+     ],
+     [
       "Vendors backstop rather than replace credit: Nvidia has offered financial guarantees, residual-value support and compute-rental commitments",
       "Reuters via WHTC",
       "https://whtc.com/2026/12/04/new-us-chip-curbs-prompt-tighter-bank-scrutiny-of-asia-ai-data-centre-financing/",
@@ -212,6 +218,18 @@
       "",
       "2026 YTD",
       "vantage"
+     ],
+     [
+      "Credit risk is turning into delays: Wells Fargo says the issue is moving from the cost of funding to the timing of project execution",
+      "WSJ",
+      "https://www.wsj.com/tech/ai/the-warnings-signs-flashing-red-about-americas-unprecedented-bet-on-ai-63324a4b",
+      "Dec 2026"
+     ],
+     [
+      "Neocloud debt moved to secured terms: CoreWeave's unsecured 2031 bonds widened from c.600bp in July to c.1,100–1,200bp by November, and new funding shifted to delayed-draw loans matched to contracts",
+      "Morgan Stanley Research",
+      "https://x.com/smallcapsnipa/status/2131461009869328458",
+      "Nov 2026"
      ]
     ]
    },
@@ -495,7 +513,7 @@
     "id": "P1",
     "headline": "Capital is likely to remain a differentiator in 2027: IG-anchored projects keep access at higher spreads, while refinancing bridges and GPU debt becomes the test.",
     "expect": "Funding is likely to stay available for IG-anchored projects, while weaker credits face scarcer, more conditional terms.",
-    "debate": "Whether lenders' new conditions are a pause while licences and AI-lab payments are tested, or the start of a lasting split between credit tiers.",
+    "debate": "Whether credit risk stays a pricing problem or becomes a timing problem, as Wells Fargo argues it already is for weaker projects.",
     "up": "Private credit, sovereign and infrastructure capital continue to fill gaps, and a reopening IPO window eases funding for established platforms, though it is less likely to help weaker credits.",
     "down": "A first neocloud default or a run of stalled flagship projects could lead banks to cap sector exposure, tightening terms even for sound projects.",
     "conf": "Medium-high",
@@ -576,7 +594,7 @@
  },
  "evidence_note": [
   "Facts are drawn from Vantage internal tracking and research, TMT Finance* and public sources; public sources are linked. * marks subscription content.",
-  "Verification (Auditor v0.4): load-bearing public claims were checked at source on 13 Dec 2026 (Wood Mackenzie via Intelligent CIO, datacenterHawk, Cushman & Wakefield, Transgrid, NST, Developing Telecoms, Reuters via WHTC, The Edge, Mingtiandi, Fortune, The Tech Capital, Kitco/Reuters, Light Reading, Korea Times, Shulman). Other public examples are as reported by the named outlet. Internal examples follow the Vantage tracker as of 2026 YTD.",
+  "Verification (Auditor v0.4): load-bearing public claims were checked at source on 13 Dec 2026 (Wood Mackenzie via Intelligent CIO, datacenterHawk, Cushman & Wakefield, Transgrid, NST, Developing Telecoms, Reuters via WHTC, The Edge, Mingtiandi, Fortune, The Tech Capital, Kitco/Reuters, Light Reading, Korea Times, Shulman). Other public examples are as reported by the named outlet; WSJ (paywalled) and Morgan Stanley Research (slide seen via a social post) are Reported, and both concern US neoclouds. Internal examples follow the Vantage tracker as of 2026 YTD.",
   "Caveats: Malaysia's MYR89.64/kW load charge is from press reports citing Bernama, not the Energy Commission notice. Anthropic's Donghae commitment is a reported non-binding letter of intent; Anthropic–NTT DATA Osaka is in talks. Japan's subsidy is reported at up to 50% for fully decarbonised data centres; other rates vary by source. Australian causer-pays and 'use it or pay for it' items are proposals under consultation."
  ],
  "qa": [
