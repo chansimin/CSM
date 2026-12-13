@@ -24,3 +24,12 @@ Delta mode: v2 cards (`01-cards-v2-base.md`, 61 cards) plus trial 1 cards (`tria
 
 ## Lens 11 · Geography (adds to trial 1 E12–E16)
 - **D15** [P] Transgrid points new connections to regional NSW, such as the Hunter and Riverina · Transgrid (Aug 2026) · https://www.transgrid.com.au/media/d2raj504/20260820-sydney-basin-network-capacity-update.pdf · Verified (PDF)
+
+## Added via Punch (user), 13 Dec 2026
+- **X1** [P] Credit risk is turning into delays: Wells Fargo says "the issue is moving from the cost of funding to the timing of project execution" · WSJ via Carl Quintanilla (X), 11 Dec 2026 · Reported (WSJ paywalled)
+- **X2** [P] Neocloud debt supply exists but is secured: Morgan Stanley forecasts c.US$20bn of AI-related leveraged loans in 2027, mostly backed by chips and IT hardware · MS Research slide via X (data 24 Nov 2026) · Reported
+- **X3** [P] Structures ring-fence the customer: neoclouds favour contract-matched delayed-draw term loans and customer prepayments, with SPVs paying debt before cash reaches the parent · MS Research (same) · Reported
+- **X4** [P] Next step is credit support: MS expects "direct, stronger contractual credit support from higher-rated counterparties" · MS Research (same) · Reported
+- **X5** [P] Leasing new capacity is harder for neoclouds, given greater scrutiny of new powered-shell construction · MS Research (same) · Reported
+- **X6** [P] Neocloud unsecured spreads roughly doubled: CoreWeave's 9.75% 2031 notes widened from c.600bp in July to c.1,100–1,200bp by late November (read from chart) · MS Research/Bloomberg (same) · Reported, approximate
+- **X7** [view] Risk-adjusted, megaproject stalls were predictable, as many are run by developers new to this · Shanu Mathew (X), 13 Dec 2026 · Commentary (red team only)
