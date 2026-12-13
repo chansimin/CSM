@@ -43,7 +43,7 @@ main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;p
 #chips:empty{display:none}
 .chip{font:700 15px "Pixelify Sans",sans-serif;background:var(--acc2);color:#1b2a41;border:2px solid #1b2a41;border-radius:20px;padding:6px 12px;min-height:40px;cursor:pointer}
 .chip.alt{background:var(--panel);color:var(--ink);border-color:var(--line)}
-.chip .lean{font:800 11px Nunito,sans-serif;margin-left:4px}
+.chip .lean{font:800 11px Nunito,sans-serif;margin-left:4px;color:#1b2a41;opacity:.7}
 #chat{display:flex;gap:6px}
 #chat input{flex:1;font:16px Nunito,sans-serif;padding:8px 12px;border:2px solid var(--line);border-radius:20px;background:light-dark(#fff,#13283f);color:var(--ink);min-height:44px}
 #hint{font-size:13px;color:var(--soft);margin:6px 4px 0}
@@ -81,6 +81,17 @@ a{color:inherit}
 #nav button span{color:var(--soft);font-weight:400}
 .status{font-size:14px;color:var(--soft);margin:6px 0 0}
 .note{font-size:13px;color:var(--soft)}
+@media(max-width:600px){
+ .bar .note{display:none}.bar{padding-top:10px}h1{font-size:26px}
+ #stage{border-radius:12px}#roomname{font-size:15px;top:6px;left:6px;padding:2px 8px}
+ #bub{position:static;inset:auto;height:auto;max-height:150px;overflow-y:auto;pointer-events:auto;border-top:3px solid var(--line);background:var(--panel);padding:4px 8px}
+ #bub:empty{display:none}
+ .b{position:static;max-width:100%;margin:4px 0;padding:4px 8px;box-shadow:none;font-size:14px;transition:none}
+ .b.old{opacity:.55}
+ .ntag{font-size:14px}
+ #dock{padding:6px}.chip{min-height:44px}
+ #hint{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -296,7 +307,7 @@ function enter(id,fromDoor){
   drawRoom();card();navList()}
 let order="";
 function drawRoom(){
-  const r=R(),pad=24,x0=-r.h*32-pad,x1=r.w*32+pad,y0=-WH-70,y1=(r.w+r.h)*16+30;
+  const r=R(),pad=compact()?6:24,x0=-r.h*32-pad,x1=r.w*32+pad,y0=-WH-(compact()?44:70),y1=(r.w+r.h)*16+30;
   const svg=$("#scene");svg.setAttribute("viewBox",`${x0} ${y0} ${x1-x0} ${y1-y0}`);svg.setAttribute("aria-label",r.name+" room");
   $("#roomname").textContent=r.name+(stand&&room==="lobby"?" · stand-up":"");
   let s=`<polygon points="${pts([P(0,0),P(r.w,0),P(r.w,r.h),P(0,r.h)].map(([x,y])=>[x,y+14]))}" fill="${shade(r.floor[1],-.35)}"/>`;
@@ -315,7 +326,7 @@ function tagFor(id){const v=id==="you"?null:verOf(id),lv=v==null?"":(" · Lv"+Ma
   return `<g transform="translate(0,-${id==="punch"?82:90})"><rect x="${-w/2}" y="-11" width="${w}" height="17" rx="8" fill="${on?"#ff7a8a":"#fff"}" stroke="#1b2a41" stroke-width="1.6"/><text class="ntag" text-anchor="middle" y="2" fill="#1b2a41">${esc(t)}</text></g>`}
 function paintMob(id){const g=document.querySelector(`.mob[data-id="${id}"]`);if(!g)return;
   const open=id!=="you"&&QORDER.filter(k=>QA[k].a===id&&!answers[k]).length;
-  g.innerHTML=`<ellipse cx="0" cy="0" rx="17" ry="6" fill="#000" opacity=".16"/><g class="body">${bodySVG(id)}</g>${tagFor(id)}`+(open&&!stand?`<g transform="translate(16,-${id==="punch"?100:108})"><rect x="-1" y="-15" width="${open>9?30:24}" height="20" rx="10" fill="#ffcf5a" stroke="#1b2a41" stroke-width="1.6"/><text class="ntag" x="${open>9?14:11}" y="0" text-anchor="middle" fill="#1b2a41">${open}?</text></g>`:"")}
+  g.innerHTML=`<ellipse cx="0" cy="0" rx="17" ry="6" fill="#000" opacity=".16"/><g class="body">${bodySVG(id)}</g>${tagFor(id)}`+(mobs[id]?.talk>Date.now()?`<g transform="translate(-14,-${id==="punch"?104:112})"><rect x="0" y="-14" width="28" height="18" rx="9" fill="#fff" stroke="#1b2a41" stroke-width="1.6"/><circle cx="8" cy="-5" r="2" fill="#1b2a41"/><circle cx="14" cy="-5" r="2" fill="#1b2a41"/><circle cx="20" cy="-5" r="2" fill="#1b2a41"/></g>`:"")+(open&&!stand?`<g transform="translate(16,-${id==="punch"?100:108})"><rect x="-1" y="-15" width="${open>9?30:24}" height="20" rx="10" fill="#ffcf5a" stroke="#1b2a41" stroke-width="1.6"/><text class="ntag" x="${open>9?14:11}" y="0" text-anchor="middle" fill="#1b2a41">${open}?</text></g>`:"")}
 function place(){const objs=$("#objs");if(!objs)return;
   for(const [id,m] of Object.entries(mobs)){const g=objs.querySelector(`.mob[data-id="${id}"]`);if(!g)continue;const [sx,sy]=P(m.fx+.5,m.fy+.5);g.setAttribute("transform",`translate(${sx.toFixed(1)},${sy.toFixed(1)})`);g.dataset.k=m.fx+m.fy+1.01}
   const kids=[...objs.children],key=kids.map(c=>c.dataset.f??c.dataset.id).join();const sorted=kids.slice().sort((p,q)=>p.dataset.k-q.dataset.k),nk=sorted.map(c=>c.dataset.f??c.dataset.id).join();
@@ -334,9 +345,12 @@ function say(id,text){
   if(m&&svg.getScreenCTM()){const [sx,sy]=P(m.fx+.5,m.fy+.5),p=svg.createSVGPoint();p.x=sx;p.y=sy;const q=p.matrixTransform(svg.getScreenCTM());left=(q.x-st.left)/st.width*100}
   const el=document.createElement("div");el.className="b"+(id==="you"?" you":"");
   el.innerHTML=mini(id,26)+`<span><b>${esc(nameOf(id))}:</b> ${esc(text)}</span>`;
-  $("#bub").appendChild(el);const w=el.offsetWidth,W=$("#bub").clientWidth;el.style.left=Math.max(6,Math.min(W-w-6,left/100*W-w/2))+"px";
+  $("#bub").appendChild(el);if(mobs[id]){mobs[id].talk=Date.now()+2600;paintMob(id);setTimeout(()=>paintMob(id),2700)}
+  if(compact()){bubbles.push(el);layoutB();return}
+  const w=el.offsetWidth,W=$("#bub").clientWidth;el.style.left=Math.max(6,Math.min(W-w-6,left/100*W-w/2))+"px";
   bubbles.push(el);layoutB()}
-function layoutB(){const H=$("#bub").clientHeight,W=$("#bub").clientWidth;while(bubbles.length>4)bubbles.shift().remove();let y=H;for(let i=bubbles.length-1;i>=0;i--){const el=bubbles[i];const l=parseFloat(el.style.left)||0;if(l+el.offsetWidth>W-6)el.style.left=Math.max(6,W-el.offsetWidth-6)+"px";y-=el.offsetHeight+6;el.style.top=y+"px";if(y<-el.offsetHeight){el.remove();bubbles.splice(i,1)}else el.style.opacity=y<20?".4":"1"}}
+const compact=()=>matchMedia("(max-width:600px)").matches;
+function layoutB(){if(compact()){while(bubbles.length>8)bubbles.shift().remove();bubbles.forEach((el,i)=>{el.style.left="";el.style.top="";el.style.opacity="";el.classList.toggle("old",i<bubbles.length-2)});const b=$("#bub");b.scrollTop=b.scrollHeight;return}bubbles.forEach(el=>el.classList.remove("old"));const H=$("#bub").clientHeight,W=$("#bub").clientWidth;while(bubbles.length>4)bubbles.shift().remove();let y=H;for(let i=bubbles.length-1;i>=0;i--){const el=bubbles[i];const l=parseFloat(el.style.left)||0;if(l+el.offsetWidth>W-6)el.style.left=Math.max(6,W-el.offsetWidth-6)+"px";y-=el.offsetHeight+6;el.style.top=y+"px";if(y<-el.offsetHeight){el.remove();bubbles.splice(i,1)}else el.style.opacity=y<20?".4":"1"}}
 
 /* ======================= stand-up ======================= */
 function chips(){
@@ -425,7 +439,7 @@ $("#chat").addEventListener("submit",async e=>{e.preventDefault();const v=$("#sa
   if(sel==="punch"&&url){addSource(v.replace(url,"").trim()||new URL(url).hostname,url,"Public news","");return}
   const at=Date.now(),m={agent:sel,text:v,when:stamp(),at};msgs.push(m);
   setTimeout(()=>say(sel,"Got it. Claude will read this next turn."),reduce?0:500);save("msgs/"+at,m)});
-addEventListener("resize",()=>{layoutB()});
+let wasC=compact();addEventListener("resize",()=>{if(compact()!==wasC){wasC=compact();drawRoom()}layoutB()});
 
 /* ======================= boot ======================= */
 navList();enter("lobby",false);requestAnimationFrame(tick);
