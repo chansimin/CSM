@@ -33,3 +33,8 @@ Live view: Punch's agent hotel (Coach's room). Level = major version.
 | 13 Dec 2026 | Keeper | planned | Internal evidence bank seeded with 18 Vantage examples from v2 | User, trial 1 review |
 | 13 Dec 2026 | Strategist | 0.1 → 0.2 | S1A: Structural analyst sub-agent; lens set drafted (references/lenses.md), awaiting L1–L3 | User pick S1A |
 | 13 Dec 2026 | Strategist | 0.2 → 0.3 | Lens set v1.0: 12 lenses (debt and equity/M&A/valuations split, L4A); scan all, theme 5–7, justify skips (L2A); five executive tests on every theme (L3A, default as L3 was skipped) | User picks |
+| 13 Dec 2026 | System | v2 → v3 | Review 2: Visualiser out of default flow; Keeper before Scout; budgets (Scout ≤20 searches, Auditor ≤12 pages by direct fetch, target ≈110k); write-once rule (Strategist writes final examples, Boss rewrites messages only) | Review 2 |
+| 13 Dec 2026 | Punch | 0.2 → 0.3 | Flows updated for v3; token budget per themes doc | Review 2 |
+| 13 Dec 2026 | Auditor | 0.3 → 0.4 | A9d: 1–2 load-bearing claims per theme, ≤12 pages, direct fetch, internal claims vs tracker | Review 2 |
+| 13 Dec 2026 | Strategist | 0.3 → 0.4 | Output budget: one-line lens scan and tests; examples written once in final form; delta mode | Review 2 |
+| 13 Dec 2026 | Scout | 0.2 → 0.3 | Search budget ≤20, one-line cards, delta mode | Review 2 |

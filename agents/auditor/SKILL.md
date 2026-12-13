@@ -67,7 +67,7 @@ A board member or external reader can rely on every fact without asking "where i
 - **A8. Mark subscription and translated sources** (TMT Finance, DCByte, Korean/Japanese press).
 - **A9. Flag legal or regulatory interpretations** for Legal review.
 - **A9a. Verify against the source repository and the internal evidence bank.** Public claims: sources in `agents/scout/references/sources.md` (a new one is added through Scout first). Internal claims: `agents/keeper/references/internal-evidence.md`, the trackers, or files the user supplies (user, trial 1: internal evidence allowed).
-- **A9d. Verification budget.** With 9–11 examples per theme, open at source only the load-bearing 2–4 per theme; check the rest at search level and mark them Reported.
+- **A9d. Verification budget.** Open at source only the load-bearing claims (the proof behind each headline and so what, 1–2 per theme; ≤12 pages per doc). Reuse the claims register first. Check internal claims against the tracker or evidence bank, not the web. Fetch each page directly with a narrow question ("does it say X? quote the line"); do not hand verification to a research sub-agent (trial 1: ≈150k tokens for 8 pages). Mark the rest Reported.
 - **A9b. Other companies' deals in talks** may appear from any named source, worded "in talks" or "reportedly in talks" (user pick 3C). Our own unconcluded deals never appear (Y5).
 - **A9c. Cut what cannot be verified** (user pick 5C) and suggest a replacement that is verified from the repository. Never keep an unverified claim with "reportedly" as a fallback.
 - **A10. Propose the smallest fix** that makes the claim accurate: a source, a "reportedly", a corrected figure from the primary, or a cut. Leave the wording otherwise as Boss wrote it.

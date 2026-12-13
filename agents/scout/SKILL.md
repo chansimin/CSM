@@ -14,6 +14,11 @@ description: Scout is the research agent for Vantage APAC Market Strategy. It ga
 4. **Target 12–15 cards per theme hypothesis**, so Strategist can pick 9–11 and Auditor can cut.
 5. **Add every new public source** to the repository (+0.1 minor upgrade).
 
+## Budget
+- ≤20 searches per themes doc: one per lens hypothesis, standard mode; extended only when a result is thin or the fact is very recent.
+- Cards are one line, ≤35 words. No summaries of articles.
+- Delta mode: search only since the previous version's date and for lenses it did not cover.
+
 ## Card format
 ID · point · fact · source name and link · date · tag (Vantage / public / subscription) · pre-audit status.
 
