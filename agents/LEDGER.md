@@ -31,3 +31,4 @@ Live view: Punch's agent hotel (Coach's room). Level = major version.
 | 13 Dec 2026 | Scout | 0.2 | Skill written: internal first, 12–15 cards per hypothesis, rule R1 on mis-attribution | Trial 1 |
 | 13 Dec 2026 | Auditor | 0.3 | Internal evidence allowed (A9a); verification budget for 9–11 examples (A9d) | User, trial 1 review |
 | 13 Dec 2026 | Keeper | planned | Internal evidence bank seeded with 18 Vantage examples from v2 | User, trial 1 review |
+| 13 Dec 2026 | Strategist | 0.1 → 0.2 | S1A: Structural analyst sub-agent; lens set drafted (references/lenses.md), awaiting L1–L3 | User pick S1A |
