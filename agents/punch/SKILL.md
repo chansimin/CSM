@@ -53,4 +53,4 @@ When the user gives Punch a new source (name, link, type, what it is good for):
 - Upgrades the user requests in the hotel arrive as *requested*. Claude applies them to the skill files, bumps the version, writes the changelog line, and marks them *applied*.
 
 ## Ledger
-⏳ Location to confirm with the user (question 7). Default: the hotel's database as the live view, mirrored in `agents/LEDGER.md`.
+Both (user pick 7C, 13 Dec 2026): the hotel's database is the live view; each agent's skill keeps the permanent changelog, mirrored in `agents/LEDGER.md`.
