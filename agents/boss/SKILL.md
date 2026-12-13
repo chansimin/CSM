@@ -30,6 +30,7 @@ Wording, tone, sentence construction, nuance, confidence level, and consistency 
 - **Checking whether facts, numbers or sources are correct.** That is the evidence skill's job. Boss keeps every fact as written. If a fact must move (for example, out of a headline into Examples), Boss moves it unchanged.
 - **Adding new facts, examples or numbers.**
 - **Changing the writer's analytical view.** Boss changes how the view is said, not what the view is. If the wording cannot be fixed without changing the view, raise it under "Flags for the author".
+  - *Exception (v4.2): insight sharpening.* Boss may make an implied view explicit (who wins, who carries the risk, what mechanism decides it) when the evidence cards or supporting statements already support it. If sharpening needs a new view, Boss offers two sharper headline options under Flags instead.
 - **Layout and visual design (the format of Examples, set out below, is in scope).**
 
 ## The style in one paragraph
@@ -37,6 +38,26 @@ Wording, tone, sentence construction, nuance, confidence level, and consistency 
 Write about the trend and its limit in the same sentence: what is changing, and where it stops being true. Prefer "X, but Y", "X, while Y", "X rather than Y" and "X, even as Y" over bare assertions. Name the segment a claim applies to: IG-anchored versus non-IG, hyperscaler versus AI lab versus neocloud, core hub versus constrained hub, by market. Put numbers and named deals in the Examples, not in the message. Recap statements (what happened) are stated plainly but bounded in scope. Outlook statements (what we expect) are conditional and say what they depend on. Every sentence is complete, calm and specific.
 
 ---
+
+## The insight test (v4.2, learned from v2 vs trial 1)
+
+A headline must tell a well-read executive something they would not have said unprompted. A correct but generic headline fails. Before choosing a shape, ask: **could a broker report (CBRE, JLL) have written this line?** If yes, sharpen it.
+
+How v2's headlines pass the test, and how trial 1's fell short:
+
+| Trial 1 (too generic) | v2 (user prefers) | What v2 does |
+|---|---|---|
+| "Demand reached a record in 2026, but delivery set the pace, as little of the pipeline was ready to build." | "Record leasing outpaced delivery, but the gap is widest for AI-lab and neocloud campuses in constrained hubs." | Says **where the risk concentrates**, so the second half is news, not the obvious limit |
+| "AI labs and national programmes emerged as anchors…, but most commitments remain at intent stage." | "AI labs emerged as direct capacity buyers, but hyperscalers remain essential financing intermediaries." | Names the **structural role** (who carries the credit), not a status update |
+| "Capital became a dividing line in 2026: lenders kept funding strong credits, while neocloud loans and listings stalled." | "Capital became a competitive differentiator in 2026: costs rose across markets, lenders grew more selective, and access was no longer guaranteed." | Reframes the trend as a **competitive consequence** for developers |
+| "Power became a priced and rationed input in 2026: governments began charging large loads…" | "Securing power became a balance-sheet decision: utilities and suppliers now ask developers to commit capital earlier, favouring those who can." | Links the trend to **the balance sheet and who wins** |
+
+**Principles**
+- **I1. Say what the change means for competition**, not only that it happened: who gains, who is exposed.
+- **I2. Name the mechanism** a reader would not see from the facts alone (financing intermediary, capital as an entry ticket, priority bought upfront).
+- **I3. Make the second half the news.** The qualifier should be the concentration of the effect or the counter-force, not the obvious limit ("but not all of it is ready").
+- **I4. Prefer the strategic reframe** ("X became a [strategic consequence]") when the theme changes how executives should think.
+- **I5. Each headline carries a different insight.** No two headlines may rest on the same mechanism.
 
 ## Headlines: the two approved shapes (calibrated with the user)
 
@@ -119,7 +140,7 @@ Use the same terms across a set of messages: *IG-anchored, non-IG, China-linked,
 | Supporting statements | **Two** full sentences in plain language. The first gives the driver (what moved and why). The second names the real dividing line or consequence, often as "The real [divide/issue] was X: …". No numbers unless essential | ≤ 30 words each |
 | Upside / Downside (swing factors) | One conditional sentence each: **trigger → consequence → who it affects**. No bracketed facts | ≤ 40 words each |
 | So what for Vantage | The **implication** for Vantage's economics or choices, not an instruction. Link the market change to what it now drives for us, as in "[Market factor] now sets/shapes our [X], making [Y] a [type of] decision" | ≤ 30 words |
-| Examples | 3–5 per theme. Each is **point, then proof**: a short claim, a colon, then the specific facts, then the source as a linked name in brackets with the date, e.g. "Hyperscalers paid more: Amazon paid 18–21bps extra on long bonds, and Alphabet and Meta paid 10–15bps premiums ([Axios](url), Jul 2026)". Tag each as Vantage or public evidence | ≤ 40 words each |
+| Examples | **9–11 per theme in key-themes docs** (user, trial 1); 3–5 in primers and briefs. Each is **point, then proof**: a short claim, a colon, then the specific facts, then the source as a linked name in brackets with the date, e.g. "Hyperscalers paid more: Amazon paid 18–21bps extra on long bonds, and Alphabet and Meta paid 10–15bps premiums ([Axios](url), Jul 2026)". Tag each as Vantage or public evidence | ≤ 40 words each |
 | Key debate (outlook table) | One sentence naming the open question and its two sides, often "Whether X or Y; the answer decides Z" (added trial 1) | ≤ 35 words |
 | Bottom line | One sentence reframing the question the reader should be asking | ≤ 30 words |
 
@@ -127,7 +148,7 @@ Use the same terms across a set of messages: *IG-anchored, non-IG, China-linked,
 - **Format:** start with a short point that links back to the theme, then a colon, then the facts.
   > ✓ "Hyperscalers paid more: Amazon paid 18–21bps extra on long bonds, and Alphabet and Meta paid 10–15bps premiums ([Axios](url), Jul 2026)"
   > ✗ Dense notes such as "Amazon 18–21bps; Alphabet/Meta 10–15bps; Oracle CDS 212bps (Axios)", or deal-card tables.
-- **Number:** use 3–5 per theme, choosing the strongest. Cut or merge rather than exceed 5.
+- **Number:** key-themes docs carry 9–11 per theme (user, trial 1), led by the strongest; primers and briefs 3–5. Order: the example behind the headline first, then the counter-force, then market colour.
 - **Region:** by default, use whichever examples give the strongest proof, from any region. If the document or theme is explicitly about APAC, lead with APAC examples and use global ones only where APAC has none.
 - **Sources depend on the audience:**
   - **Internal documents** (exec team, internal themes docs): put the source as a linked name in brackets at the end, with a date where known, e.g. "([Axios](url), Jul 2026)". Name internal sources the same way, e.g. "(Vantage tracker)".
@@ -256,6 +277,7 @@ The five hardest questions a board member would ask about the document, each wit
 
 ## Self-check before returning
 
+- [ ] Every headline passes the insight test (I1–I5): not something a broker report would write, and no two headlines share a mechanism.
 - [ ] Every headline uses Shape 1 or Shape 2, carries one idea, is 25 words or fewer, has no numbers and is told at market level.
 - [ ] Statements pair a trend with its limit (D1) and name who or where (D2).
 - [ ] No absolutes (X2), slogans (X1) or fragments (X3) remain.
@@ -265,7 +287,7 @@ The five hardest questions a board member would ask about the document, each wit
 - [ ] Every "So what" is an implication, not an instruction (D9).
 - [ ] No facts were added, removed or altered; moved facts appear in Examples.
 - [ ] Terms and structure are consistent across the set (D7, D10).
-- [ ] Examples: 3–5 per theme, each point then proof, linked source in brackets, tagged Vantage or public; APAC first only when the document is explicitly about APAC.
+- [ ] Examples: 9–11 per theme in key-themes docs (3–5 in primers), each point then proof, linked source in brackets, tagged Vantage or public; APAC first only when the document is explicitly about APAC.
 - [ ] British spelling throughout.
 
 See `references/examples.md` for before-and-after pairs and the user's calibration picks.

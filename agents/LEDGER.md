@@ -26,3 +26,8 @@ Live view: Punch's agent hotel (Coach's room). Level = major version.
 | 13 Dec 2026 | Producer | 0.1 → 0.2 | Key-themes format = user's table layout: KEY MESSAGE · SUPPORTING STATEMENTS · EVIDENCE · SO WHAT, and KEY PREDICTIONS · KEY DEBATE · UPSWING ~ DOWNSWING TO MONITOR (build_themes_table.py) | User, trial 1 |
 | 13 Dec 2026 | Visualiser | 0.2 | Optional, not a default step; no charts in the key-themes doc | User, trial 1 |
 | 13 Dec 2026 | Boss | 4.1 | New element: Key debate (one sentence, both sides) | User, trial 1 |
+| 13 Dec 2026 | Boss | 4.1 → 4.2 | Insight test I1–I5 learned from v2 vs trial 1 headlines; insight sharpening allowed within existing evidence; 9–11 examples per theme in key-themes docs | User, trial 1 review |
+| 13 Dec 2026 | Strategist | planned → 0.1 | Draft skill: house views (labs vs hyperscalers; geography follows power; national programmes), lens checklist, previous-version check, 9–11 evidence target, key debate and calls tracker kept; Structural analyst pending S1 | User, trial 1 review |
+| 13 Dec 2026 | Scout | 0.2 | Skill written: internal first, 12–15 cards per hypothesis, rule R1 on mis-attribution | Trial 1 |
+| 13 Dec 2026 | Auditor | 0.3 | Internal evidence allowed (A9a); verification budget for 9–11 examples (A9d) | User, trial 1 review |
+| 13 Dec 2026 | Keeper | planned | Internal evidence bank seeded with 18 Vantage examples from v2 | User, trial 1 review |

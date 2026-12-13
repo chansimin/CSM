@@ -81,6 +81,11 @@ Not picked: WA (a generic "relative advantage" line) and WC (pricing logic frame
 ## Calibration round 3 (Examples)
 - **Format picked:** E2, point then proof. "Hyperscalers paid more: Amazon paid 18–21bps extra on long bonds, and Alphabet and Meta paid 10–15bps premiums (Axios, Jul 2026)"
 - **Not picked:** dense notes; a full sentence with no lead point; deal-card tables.
-- **Number:** 3–5 per theme.
+- **Number:** 3–5 per theme (superseded in trial 1: 9–11 per theme in key-themes docs).
 - **Region:** strongest proof from any region; APAC first only when explicitly asked for APAC.
 - **Sourcing:** keep the current linked name in brackets, and the Vantage vs public colour tags.
+
+## Trial 1 lessons (13 Dec 2026)
+- The user preferred v2's 2026 headlines to trial 1's: "more nuanced, an interesting message for each, not obvious or generic". Captured as the insight test (I1–I5) in SKILL.md.
+- Evidence: 9–11 examples per theme is right for key-themes docs.
+- Kept from trial 1: the Key debate column, confidence and scoring per prediction, national programmes, and leasing following power.
