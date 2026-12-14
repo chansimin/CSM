@@ -44,3 +44,4 @@ Live view: Punch's agent hotel (Coach's room). Level = major version.
 | 13 Dec 2026 | Scout | 0.4 → 0.5 | Source intake: Morgan Stanley neocloud financing slide (via X); 7 cards X1–X7 | User via Punch |
 | 13 Dec 2026 | Punch | 0.3 → 0.4 | Standing rule: no micro approvals; apply leans; Gate 1 off; user edits final product only | User |
 | 13 Dec 2026 | Scout | R5 added | Paywalled or expert-call data used as a lead only; find a public source or leave it out | User |
+| 14 Dec 2026 | Scout | R6 added | Site loop: when the user sends a link, scan the same site for relevant headlines (≤3 extra pages) | User |

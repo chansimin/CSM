@@ -28,3 +28,4 @@ ID · point · fact · source name and link · date · tag (Vantage / public / s
 - **R3.** Mark subscription sources (TMT Finance, DCByte) and do not reproduce them at length.
 - **R4.** Our own unconcluded deals stay out.
 - **R5.** Paywalled or expert-call data: card it as a lead only, then spend 1–2 searches on a public source for the same point. Cite the public source if found; otherwise keep the lead out of the doc. Do not paraphrase paywalled figures into the doc.
+- **R6.** Site loop: when the user sends a link, also scan that site's index or latest list for headlines on our lenses (no more than 3 extra pages, read for key points only). Card what adds to a theme or prediction; list what was skipped in one line.

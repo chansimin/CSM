@@ -1,5 +1,5 @@
 {
- "title": "APAC Data Centre Key Themes 2026 and Predictions for 2027 (v3.3)",
+ "title": "APAC Data Centre Key Themes 2026 and Predictions for 2027 (v3.4)",
  "recap": {
   "heading": "2026: What we've seen",
   "lead": "Capital, power and delivery capability, rather than demand, separated the market in 2026: buyers kept pre-committing, but financing, location and valuations increasingly rewarded those who could prove delivery.",
@@ -145,10 +145,11 @@
       "Nov 2026"
      ],
      [
-      "Vendors backstop rather than replace credit: Nvidia has offered financial guarantees, residual-value support and compute-rental commitments",
-      "Reuters via WHTC",
+      "Vendors backstop rather than replace credit: Nvidia has offered guarantees and compute-rental commitments, with up to US$118bn of guarantees and US$32bn of neocloud capacity it may have to buy, according to its latest 10-Q",
+      "Reuters via WHTC; EXAGON Research",
       "https://whtc.com/2026/12/04/new-us-chip-curbs-prompt-tighter-bank-scrutiny-of-asia-ai-data-centre-financing/",
-      "Dec 2026"
+      "Dec 2026",
+      "https://exagon.exventure.co/articles/the-first-crack-in-the-ai-boom-one-stalled-data-centre-or-the-credit-cycle-turni.html"
      ],
      [
       "Hyperscalers keep scaling the channel: Microsoft reportedly plans to grow from c.12 GW to over 38 GW by 2032, with AI-specific capacity rising from c.2 GW to about a third, and US$329bn of leases yet to commence",
@@ -233,10 +234,11 @@
       "https://www.moodys.com/web/en/us/insights/credit-risk/private-credit/power-without-delivery.html"
      ],
      [
-      "Neocloud debt moved to secured terms: CoreWeave's unsecured 2031 bonds widened from c.600bp in July to c.1,100–1,200bp by November, and new funding shifted to delayed-draw loans matched to contracts",
-      "Morgan Stanley Research",
+      "Contract backing set the price of debt: CoreWeave pays c.7.6% on a Meta-backed loan but c.16.6% on its own unsecured 2031 bonds, whose spread roughly doubled from July to November",
+      "Morgan Stanley Research; EXAGON Research, citing CNBC",
       "https://x.com/smallcapsnipa/status/2131461009869328458",
-      "Nov 2026"
+      "Dec 2026",
+      "https://exagon.exventure.co/articles/the-first-crack-in-the-ai-boom-one-stalled-data-centre-or-the-credit-cycle-turni.html"
      ]
     ]
    },
@@ -378,6 +380,12 @@
       "Cushman & Wakefield",
       "https://www.cushmanwakefield.com/en/singapore/news/apac-dc-market-faces-structural-cost-shift-amid-rising-ai-requirements",
       "2026"
+     ],
+     [
+      "Grid queues now test financing: Texas's grid operator removed 18 large projects (11.2 GW) from its connection queue for lacking site control, equipment orders, customer contracts or financial security",
+      "EXAGON Research, citing Reuters",
+      "https://exagon.exventure.co/articles/the-first-crack-in-the-ai-boom-one-stalled-data-centre-or-the-credit-cycle-turni.html",
+      "Dec 2026"
      ]
     ]
    },
@@ -528,7 +536,7 @@
     "expect": "Funding is likely to stay available for IG-anchored projects, while weaker credits face scarcer, more conditional terms.",
     "debate": "Whether credit risk stays a pricing problem or becomes a timing problem, as Wells Fargo argues it already is for weaker projects.",
     "up": "Private credit, sovereign and infrastructure capital continue to fill gaps, and a reopening IPO window eases funding for established platforms, though it is less likely to help weaker credits.",
-    "down": "A first neocloud default or a run of stalled flagship projects could lead banks to cap sector exposure, tightening terms even for sound projects.",
+    "down": "A first neocloud default, or a second flagship project stalling after Nscale paused its Anthropic-linked campus, could lead banks to cap sector exposure, tightening terms even for sound projects.",
     "conf": "Medium-high",
     "score": "c.1 GW of committed debt, led by STACK MEL03, signs in 2027 (Keeper)"
    },
@@ -588,14 +596,14 @@
     "expect": "Hyperscalers are attaching AI services to their cloud regions, and governments in Australia, India, Japan and Southeast Asia increasingly favour in-country cloud. The shift depends on residency rules and local power.",
     "debate": "Whether AI workloads follow hyperscalers' in-country cloud regions, or consolidate in regional hubs such as Johor and Singapore where power and cost favour scale.",
     "up": "Tighter residency rules and cloud-attached AI lift in-country leasing in Japan, Korea, India, Indonesia and Australia, favouring operators with local, powered sites.",
-    "down": "If cost and power favour scale, AI capacity stays concentrated in a few regional hubs and large campuses, limiting in-country demand to smaller deployments.",
+    "down": "If cost and power favour scale, AI capacity stays concentrated in a few regional hubs, limiting in-country demand. US pressure on hyperscalers to build at home, including a threatened tax on overseas data centres, could also slow in-country builds.",
     "conf": "Medium",
     "score": "Share of 2027 hyperscaler leasing in-country vs regional hubs (Keeper)"
    },
    {
     "id": "P8",
     "headline": "Rising cyber threats may raise sovereign requirements across APAC, though they may lift security standards more than new capacity demand.",
-    "expect": "Governments and regulated industries are likely to want more control over where sensitive workloads run and who operates them. We treat this as a hypothesis to test in 2027 rather than a firm call.",
+    "expect": "Governments and regulated industries are likely to want more control over where sensitive workloads run and who operates them, as AI-enabled attacks become routine: in November, CISA reported numerous intrusions by AI attack tools across government and critical infrastructure. We treat this as a hypothesis to test in 2027 rather than a firm call.",
     "debate": "Whether cyber-driven sovereignty creates new demand for trusted, in-country capacity, or is met through certification and controls on existing capacity.",
     "up": "A major cyber incident on critical infrastructure, or new data-sovereignty rules, could accelerate demand for in-country, trusted capacity from governments and regulated industries.",
     "down": "Requirements may be met through security controls and certification on existing capacity rather than new builds, limiting the effect on demand.",
@@ -607,7 +615,7 @@
  },
  "evidence_note": [
   "Facts are drawn from Vantage internal tracking and research, TMT Finance* and public sources; public sources are linked. * marks subscription content.",
-  "Verification (Auditor v0.4): load-bearing public claims were checked at source on 13 Dec 2026 (Wood Mackenzie via Intelligent CIO, datacenterHawk, Cushman & Wakefield, Transgrid, NST, Developing Telecoms, Reuters via WHTC, The Edge, Mingtiandi, Fortune, The Tech Capital, Kitco/Reuters, Light Reading, Korea Times, Shulman, Moody's, GCN citing Bloomberg, AI Weekly citing The Information). Other public examples are as reported by the named outlet; WSJ (paywalled; the timing point is corroborated by Moody's) and Morgan Stanley Research (slide seen via a social post) are Reported, and both concern US neoclouds. Internal examples follow the Vantage tracker as of 2026 YTD.",
+  "Verification (Auditor v0.4): load-bearing public claims were checked at source on 13 Dec 2026 (Wood Mackenzie via Intelligent CIO, datacenterHawk, Cushman & Wakefield, Transgrid, NST, Developing Telecoms, Reuters via WHTC, The Edge, Mingtiandi, Fortune, The Tech Capital, Kitco/Reuters, Light Reading, Korea Times, Shulman, Moody's, GCN citing Bloomberg, AI Weekly citing The Information). EXAGON Research is secondary analysis; its figures are reported as it attributes them to filings and outlets, not checked at the filing. Other public examples are as reported by the named outlet; WSJ (paywalled; the timing point is corroborated by Moody's) and Morgan Stanley Research (slide seen via a social post) are Reported, and both concern US neoclouds. Internal examples follow the Vantage tracker as of 2026 YTD.",
   "Caveats: Malaysia's MYR89.64/kW load charge is from press reports citing Bernama, not the Energy Commission notice. Anthropic's Donghae commitment is a reported non-binding letter of intent; Anthropic–NTT DATA Osaka is in talks. Japan's subsidy is reported at up to 50% for fully decarbonised data centres; other rates vary by source. Australian causer-pays and 'use it or pay for it' items are proposals under consultation."
  ],
  "qa": [

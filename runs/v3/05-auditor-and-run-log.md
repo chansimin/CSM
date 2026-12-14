@@ -35,3 +35,4 @@ Checked at source with `scripts/check_source.py` (curl + keyword grep; ~1k token
 - Scout rule R5 added (paywall → public alternative or leave out).
 - Example counts: [10, 11, 11, 9, 10, 9, 10].
 - v3.3: The Information (paywalled) on Blackstone/Coatue passing on Lambda; public alternative AI Weekly verified. Added to T4 (now 10 examples). Counts: [10, 11, 11, 10, 10, 9, 10].
+- v3.4: EXAGON Research intake plus site loop (3 related pages). T2 Nvidia row adds 10-Q exposure; T3 CoreWeave row now contrasts secured vs unsecured cost; T5 adds ERCOT queue removals (11 examples); P1 downswing names a second stalled flagship after Nscale; P7 downswing adds the US threat to tax overseas data centres; P8 adds CISA evidence. EXAGON labelled secondary in the evidence note. Counts: [10, 11, 11, 10, 11, 9, 10].
