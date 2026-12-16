@@ -4,84 +4,154 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Punch's village</title>
-<meta name="claude:search" content="A cosy illustrated village where a monkey named Punch runs a team of animal helpers. Each tree hut or cottage is a playbook (themes, company primers, email updates, slide drafting); tap one to see an example of what it makes and a list of past outputs. Animal characters (an owl librarian with its own library tree, a fox checker, squirrel researchers, a tortoise coach) wander the paths and show their level and recent upgrades. A village-life game look for an agent dashboard.">
+<meta name="claude:search" content="A richly illustrated storybook village where a monkey named Punch and an owl librarian run a team of animal helpers. Each treehouse or cottage is a playbook (themes, company primers, email updates, slide drafting); tap one to see an example of what it makes and its past outputs. Animals (owl, fox, squirrels, tortoise) wander stone paths by a river and bridge, show levels and upgrades, and the village turns to a lantern-lit night in dark mode. A cosy village-life game look for an agent dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--sky:light-dark(#9fd8f2,#16244a);--sky2:light-dark(#d9f1fb,#2b3a6b);--grass:light-dark(#86c56b,#2f5a3a);--grass2:light-dark(#6aae55,#244a2f);--path:light-dark(#ecd4a2,#6f6250);--bg:light-dark(#fff8ec,#141a2e);--card:light-dark(#ffffff,#1e2742);--ink:light-dark(#2b2118,#f3ead9);--soft:light-dark(#6c5a48,#b9ad98);--acc:light-dark(#e2582a,#ff8a5c);--wood:#8a5a35;--line:light-dark(#ead9bf,#33405f)}
+:root{color-scheme:light dark;
+--bg:light-dark(#f7efdf,#0f1426);--card:light-dark(#fffaf0,#1b2340);--ink:light-dark(#2e2216,#f2e9d8);--soft:light-dark(#76624c,#b8ac96);--acc:light-dark(#e0572a,#ff8d5e);--line:light-dark(#e6d3b3,#323d63);--wood:light-dark(#9a6234,#7a4f2e);--wood2:light-dark(#c98a4f,#9a6a3e);
+--s1:light-dark(#7cc7ee,#0b1230);--s2:light-dark(#cdeefa,#27336a);--s3:light-dark(#fff3cf,#4a3f7a);
+--m1:light-dark(#a9c9dc,#2b3560);--m2:light-dark(#8db4a0,#22304f);--snow:light-dark(#ffffff,#c9d3f0);
+--h1:light-dark(#9fd27a,#2c5238);--h2:light-dark(#86c463,#25472f);--h3:light-dark(#72b552,#1f3d29);--h4:light-dark(#62a646,#1a3524);
+--tree:light-dark(#3f8f3e,#1f4a2c);--tree2:light-dark(#57a84a,#2a5c36);--tree3:light-dark(#2f7533,#173a22);
+--path:light-dark(#efd9a8,#5d5444);--stone:light-dark(#d8c08e,#4b4436);--water:light-dark(#69c0e6,#1c3f74);--water2:light-dark(#a8e1f5,#3a64a8);
+--wall:light-dark(#fbf0dc,#cdbfa4);--wallside:light-dark(#e8d6b8,#a69a83);--win:light-dark(#bfe6f5,#ffd76a);--winline:light-dark(#7a5a3c,#5a3f28);
+--smoke:light-dark(#ffffff,#9aa3c4);--studio:light-dark(#f1e9fb,#c6bcd8);--day:1;--night:0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--day:0;--night:1}}:root[data-theme=dark]{--day:0;--night:1}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0}
-header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;padding:14px 16px 8px;max-width:1240px;margin:auto}
-header h1{font-size:clamp(28px,5vw,44px)}header p{margin:0;color:var(--soft)}
-#world{position:relative;max-width:1240px;margin:0 auto;padding:0 12px}
-svg#map{width:100%;height:auto;display:block;border-radius:22px;background:linear-gradient(var(--sky),var(--sky2) 38%,var(--grass) 38%)}
-.hit{cursor:pointer}.hit:focus{outline:none}.hit:focus-visible .ring,.hit:hover .ring{stroke:var(--acc);stroke-width:5}
-.lbl{font:600 15px Fredoka,sans-serif;fill:#2b2118;paint-order:stroke;stroke:#fff8ec;stroke-width:5px;stroke-linejoin:round;pointer-events:none}
-.mob{transition:transform 3.2s ease-in-out}
-@media(max-width:700px){.lbl{font-size:28px;stroke-width:8px}}
-@media (prefers-reduced-motion:reduce){.mob{transition:none}.bob{animation:none!important}}
-.bob{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-3px)}}
-#panel{max-width:1240px;margin:14px auto 40px;padding:0 12px}
-.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px}
-.card h2{font-size:clamp(24px,3.6vw,34px)}.sub{color:var(--soft);margin:4px 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
-.steps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;padding:0;list-style:none}
-.steps li{background:light-dark(#fdeedd,#2a3456);border-radius:999px;padding:4px 12px;font-size:14px}
-.steps li b{color:var(--acc)}
-h3{font-size:19px;margin:14px 0 8px}
-.out{list-style:none;margin:0;padding:0}.out li{border-top:1px dashed var(--line);padding:9px 0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px}
-.out time{font-size:13px;color:var(--soft);grid-row:span 2;white-space:nowrap}.out small{color:var(--soft)}
-.tag{display:inline-block;font-size:12px;border-radius:6px;padding:0 6px;margin-left:6px;background:light-dark(#e8f4df,#26442f)}
-.mock{border:2px solid var(--line);border-radius:14px;padding:10px;background:light-dark(#fffdf8,#18203a);font-size:13px;overflow:hidden}
-.mock table{border-collapse:collapse;width:100%}.mock th{background:#1f3a5f;color:#fff;font-weight:700;text-align:left;padding:5px;font-size:12px}
-.mock td{border:1px solid light-dark(#d6dce6,#3a4870);padding:5px;vertical-align:top}.mock td:first-child{background:light-dark(#e8eef7,#24315a);font-weight:700}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;margin:0}
+.top{max-width:1240px;margin:auto;padding:14px 16px 10px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.top h1{font-size:clamp(30px,5vw,48px);letter-spacing:.2px}
+.top p{margin:2px 0 0;color:var(--soft)}
+.hud{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:flex;gap:8px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;font-weight:700;font-size:14px}
+.pill i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-style:normal;font-family:Fredoka}
+.pill small{font-weight:600;color:var(--soft)}
+#world{max-width:1240px;margin:0 auto;padding:0 12px}
+.frame{border-radius:26px;overflow:hidden;border:4px solid var(--wood);box-shadow:0 10px 0 light-dark(#e3cfab,#0a0e1c),0 18px 40px rgba(60,40,10,.18);background:var(--s1)}
+svg#map{width:100%;height:auto;display:block}
+.hit{cursor:pointer}.hit:focus{outline:none}
+.hit .halo{opacity:0;transition:opacity .2s}.hit:hover .halo,.hit:focus-visible .halo{opacity:1}
+.sign text{font:700 17px Fredoka,sans-serif;fill:#fff8e8}
+.nm{font:700 15px Fredoka,sans-serif;fill:#2e2216;paint-order:stroke;stroke:#fff6e6;stroke-width:5px;stroke-linejoin:round;pointer-events:none}
+.day{opacity:var(--day)}.night{opacity:var(--night)}
+.mob{transition:transform 3.4s ease-in-out}
+.bob{animation:bob 2.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-3px)}}
+.blink{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}@keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.cloud{animation:drift 70s linear infinite}.cloud.b{animation-duration:95s;animation-delay:-40s}@keyframes drift{from{transform:translateX(-260px)}to{transform:translateX(1300px)}}
+.smoke circle{animation:smoke 4s ease-out infinite;transform-box:fill-box;opacity:0}.smoke circle:nth-child(2){animation-delay:1.3s}.smoke circle:nth-child(3){animation-delay:2.6s}
+@keyframes smoke{0%{opacity:.0;transform:translate(0,0) scale(.6)}20%{opacity:.7}100%{opacity:0;transform:translate(14px,-46px) scale(1.6)}}
+.ripple{animation:rip 3s ease-in-out infinite}@keyframes rip{50%{transform:translateX(8px)}}
+.fly{animation:fly 6s ease-in-out infinite;opacity:var(--night)}@keyframes fly{50%{transform:translate(12px,-14px)}}
+.sway{animation:sway 4s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}@keyframes sway{50%{transform:rotate(3deg)}}
+.bubble{opacity:0;transition:opacity .25s;pointer-events:none}.hit:hover .bubble,.hit:focus-visible .bubble{opacity:1}
+@media (prefers-reduced-motion:reduce){.mob{transition:none}.bob,.blink,.cloud,.smoke circle,.ripple,.fly,.sway{animation:none!important}.smoke circle{opacity:.4}}
+@media(max-width:700px){.nm{font-size:24px;stroke-width:8px}.top p{display:none}}
+#panel{max-width:1240px;margin:28px auto 48px;padding:0 12px}
+.board{position:relative;background:var(--card);border:3px solid var(--line);border-radius:24px;padding:22px 20px 20px;box-shadow:0 6px 0 var(--line)}
+.ribbon{display:inline-flex;align-items:center;gap:10px;background:var(--wood);color:#fff8e8;border-radius:14px;padding:8px 16px 8px 10px;margin:-44px 0 12px;box-shadow:0 4px 0 light-dark(#6e4322,#4a2e18)}
+.ribbon svg{width:40px;height:40px;flex:none;background:#fff8e8;border-radius:10px}
+.ribbon h2{font-size:clamp(22px,3.4vw,32px)}
+.lead{font-size:17px;margin:0 0 12px;max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}
+.steps{display:flex;flex-wrap:wrap;gap:0;margin:6px 0 10px;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;padding:6px 14px 6px 34px;margin:4px 6px 4px 0;background:light-dark(#fdebd6,#2a3358);border-radius:999px;font-size:14px;font-weight:700}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:5px;top:50%;translate:0 -50%;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:12px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.meta span{font-size:13px;background:light-dark(#efe4cf,#263052);border-radius:8px;padding:3px 9px;color:var(--soft);font-weight:700}
+h3{font-size:20px;margin:16px 0 10px;display:flex;align-items:center;gap:8px}
+h3::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--acc);rotate:45deg}
+.paper{background:light-dark(#fffdf7,#151c34);border:2px solid var(--line);border-radius:14px;padding:12px;font-size:13px;box-shadow:inset 0 0 0 6px light-dark(#fff7e8,#18203b);rotate:-.4deg}
+.paper table{border-collapse:collapse;width:100%}.paper th{background:#1f3a5f;color:#fff;text-align:left;padding:5px;font-size:11.5px}
+.paper td{border:1px solid light-dark(#d6dce6,#3a4870);padding:5px;vertical-align:top}.paper td:first-child{background:light-dark(#e8eef7,#24315a);font-weight:700}
 .or{color:#b04a00}.bl{color:#1f5fa8}:root[data-theme=dark] .or{color:#ff9d5c}:root[data-theme=dark] .bl{color:#7fb2ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .or{color:#ff9d5c}:root:not([data-theme=light]) .bl{color:#7fb2ff}}
 .slides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.slide{aspect-ratio:16/9;border:2px solid var(--line);border-radius:8px;padding:6px;font-size:11px;line-height:1.25;background:var(--card)}
 .slide b{display:block;font-family:Fredoka;font-size:12px;margin-bottom:4px}.bar{height:7px;border-radius:4px;background:var(--acc);margin:3px 0}
-.note{font-size:13px;color:var(--soft);margin-top:6px}
-.meter{display:flex;gap:3px;margin:6px 0}.meter i{flex:1;height:9px;border-radius:3px;background:var(--line)}.meter i.on{background:var(--acc)}
-button,input,textarea,select{font:inherit;font-size:16px}
-button{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:700}
-button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-input,textarea{width:100%;border:2px solid var(--line);border-radius:10px;padding:9px;background:var(--bg);color:var(--ink)}
-form{display:grid;gap:8px;margin-top:8px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.note{font-size:13px;color:var(--soft);margin:8px 0 0}
+.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:3px dotted var(--line)}
+.tl li{position:relative;padding:4px 0 12px 10px}.tl li::before{content:"";position:absolute;left:-27px;top:9px;width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--acc)}
+.tl li.new::before{background:var(--acc)}
+.tl time{font-size:12.5px;color:var(--soft);font-weight:700}.tl b{display:block}.tl small{color:var(--soft)}
+.tag{display:inline-block;font-size:11px;border-radius:6px;padding:0 6px;margin-left:6px;background:var(--acc);color:#fff;vertical-align:2px}
+.lv{display:flex;align-items:center;gap:12px;margin:4px 0 8px}
+.badge{width:58px;height:58px;border-radius:16px;background:var(--acc);color:#fff;display:grid;place-items:center;font:700 26px Fredoka;box-shadow:0 4px 0 light-dark(#a8401c,#b65a35)}
+.meter{display:flex;gap:3px;flex:1;max-width:340px}.meter i{flex:1;height:12px;border-radius:4px;background:var(--line)}.meter i.on{background:var(--acc)}
+button,input{font:inherit;font-size:16px}
+button{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:800;box-shadow:0 3px 0 light-dark(#a8401c,#b65a35)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding-top:14px;border-top:2px dashed var(--line)}
+.chips button{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none;font-weight:700}
+.chips button[aria-current=true]{border-color:var(--acc);color:var(--acc)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input{width:100%;border:2px solid var(--line);border-radius:10px;padding:9px;background:var(--bg);color:var(--ink)}
+form{display:grid;gap:8px;margin-top:8px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #st{font-size:13px;color:var(--soft)}
+.contract{background:light-dark(#eef6e6,#1f3326);border-radius:14px;padding:10px 12px;font-size:14px}
+a{color:var(--acc)}
 </style>
 </head>
 <body>
-<header><h1>Punch's village</h1><p>Tap a hut to see what it makes and what it has made. Tap an animal to meet it.</p></header>
-<div id="world">
-<svg id="map" viewBox="0 0 1200 640" role="img" aria-label="Village map with four playbook huts and animal helpers">
- <defs>
-  <radialGradient id="sun"><stop offset="0" stop-color="#fff6b0"/><stop offset="1" stop-color="#ffd25a"/></radialGradient>
- </defs>
- <circle cx="1080" cy="70" r="40" fill="url(#sun)"/>
- <g fill="#fff" opacity=".85"><ellipse cx="200" cy="70" rx="60" ry="18"/><ellipse cx="240" cy="58" rx="40" ry="18"/><ellipse cx="760" cy="95" rx="70" ry="16"/></g>
- <path d="M0 250 Q200 200 420 240 T820 230 T1200 245 V640 H0Z" fill="var(--grass2)"/>
- <path d="M0 290 Q300 260 600 285 T1200 280 V640 H0Z" fill="var(--grass)"/>
- <path d="M80 640 C200 520 380 470 600 450 S1000 430 1130 360" stroke="var(--path)" stroke-width="54" fill="none" stroke-linecap="round"/>
- <path d="M600 450 C590 380 520 340 470 300" stroke="var(--path)" stroke-width="34" fill="none" stroke-linecap="round"/>
- <path d="M760 445 C800 400 860 370 930 330" stroke="var(--path)" stroke-width="34" fill="none" stroke-linecap="round"/>
- <path d="M330 495 C300 470 250 440 210 420" stroke="var(--path)" stroke-width="34" fill="none" stroke-linecap="round"/>
- <ellipse cx="1010" cy="560" rx="120" ry="40" fill="#7cc6e8" opacity=".9"/><ellipse cx="1000" cy="552" rx="70" ry="14" fill="#bfe8f7" opacity=".6"/>
- <g id="trees" fill="#4f9a45"><circle cx="40" cy="300" r="34"/><circle cx="1160" cy="300" r="30"/><circle cx="690" cy="300" r="26"/><circle cx="1150" cy="470" r="24"/></g>
- <g id="huts"></g>
- <g id="mobs"></g>
-</svg>
-</div>
+<div class="top"><div><h1>Punch's village</h1><p>Tap a house to see what it makes and what it has made. Tap an animal to meet it.</p></div><div class="hud" id="hud"></div></div>
+<div id="world"><div class="frame">
+<svg id="map" viewBox="0 0 1200 720" role="img" aria-label="Village with four playbook houses, a library tree, a river and animal helpers">
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--s1)"/><stop offset=".7" stop-color="var(--s2)"/><stop offset="1" stop-color="var(--s3)"/></linearGradient>
+ <radialGradient id="sun"><stop offset="0" stop-color="#fffbe0"/><stop offset=".45" stop-color="#ffe17a"/><stop offset="1" stop-color="#ffd25a" stop-opacity="0"/></radialGradient>
+ <radialGradient id="lamp"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
+ <linearGradient id="riv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--water2)"/><stop offset="1" stop-color="var(--water)"/></linearGradient>
+ <pattern id="tufts" width="46" height="34" patternUnits="userSpaceOnUse"><path d="M6 24 l3 -7 l2 7 M28 12 l3 -6 l2 6" stroke="var(--h4)" stroke-width="2" fill="none" stroke-linecap="round"/></pattern>
+ <pattern id="tiles" width="16" height="10" patternUnits="userSpaceOnUse"><path d="M0 9.5 H16 M8 0 V5 M0 5 V10 M16 5 V10" stroke="rgba(0,0,0,.16)" stroke-width="1.4"/></pattern>
+ <pattern id="planks" width="12" height="40" patternUnits="userSpaceOnUse"><path d="M11.5 0 V40" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/></pattern>
+ <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<rect width="1200" height="720" fill="url(#sky)"/>
+<g class="day"><circle cx="1040" cy="92" r="120" fill="url(#sun)"/><circle cx="1040" cy="92" r="40" fill="#fff3b0"/></g>
+<g class="night"><circle cx="1040" cy="92" r="34" fill="#f4efd8"/><circle cx="1054" cy="84" r="30" fill="var(--s1)"/><g fill="#fff" id="stars"></g></g>
+<g opacity=".95"><g class="cloud"><ellipse cx="0" cy="80" rx="70" ry="20" fill="#fff" opacity=".9"/><ellipse cx="34" cy="66" rx="44" ry="22" fill="#fff" opacity=".9"/></g>
+<g class="cloud b"><ellipse cx="0" cy="140" rx="90" ry="18" fill="#fff" opacity=".75"/><ellipse cx="-30" cy="128" rx="46" ry="18" fill="#fff" opacity=".75"/></g></g>
+<path d="M0 270 L90 190 L150 230 L250 140 L340 220 L420 175 L520 240 L600 190 L700 250 L800 160 L900 230 L980 185 L1080 245 L1200 200 V330 H0Z" fill="var(--m1)"/>
+<path d="M250 140 L278 166 L262 168 L250 158 L238 170 L224 164Z M800 160 L826 184 L812 186 L800 176 L790 188 L776 182Z" fill="var(--snow)"/>
+<path d="M0 300 Q120 250 260 280 T560 270 T860 285 T1200 265 V360 H0Z" fill="var(--m2)"/>
+<path d="M0 330 Q180 290 380 318 T780 312 T1200 300 V720 H0Z" fill="var(--h1)"/>
+<path d="M0 380 Q260 350 520 372 T1200 352 V720 H0Z" fill="var(--h2)"/>
+<path d="M0 470 Q300 430 640 455 T1200 440 V720 H0Z" fill="var(--h3)"/>
+<rect y="330" width="1200" height="390" fill="url(#tufts)" opacity=".7"/>
+<g id="forest"></g>
+<!-- river and bridge -->
+<path d="M1200 420 C1080 450 1030 500 1000 560 C975 610 920 660 880 720 H1010 C1030 670 1080 620 1110 580 C1140 540 1170 520 1200 510Z" fill="url(#riv)"/>
+<g class="ripple" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M1060 520 h22 M1010 600 h26 M960 680 h20 M1120 480 h18"/></g>
+<!-- paths -->
+<g fill="none" stroke-linecap="round">
+ <path d="M60 720 C170 610 360 560 600 548 S960 540 1200 470" stroke="var(--stone)" stroke-width="66"/>
+ <path d="M60 720 C170 610 360 560 600 548 S960 540 1200 470" stroke="var(--path)" stroke-width="54"/>
+ <path d="M600 548 C600 480 580 420 560 370" stroke="var(--path)" stroke-width="34"/>
+ <path d="M720 550 C760 500 790 470 810 445" stroke="var(--path)" stroke-width="34"/>
+ <path d="M860 545 C920 470 980 420 1000 375" stroke="var(--path)" stroke-width="30"/>
+ <path d="M330 580 C300 540 260 500 220 470" stroke="var(--path)" stroke-width="30"/>
+ <path d="M60 720 C170 610 360 560 600 548 S960 540 1200 470" stroke="var(--stone)" stroke-width="3" stroke-dasharray="2 26" opacity=".9"/>
+</g>
+<!-- bridge over river -->
+<g transform="translate(1035 530) rotate(-14)"><rect x="-70" y="-26" width="140" height="44" rx="6" fill="var(--wood2)"/><rect x="-70" y="-26" width="140" height="44" rx="6" fill="url(#planks)"/>
+ <path d="M-74 -30 Q0 -58 74 -30 M-74 22 Q0 -6 74 22" stroke="var(--wood)" stroke-width="6" fill="none"/>
+ <path d="M-60 -36 v12 M-30 -46 v16 M0 -50 v18 M30 -46 v16 M60 -36 v12" stroke="var(--wood)" stroke-width="5"/></g>
+<!-- plaza with notice board -->
+<ellipse cx="612" cy="560" rx="110" ry="34" fill="var(--stone)" opacity=".8"/><ellipse cx="612" cy="556" rx="96" ry="28" fill="var(--path)"/>
+<g transform="translate(478 512)"><rect x="-4" y="0" width="8" height="46" fill="var(--wood)"/><rect x="-44" y="-40" width="88" height="54" rx="6" fill="var(--wood2)" stroke="var(--wood)" stroke-width="4"/><rect x="-34" y="-30" width="30" height="20" fill="#fff8e8" transform="rotate(-4 -19 -20)"/><rect x="4" y="-28" width="28" height="22" fill="#ffe1c2" transform="rotate(5 18 -17)"/><circle cx="-19" cy="-30" r="3" fill="#d24d57"/><circle cx="18" cy="-28" r="3" fill="#4f7fc0"/></g>
+<g id="fences" stroke="var(--wood)" stroke-width="5" stroke-linecap="round"><path d="M420 640 h120 M430 628 v24 M470 628 v24 M510 628 v24 M540 628 v24"/><path d="M700 640 h110 M710 628 v24 M750 628 v24 M790 628 v24"/></g>
+<g id="flowers"></g>
+<g id="houses"></g>
+<g id="lamps"></g>
+<g id="mobs"></g>
+<g id="flies"></g>
+</svg></div></div>
 <main id="panel"></main>
-
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-
 /* Playbooks = huts */
 const HUTS=[
  {id:"themes",name:"Themes tree hut",short:"Themes",x:210,y:330,kind:"tree",col:"#c96f3b",ver:"1.0",
@@ -135,95 +205,126 @@ const MOCK={
  ppt:`<div class="slides"><div class="slide"><b>Demand is not the constraint</b><div class="bar" style="width:90%"></div><div class="bar" style="width:62%"></div><div class="bar" style="width:40%"></div></div><div class="slide"><b>Capital now prices delivery</b>Secured c.7.6%<br>Unsecured c.16.6%</div><div class="slide"><b>Power decides location</b>Regional sites with grid access win</div></div><div class="note">Titles alone tell the story; each slide has 2–4 proof points and a speaker note.</div>`
 };
 
-/* ---------- drawing ---------- */
-function hutSVG(h){
- const c=h.col;let g="";
- if(h.kind==="tree")g=`<rect x="-14" y="-10" width="28" height="90" fill="#7a4b2a"/><circle cx="0" cy="-60" r="70" fill="#3f8a3c"/><circle cx="-50" cy="-30" r="40" fill="#4f9a45"/><circle cx="52" cy="-28" r="38" fill="#4f9a45"/>
-  <rect x="-48" y="-50" width="96" height="62" rx="8" fill="${c}"/><path d="M-60 -48 L0 -92 L60 -48Z" fill="#7a3f22"/><rect x="-12" y="-22" width="24" height="34" rx="4" fill="#4a2c18"/><circle cx="-30" cy="-30" r="8" fill="#ffe7a8"/><path d="M-30 80 L-30 12 M30 80 L30 12" stroke="#7a4b2a" stroke-width="5"/><path d="M-30 30 H30 M-30 52 H30" stroke="#7a4b2a" stroke-width="4"/>`;
- if(h.kind==="cottage")g=`<rect x="-62" y="-30" width="124" height="80" rx="6" fill="#f6ead2"/><path d="M-76 -26 L0 -92 L76 -26Z" fill="${c}"/><rect x="-14" y="10" width="28" height="40" rx="4" fill="#6b4425"/><rect x="-50" y="-12" width="24" height="22" fill="#ffe7a8" stroke="#6b4425" stroke-width="3"/><rect x="26" y="-12" width="24" height="22" fill="#ffe7a8" stroke="#6b4425" stroke-width="3"/><rect x="34" y="-90" width="14" height="30" fill="#8b5a3c"/>`;
- if(h.kind==="post")g=`<rect x="-60" y="-34" width="120" height="84" rx="10" fill="#fbe3c4"/><path d="M-72 -30 Q0 -100 72 -30Z" fill="${c}"/><rect x="-14" y="8" width="28" height="42" rx="12" fill="#6b4425"/><rect x="-48" y="-14" width="26" height="18" rx="3" fill="#fff" stroke="${c}" stroke-width="3"/><path d="M-48 -14 L-35 -4 L-22 -14" stroke="${c}" stroke-width="3" fill="none"/><rect x="70" y="0" width="8" height="50" fill="#7a4b2a"/><rect x="60" y="-18" width="30" height="22" rx="5" fill="${c}"/>`;
- if(h.kind==="studio")g=`<rect x="-66" y="-30" width="132" height="80" rx="8" fill="#efe6fb"/><path d="M-78 -26 L-40 -80 H40 L78 -26Z" fill="${c}"/><rect x="-46" y="-14" width="56" height="36" rx="4" fill="#fff" stroke="${c}" stroke-width="3"/><rect x="-40" y="4" width="10" height="12" fill="${c}"/><rect x="-26" y="-4" width="10" height="20" fill="${c}"/><rect x="-12" y="-10" width="10" height="26" fill="#e2582a"/><rect x="22" y="10" width="26" height="40" rx="4" fill="#6b4425"/>`;
- return `<g class="hit" tabindex="0" role="button" aria-label="${esc(h.name)}: ${esc(h.short)}" data-hut="${h.id}" transform="translate(${h.x} ${h.y})">
-  <ellipse class="ring" cx="0" cy="${h.kind==="tree"?82:52}" rx="78" ry="14" fill="rgba(0,0,0,.12)" stroke="transparent" stroke-width="0"/>${g}
-  <text class="lbl" x="0" y="${h.kind==="tree"?108:78}" text-anchor="middle">${esc(h.short)}</text></g>`;
-}
-function animalSVG(m){
- const a=m.animal;let g="";
- if(a==="monkey")g=`<ellipse cx="0" cy="18" rx="16" ry="20" fill="#9a6338"/><circle cx="0" cy="-12" r="17" fill="#9a6338"/><circle cx="-17" cy="-14" r="7" fill="#9a6338"/><circle cx="17" cy="-14" r="7" fill="#9a6338"/><ellipse cx="0" cy="-8" rx="11" ry="10" fill="#f0c9a0"/><circle cx="-5" cy="-12" r="2.2" fill="#2b2118"/><circle cx="5" cy="-12" r="2.2" fill="#2b2118"/><path d="M-4 -4 Q0 0 4 -4" stroke="#2b2118" stroke-width="1.8" fill="none"/><path d="M14 30 Q34 30 30 8" stroke="#9a6338" stroke-width="5" fill="none"/><circle cx="-18" cy="16" r="10" fill="#f28c38"/><circle cx="-18" cy="9" r="6" fill="#f28c38"/><circle cx="-20" cy="8" r="1.4" fill="#2b2118"/>`;
- if(a==="owl")g=`<ellipse cx="0" cy="10" rx="20" ry="26" fill="#8c6a4f"/><ellipse cx="0" cy="16" rx="12" ry="16" fill="#e9d6b8"/><circle cx="-8" cy="-6" r="8" fill="#fff"/><circle cx="8" cy="-6" r="8" fill="#fff"/><circle cx="-8" cy="-6" r="3.5" fill="#2b2118"/><circle cx="8" cy="-6" r="3.5" fill="#2b2118"/><path d="M-3 2 L0 7 L3 2Z" fill="#f2a33a"/><path d="M-18 -14 L-12 -22 L-6 -14 M18 -14 L12 -22 L6 -14" fill="#8c6a4f"/><rect x="-22" y="34" width="44" height="8" rx="2" fill="#4f7fc0"/><rect x="-18" y="28" width="36" height="7" rx="2" fill="#d24d57"/>`;
- if(a==="fox")g=`<path d="M14 26 Q40 30 34 4 Q28 20 14 16Z" fill="#e2702a"/><ellipse cx="0" cy="16" rx="15" ry="18" fill="#e2702a"/><path d="M-16 -4 L0 -30 L16 -4 L0 6Z" fill="#e2702a"/><path d="M-16 -4 L-14 -26 L-6 -16Z M16 -4 L14 -26 L6 -16Z" fill="#c95a1d"/><path d="M-8 -2 L0 6 L8 -2Z" fill="#fff"/><circle cx="-6" cy="-10" r="2" fill="#2b2118"/><circle cx="6" cy="-10" r="2" fill="#2b2118"/><circle cx="20" cy="4" r="9" fill="none" stroke="#5b4a3a" stroke-width="3"/><path d="M26 11 L33 18" stroke="#5b4a3a" stroke-width="4"/>`;
- if(a==="squirrels")g=[[-16,0],[16,6]].map(([dx,dy])=>`<g transform="translate(${dx} ${dy}) scale(.8)"><path d="M10 20 Q34 10 22 -20 Q14 -2 8 6Z" fill="#b5652f"/><ellipse cx="0" cy="14" rx="11" ry="14" fill="#c97a3e"/><circle cx="0" cy="-6" r="10" fill="#c97a3e"/><circle cx="-6" cy="-14" r="3.5" fill="#c97a3e"/><circle cx="6" cy="-14" r="3.5" fill="#c97a3e"/><circle cx="-3" cy="-7" r="1.6" fill="#2b2118"/><circle cx="3" cy="-7" r="1.6" fill="#2b2118"/><ellipse cx="0" cy="14" rx="5" ry="6" fill="#f1d3a6"/></g>`).join("");
- if(a==="tortoise")g=`<ellipse cx="0" cy="20" rx="30" ry="8" fill="#6aa04a"/><path d="M-28 18 Q0 -26 28 18Z" fill="#5d8a3f"/><path d="M-14 10 L0 -6 L14 10 M-20 16 H20" stroke="#3f6a2a" stroke-width="3" fill="none"/><circle cx="34" cy="10" r="9" fill="#8bbf6a"/><circle cx="37" cy="7" r="1.8" fill="#2b2118"/><rect x="-6" y="-20" width="12" height="8" rx="2" fill="#f6ead2" stroke="#6b4425"/>`;
- return `<g class="mob hit" tabindex="0" role="button" aria-label="${esc(m.name)}, the ${esc(m.animal)}" data-mob="${m.id}" style="transform:translate(${m.x}px,${m.y}px)">
-  <ellipse class="ring" cx="0" cy="42" rx="26" ry="6" fill="rgba(0,0,0,.15)" stroke="transparent"/><g class="bob">${g}</g>
-  <text class="lbl" x="0" y="62" text-anchor="middle">${esc(m.name)}</text></g>`;
-}
-$("#huts").innerHTML=HUTS.map(hutSVG).join("")+`<g class="hit" tabindex="0" role="button" aria-label="The Library: Librarian's home" data-mob="librarian" transform="translate(370 470) scale(.85)">
-  <ellipse class="ring" cx="0" cy="40" rx="70" ry="12" fill="rgba(0,0,0,.12)" stroke="transparent"/>
-  <rect x="-14" y="-20" width="28" height="60" fill="#7a4b2a"/><circle cx="0" cy="-70" r="62" fill="#2f7a3a"/><circle cx="-44" cy="-44" r="34" fill="#3f8a3c"/><circle cx="46" cy="-42" r="32" fill="#3f8a3c"/>
-  <rect x="-46" y="-56" width="92" height="64" rx="10" fill="#f3e3c3"/><path d="M-56 -54 L0 -96 L56 -54Z" fill="#2f5d8a"/>
-  <rect x="-36" y="-44" width="72" height="8" fill="#8a5a35"/><rect x="-34" y="-36" width="8" height="18" fill="#d24d57"/><rect x="-24" y="-38" width="8" height="20" fill="#4f7fc0"/><rect x="-14" y="-34" width="8" height="16" fill="#e2a43a"/><rect x="18" y="-38" width="8" height="20" fill="#7b5cc4"/><rect x="-36" y="-18" width="72" height="6" fill="#8a5a35"/>
-  <circle cx="0" cy="-74" r="10" fill="#ffe7a8" stroke="#8a5a35" stroke-width="3"/>
-  <text class="lbl" x="0" y="64" text-anchor="middle">The Library</text></g>`;
-$("#mobs").innerHTML=MOBS.map(animalSVG).join("");
 
-/* wandering along the paths */
-const SPOTS={punch:[[600,470],[640,450],[560,480]],librarian:[[262,548],[240,552],[288,546]],checker:[[860,470],[900,440],[820,455]],squirrels:[[1050,380],[1090,360],[1010,400]],coach:[[150,560],[175,565],[130,575]]};
-function wander(){if(reduce)return;MOBS.forEach(m=>{const s=SPOTS[m.id],p=s[Math.floor(Math.random()*s.length)];const el=document.querySelector(`[data-mob="${m.id}"]`);if(el)el.style.transform=`translate(${p[0]}px,${p[1]}px)`})}
-const walker=setInterval(wander,4200);
+const POS={themes:[190,400],primer:[560,330],email:[1000,345],ppt:[810,440],library:[395,430]};
+const MPOS={punch:[612,548],librarian:[300,600],checker:[880,590],squirrels:[1120,610],coach:[150,650]};
+const SPOTS={punch:[[612,548],[650,540],[575,552]],librarian:[[300,600],[270,610],[330,596]],checker:[[880,590],[840,596],[910,580]],squirrels:[[1120,610],[1150,640],[1090,630]],coach:[[150,650],[180,646],[125,662]]};
+const OUT=l=>`stroke="#3b2a1e" stroke-width="2.4" stroke-linejoin="round"`;
 
-/* ---------- data ---------- */
-let db=null,ups=[],outs=[],srcs=[],msgs=[],dbState="loading",current={type:"hut",id:"themes"};
+/* scenery */
+const rnd=(a=>()=>(a=(a*9301+49297)%233280)/233280)(7);
+$("#stars").innerHTML=Array.from({length:60},()=>`<circle cx="${(rnd()*1200)|0}" cy="${(rnd()*260)|0}" r="${(rnd()*1.6+.4).toFixed(1)}" opacity="${(rnd()*.6+.4).toFixed(2)}"/>`).join("");
+const tree=(x,y,s,k)=>k?`<g transform="translate(${x} ${y}) scale(${s})"><g class="sway"><rect x="-5" y="-6" width="10" height="34" fill="var(--wood)"/><path d="M0 -84 L32 -10 H-32Z" fill="var(--tree3)"/><path d="M0 -104 L26 -44 H-26Z" fill="var(--tree)"/></g></g>`
+ :`<g transform="translate(${x} ${y}) scale(${s})"><g class="sway"><rect x="-6" y="-10" width="12" height="40" fill="var(--wood)"/><circle cx="0" cy="-40" r="34" fill="var(--tree)"/><circle cx="-20" cy="-26" r="22" fill="var(--tree2)"/><circle cx="14" cy="-52" r="16" fill="var(--tree2)" opacity=".7"/></g></g>`;
+$("#forest").innerHTML=[[40,350,1,1],[90,340,.8,0],[700,345,.7,1],[740,352,.6,0],[1150,345,.9,1],[1180,360,.7,0],[470,350,.6,0],[960,340,.6,1],[30,520,1.2,0],[1160,690,1,0],[330,700,.9,1],[520,700,1,0],[760,705,.9,0]].map(t=>tree(...t)).join("");
+const flower=(x,y,c)=>`<g transform="translate(${x} ${y})"><path d="M0 0 v-10" stroke="var(--h4)" stroke-width="2"/><circle cy="-12" r="4.5" fill="${c}"/><circle cy="-12" r="1.8" fill="#fff3b0"/></g>`;
+const FC=["#f27a8f","#ffd25a","#ffffff","#b48cf2","#f28c38"];
+$("#flowers").innerHTML=Array.from({length:46},(_,i)=>{const x=(rnd()*1180+10)|0,y=(470+rnd()*240)|0;return (x>860&&x<1120&&y<700)?"":flower(x,y,FC[i%5])}).join("");
+const lamp=(x,y)=>`<g transform="translate(${x} ${y})"><circle cy="-50" r="46" fill="url(#lamp)" class="night"/><rect x="-3" y="-44" width="6" height="46" fill="#4a3a2c"/><rect x="-9" y="-58" width="18" height="16" rx="3" fill="#4a3a2c"/><rect x="-6" y="-55" width="12" height="10" rx="2" fill="var(--win)"/></g>`;
+$("#lamps").innerHTML=[[470,580],[740,610],[945,525],[250,640]].map(p=>lamp(...p)).join("");
+$("#flies").innerHTML=Array.from({length:14},(_,i)=>`<circle class="fly" style="animation-delay:-${i*.4}s" cx="${(rnd()*1100+50)|0}" cy="${(400+rnd()*280)|0}" r="2.4" fill="#fff6a0"/>`).join("");
+
+/* houses */
+const sign=(w,y,t)=>`<g class="sign" transform="translate(0 ${y})"><rect x="${-w/2-4}" y="-4" width="${w+8}" height="34" rx="8" fill="var(--wood)"/><rect x="${-w/2}" y="0" width="${w}" height="26" rx="6" fill="var(--wood2)"/><text y="19" text-anchor="middle">${esc(t)}</text></g>`;
+const winBox=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="var(--win)" stroke="var(--winline)" stroke-width="3"/><path d="M${x+w/2} ${y} v${h} M${x} ${y+h/2} h${w}" stroke="var(--winline)" stroke-width="2"/><rect x="${x-3}" y="${y+h}" width="${w+6}" height="6" rx="2" fill="var(--wood)"/><circle cx="${x+5}" cy="${y+h-1}" r="3" fill="#f27a8f"/><circle cx="${x+w-5}" cy="${y+h-1}" r="3" fill="#ffd25a"/>`;
+const smoke=(x,y)=>`<g class="smoke" fill="var(--smoke)"><circle cx="${x}" cy="${y}" r="7"/><circle cx="${x}" cy="${y}" r="7"/><circle cx="${x}" cy="${y}" r="7"/></g>`;
+function house(h){
+ const c=h.col,[x,y]=POS[h.id];let g="",sy=58,sw=h.short.length*9.6+26;
+ if(h.kind==="tree"){sy=120;g=`<ellipse cy="114" rx="96" ry="16" fill="rgba(0,0,0,.14)"/><path d="M-16 112 C-14 60 -10 20 -14 -20 H14 C10 20 14 60 18 112Z" fill="var(--wood)"/>
+ <circle cx="0" cy="-92" r="84" fill="var(--tree3)"/><circle cx="-62" cy="-56" r="50" fill="var(--tree)"/><circle cx="64" cy="-58" r="48" fill="var(--tree)"/><circle cx="-10" cy="-128" r="44" fill="var(--tree2)"/>
+ <rect x="-74" y="2" width="148" height="12" rx="3" fill="var(--wood)"/><path d="M-70 2 v-14 M70 2 v-14 M-70 -12 H70" stroke="var(--wood)" stroke-width="4"/>
+ <rect x="-54" y="-70" width="108" height="72" rx="6" fill="${c}"/><rect x="-54" y="-70" width="108" height="72" rx="6" fill="url(#planks)"/><path d="M-66 -66 L0 -118 L66 -66Z" fill="#7a3f22"/><path d="M-66 -66 L0 -118 L66 -66Z" fill="url(#tiles)"/>
+ <rect x="-12" y="-36" width="26" height="38" rx="5" fill="#4a2c18"/><circle cx="9" cy="-16" r="2.4" fill="#ffd25a"/>${winBox(-44,-56,22,20)}${winBox(24,-56,22,20)}
+ <path d="M-46 14 V112 M-28 14 V112" stroke="var(--wood)" stroke-width="5"/><path d="M-46 34 h18 M-46 56 h18 M-46 78 h18 M-46 100 h18" stroke="var(--wood)" stroke-width="4"/>`}
+ if(h.kind==="cottage"){g=`<ellipse cy="54" rx="96" ry="14" fill="rgba(0,0,0,.14)"/><path d="M62 -30 L92 -48 V36 L62 52Z" fill="var(--wallside)"/><rect x="-70" y="-30" width="132" height="82" rx="4" fill="var(--wall)"/>
+ <path d="M-86 -24 L-4 -106 L78 -24Z" fill="${c}"/><path d="M-86 -24 L-4 -106 L78 -24Z" fill="url(#tiles)"/><path d="M-4 -106 L78 -24 L102 -44 L22 -122Z" fill="${c}" opacity=".78"/>
+ <rect x="40" y="-112" width="16" height="34" fill="#8b5a3c"/>${smoke(48,-118)}<rect x="-16" y="6" width="30" height="46" rx="6" fill="#6b4425"/><circle cx="8" cy="30" r="2.6" fill="#ffd25a"/>
+ ${winBox(-56,-12,26,24)}${winBox(26,-12,26,24)}<circle cx="-4" cy="-56" r="11" fill="var(--win)" stroke="var(--winline)" stroke-width="3"/>`}
+ if(h.kind==="post"){g=`<ellipse cy="54" rx="92" ry="14" fill="rgba(0,0,0,.14)"/><rect x="-66" y="-34" width="132" height="86" rx="10" fill="var(--wall)"/><path d="M-80 -28 Q0 -112 80 -28Z" fill="${c}"/><path d="M-80 -28 Q0 -112 80 -28Z" fill="url(#tiles)"/>
+ <rect x="-16" y="4" width="32" height="48" rx="16" fill="#6b4425"/>${winBox(-54,-14,26,22)}<rect x="24" y="-16" width="32" height="22" rx="3" fill="#fff" stroke="${c}" stroke-width="3"/><path d="M24 -16 L40 -4 L56 -16" stroke="${c}" stroke-width="3" fill="none"/>
+ <rect x="78" y="-6" width="8" height="58" fill="var(--wood)"/><rect x="66" y="-28" width="34" height="26" rx="6" fill="${c}"/><rect x="96" y="-36" width="4" height="16" fill="#d24d57"/><rect x="96" y="-36" width="12" height="8" fill="#ffd25a"/>`}
+ if(h.kind==="studio"){g=`<ellipse cy="54" rx="98" ry="14" fill="rgba(0,0,0,.14)"/><path d="M70 -28 L96 -44 V36 L70 52Z" fill="var(--wallside)"/><rect x="-72" y="-28" width="142" height="80" rx="6" fill="var(--studio)"/>
+ <path d="M-84 -24 L-44 -82 H48 L84 -24Z" fill="${c}"/><path d="M-84 -24 L-44 -82 H48 L84 -24Z" fill="url(#tiles)"/>
+ <rect x="-56" y="-12" width="66" height="42" rx="4" fill="#fff" stroke="${c}" stroke-width="3"/><rect x="-48" y="12" width="10" height="12" fill="${c}"/><rect x="-34" y="2" width="10" height="22" fill="${c}"/><rect x="-20" y="-4" width="10" height="28" fill="#e2582a"/><path d="M-50 -2 L-30 -6 L-14 -10" stroke="#3b2a1e" stroke-width="2" fill="none"/>
+ <rect x="26" y="8" width="30" height="44" rx="5" fill="#6b4425"/>${winBox(30,-20,22,18)}<rect x="-90" y="-6" width="10" height="58" fill="var(--wood)"/><rect x="-104" y="-30" width="38" height="28" rx="4" fill="#fff8e8" stroke="var(--wood)" stroke-width="3"/><path d="M-98 -10 l8 -8 l8 5 l10 -10" stroke="${c}" stroke-width="3" fill="none"/>`}
+ return `<g class="hit" tabindex="0" role="button" aria-label="${esc(h.name)}: ${esc(h.short)}" data-hut="${h.id}" transform="translate(${x} ${y})"><ellipse class="halo" cy="${h.kind==="tree"?114:54}" rx="110" ry="24" fill="none" stroke="#ffd25a" stroke-width="5" stroke-dasharray="10 8"/>${g}${sign(sw,sy,h.short)}</g>`;
+}
+const library=()=>{const [x,y]=POS.library;return `<g class="hit" tabindex="0" role="button" aria-label="The Library: Librarian's home" data-mob="librarian" transform="translate(${x} ${y}) scale(.9)">
+ <ellipse class="halo" cy="96" rx="96" ry="20" fill="none" stroke="#ffd25a" stroke-width="5" stroke-dasharray="10 8"/><ellipse cy="96" rx="84" ry="14" fill="rgba(0,0,0,.14)"/>
+ <path d="M-20 96 C-16 50 -14 10 -18 -20 H18 C14 10 16 50 22 96Z" fill="var(--wood)"/><circle cx="0" cy="-86" r="78" fill="var(--tree3)"/><circle cx="-56" cy="-52" r="44" fill="var(--tree)"/><circle cx="58" cy="-54" r="42" fill="var(--tree)"/>
+ <rect x="-60" y="-64" width="120" height="76" rx="12" fill="var(--wall)"/><path d="M-72 -60 L0 -112 L72 -60Z" fill="#2f5d8a"/><path d="M-72 -60 L0 -112 L72 -60Z" fill="url(#tiles)"/>
+ <rect x="-48" y="-50" width="96" height="8" fill="var(--wood)"/>${["#d24d57","#4f7fc0","#e2a43a","#7b5cc4","#4f9a45","#f28c38","#d24d57"].map((c,i)=>`<rect x="${-46+i*13}" y="${-42}" width="10" height="${18+(i%3)*3}" fill="${c}"/>`).join("")}
+ <rect x="-48" y="-18" width="96" height="6" fill="var(--wood)"/><rect x="-12" y="-10" width="24" height="22" rx="10" fill="#4a2c18"/><circle cx="0" cy="-84" r="13" fill="var(--win)" stroke="var(--winline)" stroke-width="3"/><path d="M0 -94 v20 M-10 -84 h20" stroke="var(--winline)" stroke-width="2"/>
+ ${sign(112,104,"The Library")}</g>`};
+const bridge=`<g><path d="M262 418 Q330 446 352 432" stroke="var(--wood)" stroke-width="5" fill="none"/><path d="M262 400 Q330 428 352 414" stroke="#c9a46a" stroke-width="3" fill="none" stroke-dasharray="6 5"/><path d="M262 418 v-18 M290 428 v-16 M320 436 v-16 M352 432 v-18" stroke="var(--wood)" stroke-width="3"/></g>`;
+$("#houses").innerHTML=house(HUTS[0])+bridge+library()+HUTS.slice(1).map(house).join("");
+
+/* animals */
+function animal(m){
+ const a=m.animal,o=OUT();let g="",bub=m.id==="punch"?"Ready when you are":m.id==="librarian"?"New links? Hand them over":m.id==="checker"?"I'll check that figure":m.id==="squirrels"?"We search in parallel":"Send me your final version";
+ const eyes=(x1,x2,y,r=2.6)=>`<g class="blink"><circle cx="${x1}" cy="${y}" r="${r}" fill="#2b2118"/><circle cx="${x2}" cy="${y}" r="${r}" fill="#2b2118"/><circle cx="${x1+.9}" cy="${y-.9}" r="${r*.35}" fill="#fff"/><circle cx="${x2+.9}" cy="${y-.9}" r="${r*.35}" fill="#fff"/></g>`;
+ if(a==="monkey")g=`<path d="M14 32 Q40 36 34 6 Q30 -4 24 4" stroke="#3b2a1e" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M14 32 Q40 36 34 6 Q30 -4 24 4" stroke="#9a6338" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <ellipse cx="0" cy="22" rx="18" ry="22" fill="#9a6338" ${o}/><ellipse cx="0" cy="26" rx="10" ry="13" fill="#e8bd92"/><circle cx="-20" cy="-14" r="8" fill="#9a6338" ${o}/><circle cx="20" cy="-14" r="8" fill="#9a6338" ${o}/><circle cx="-20" cy="-14" r="4" fill="#e8bd92"/><circle cx="20" cy="-14" r="4" fill="#e8bd92"/>
+ <circle cx="0" cy="-12" r="19" fill="#9a6338" ${o}/><path d="M-13 -10 Q-13 -24 0 -20 Q13 -24 13 -10 Q13 4 0 4 Q-13 4 -13 -10Z" fill="#f0c9a0"/>${eyes(-5,5,-12)}<ellipse cx="-9" cy="-4" rx="3" ry="2" fill="#f2a0a0" opacity=".7"/><ellipse cx="9" cy="-4" rx="3" ry="2" fill="#f2a0a0" opacity=".7"/><path d="M-4 -3 Q0 1 4 -3" stroke="#3b2a1e" stroke-width="1.8" fill="none"/>
+ <g transform="translate(-22 18) rotate(-8)"><ellipse cy="6" rx="11" ry="12" fill="#f28c38" ${o}/><circle cy="-8" r="8" fill="#f28c38" ${o}/><circle cx="-3" cy="-9" r="1.4" fill="#2b2118"/><circle cx="3" cy="-9" r="1.4" fill="#2b2118"/><ellipse cy="-5" rx="3.4" ry="2.4" fill="#f6c08a"/></g>`;
+ if(a==="owl")g=`<rect x="-26" y="34" width="52" height="9" rx="2" fill="#4f7fc0" ${o}/><rect x="-22" y="26" width="44" height="9" rx="2" fill="#d24d57" ${o}/><rect x="-18" y="18" width="36" height="9" rx="2" fill="#e2a43a" ${o}/>
+ <ellipse cx="0" cy="0" rx="22" ry="27" fill="#8c6a4f" ${o}/><ellipse cx="0" cy="7" rx="13" ry="17" fill="#ecd9bb"/><path d="M-6 2 l3 3 l3 -3 M0 10 l3 3 l3 -3 M-6 14 l3 3 l3 -3" stroke="#b39270" stroke-width="1.4" fill="none"/>
+ <circle cx="-9" cy="-10" r="9.5" fill="#fff" ${o}/><circle cx="9" cy="-10" r="9.5" fill="#fff" ${o}/>${eyes(-9,9,-10,4)}<path d="M-3 -2 L0 4 L3 -2Z" fill="#f2a33a"/><path d="M-20 -20 L-13 -30 L-7 -20 M20 -20 L13 -30 L7 -20" fill="#8c6a4f" ${o}/>
+ <circle cx="-9" cy="-10" r="11.5" fill="none" stroke="#3b2a1e" stroke-width="1.6"/><circle cx="9" cy="-10" r="11.5" fill="none" stroke="#3b2a1e" stroke-width="1.6"/><path d="M-2.5 -10 h5" stroke="#3b2a1e" stroke-width="1.6"/>`;
+ if(a==="fox")g=`<path d="M14 26 Q46 30 38 0 Q32 18 14 16Z" fill="#e2702a" ${o}/><path d="M38 0 Q36 10 30 14 Q40 12 38 0Z" fill="#fff"/><ellipse cx="0" cy="18" rx="16" ry="19" fill="#e2702a" ${o}/><ellipse cx="0" cy="22" rx="8" ry="11" fill="#fff3e4"/>
+ <path d="M-18 -4 L0 -30 L18 -4 L0 8Z" fill="#e2702a" ${o}/><path d="M-18 -4 L-16 -30 L-6 -18Z M18 -4 L16 -30 L6 -18Z" fill="#e2702a" ${o}/><path d="M-14 -8 L-13 -24 L-8 -16Z M14 -8 L13 -24 L8 -16Z" fill="#3b2a1e"/><path d="M-9 -2 L0 8 L9 -2Z" fill="#fff"/>${eyes(-6,6,-10,2.3)}<circle cx="0" cy="6" r="2.2" fill="#2b2118"/>
+ <circle cx="-22" cy="10" r="10" fill="rgba(200,230,255,.5)" stroke="#5b4a3a" stroke-width="3"/><path d="M-15 17 L-8 24" stroke="#5b4a3a" stroke-width="4" stroke-linecap="round"/>`;
+ if(a==="squirrels")g=[[-18,2,1],[18,8,.85]].map(([dx,dy,s])=>`<g transform="translate(${dx} ${dy}) scale(${s})"><path d="M10 22 Q40 12 26 -22 Q16 -4 8 6Z" fill="#b5652f" ${o}/><ellipse cx="0" cy="14" rx="12" ry="15" fill="#c97a3e" ${o}/><ellipse cx="0" cy="16" rx="6" ry="8" fill="#f1d3a6"/><circle cx="0" cy="-6" r="11" fill="#c97a3e" ${o}/><path d="M-8 -14 L-6 -22 L-2 -15 M8 -14 L6 -22 L2 -15" fill="#c97a3e" ${o}/>${eyes(-4,4,-7,2)}<circle cx="0" cy="-2" r="1.6" fill="#2b2118"/><ellipse cx="-2" cy="20" rx="5" ry="6" fill="#8a5a35" ${o}/></g>`).join("");
+ if(a==="tortoise")g=`<ellipse cx="-24" cy="26" rx="7" ry="5" fill="#8bbf6a" ${o}/><ellipse cx="20" cy="26" rx="7" ry="5" fill="#8bbf6a" ${o}/><path d="M-32 22 Q0 -30 32 22Z" fill="#5d8a3f" ${o}/><path d="M-14 12 L0 -8 L14 12 M-24 18 H24 M0 -8 V-18" stroke="#3f6a2a" stroke-width="3" fill="none"/>
+ <circle cx="38" cy="10" r="10" fill="#8bbf6a" ${o}/>${eyes(36,42,7,2)}<path d="M37 14 q3 2 6 0" stroke="#3b2a1e" stroke-width="1.4" fill="none"/><rect x="-10" y="-26" width="20" height="13" rx="2" fill="#fff8e8" ${o}/><path d="M-6 -21 h12 M-6 -17 h8" stroke="#b5a48a" stroke-width="1.5"/>`;
+ const [x,y]=MPOS[m.id],bw=bub.length*7.4+24;
+ return `<g class="mob hit" tabindex="0" role="button" aria-label="${esc(m.name)}, the ${esc(m.animal)}" data-mob="${m.id}" style="transform:translate(${x}px,${y}px)">
+ <ellipse class="halo" cy="46" rx="34" ry="9" fill="none" stroke="#ffd25a" stroke-width="4" stroke-dasharray="7 6"/><ellipse cy="46" rx="28" ry="7" fill="rgba(0,0,0,.16)"/><g class="bob">${g}</g>
+ <text class="nm" y="68" text-anchor="middle">${esc(m.name)}</text>
+ <g class="bubble" transform="translate(0 -70)"><rect x="${-bw/2}" y="-16" width="${bw}" height="30" rx="14" fill="#fffaf0" stroke="#3b2a1e" stroke-width="2"/><path d="M-6 14 L0 24 L6 14" fill="#fffaf0" stroke="#3b2a1e" stroke-width="2"/><text y="4" text-anchor="middle" style="font:700 13px Nunito,sans-serif;fill:#2e2216">${esc(bub)}</text></g></g>`;
+}
+$("#mobs").innerHTML=MOBS.map(animal).join("");
+function wander(){if(reduce)return;MOBS.forEach(m=>{const s=SPOTS[m.id],p=s[Math.floor(Math.random()*s.length)],el=document.querySelector(`g.mob[data-mob="${m.id}"]`);if(el&&!el.matches(":hover,:focus"))el.style.transform=`translate(${p[0]}px,${p[1]}px)`})}
+const walker=setInterval(wander,4400);
+
+/* data and panels */
+let db=null,ups=[],outs=[],srcs=[],dbState="loading",current={type:"hut",id:"themes"};
 const level=ids=>{const l=ups.filter(u=>ids.includes(String(u.agent||"").toLowerCase())&&u.status!=="requested");
  const v=l.map(u=>String(u.to||"0")).sort((a,b)=>parseFloat(b)-parseFloat(a))[0]||"0.1";
  return {v,list:l.sort((a,b)=>String(b.at||"").localeCompare(String(a.at||""))).slice(0,4)}};
 const fmt=d=>{const t=new Date(String(d).length===10?d+"T12:00":d);return isNaN(t)?esc(d):t.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})};
-
-function hutPanel(h){
- const list=[...outs.filter(o=>o.hut===h.id),...SEED.filter(o=>o.hut===h.id)].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
- return `<div class="card"><h2>${esc(h.name)}</h2><p class="sub">${esc(h.what)}</p>
- <ul class="steps">${h.steps.map((s,i)=>`<li><b>${i+1}</b> ${esc(s)}</li>`).join("")}</ul>
- <p class="note">${esc(h.roles)} · Budget ${esc(h.budget)} · Playbook v${esc(h.ver)}</p>
- <div class="grid"><section><h3>What it makes</h3><div class="mock">${MOCK[h.mock]}</div><p class="note">Example layout with sample wording.</p></section>
- <section><h3>Past outputs (${list.length})</h3>${list.length?`<ul class="out">${list.map(o=>`<li><time>${fmt(o.date)}</time><span>${esc(o.title)}${o.tag?`<span class="tag">${esc(o.tag)}</span>`:""}</span><small>${esc(o.note||"")}</small></li>`).join("")}</ul>`:`<p class="sub">Nothing made here yet. The first one will appear here.</p>`}
- <p class="note">Files live in the CSM repo under runs/ and trials/.</p></section></div>${nav()}</div>`;
-}
-function mobPanel(m){
- const L=level(m.ups),lv=Math.floor(parseFloat(L.v))||0,pip=Math.round((parseFloat(L.v)-lv)*10);
- let extra="";
- if(m.id==="librarian")extra=`<h3>Latest sources (${srcs.length})</h3>${srcs.length?`<ul class="out">${srcs.slice(0,6).map(s=>`<li><time>${fmt(s.date||"")}</time><span>${s.url?`<a href="${esc(s.url)}">${esc(s.name)}</a>`:esc(s.name)}</span><small>${esc(s.title||"")} · ${esc(s.status||"")}</small></li>`).join("")}</ul>`:`<p class="sub">${dbState==="off"?"Sources load when the village has storage.":"Loading sources…"}</p>`}`;
- if(m.id==="punch")extra=`<h3>Hand Punch a source</h3><form id="addsrc"><input id="s-url" type="url" placeholder="Link (X post, article, report)" required aria-label="Link"><input id="s-note" placeholder="Why it's useful (optional)" aria-label="Why it's useful"><div class="row"><button type="submit">Add to the source list</button><span id="st"></span></div></form>`;
- return `<div class="card"><h2>${esc(m.name)} the ${esc(m.animal)}</h2><p class="sub">${esc(m.role)}</p>
- <div class="row"><b>Level ${lv}</b><span class="note">v${esc(L.v)}</span></div><div class="meter" aria-label="${pip} of 10 pips">${Array.from({length:10},(_,i)=>`<i class="${i<pip?"on":""}"></i>`).join("")}</div>
- <h3>Recent upgrades</h3>${L.list.length?`<ul class="out">${L.list.map(u=>`<li><time>${esc(u.when||u.at||"")}</time><span>${esc(u.title||"")} <span class="tag">${esc(u.from||"")} → ${esc(u.to||"")}</span></span><small>${esc((u.changes||[]).join("; "))}</small></li>`).join("")}</ul>`:`<p class="sub">No upgrades logged yet.</p>`}
- ${m.peer?`<h3>Peer contract</h3><p class="note">Librarian owns the stores; Punch owns the deliverables. Neither edits the other's files. Punch sends usage feedback (cards used, cards wrong, gaps); Librarian sends evidence packs and alerts when new evidence changes a live deliverable. Coach learns across both; you break ties.</p>`:""}${extra}${nav()}</div>`;
-}
-const nav=()=>`<div class="chips">${HUTS.map(h=>`<button class="ghost" data-hut="${h.id}">${esc(h.short)}</button>`).join("")}${MOBS.map(m=>`<button class="ghost" data-mob="${m.id}">${esc(m.name)}</button>`).join("")}</div>`;
-function render(){
- const p=$("#panel");
- if(current.type==="hut")p.innerHTML=hutPanel(HUTS.find(h=>h.id===current.id));
- else p.innerHTML=mobPanel(MOBS.find(m=>m.id===current.id));
- const f=$("#addsrc");if(f)f.addEventListener("submit",addSource);
-}
-function open(type,id,scroll){current={type,id};render();try{location.hash=id}catch(e){}if(scroll)$("#panel").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})}
-document.addEventListener("click",e=>{const t=e.target.closest("[data-hut],[data-mob]");if(!t)return;const fromMap=!!t.closest("svg");
- if(t.dataset.hut)open("hut",t.dataset.hut,fromMap);else open("mob",t.dataset.mob,fromMap)});
-document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.closest("svg [data-hut],svg [data-mob]")){e.preventDefault();e.target.click()}});
+const outputsFor=id=>[...outs.filter(o=>o.hut===id),...SEED.filter(o=>o.hut===id)].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+const icon=id=>{const n=document.querySelector(`#houses [data-hut="${id}"],#mobs [data-mob="${id}"]`);if(!n)return "";const c=n.cloneNode(true);c.removeAttribute("transform");c.removeAttribute("style");c.removeAttribute("tabindex");c.removeAttribute("role");c.querySelectorAll(".sign,.nm,.bubble,.halo,.smoke").forEach(e=>e.remove());const box=n.dataset.hut?(n.dataset.hut==="themes"?"-130 -230 260 360":"-120 -140 240 210"):"-50 -50 100 100";return `<svg viewBox="${box}" aria-hidden="true">${c.innerHTML}</svg>`};
+function hud(){const P=level(["punch"]),L=level(["librarian","scout","keeper"]),n=HUTS.reduce((s,h)=>s+outputsFor(h.id).length,0);
+ $("#hud").innerHTML=`<span class="pill"><i>${Math.floor(parseFloat(P.v))}</i>Punch <small>v${esc(P.v)}</small></span><span class="pill"><i>${Math.floor(parseFloat(L.v))}</i>Librarian <small>v${esc(L.v)}</small></span><span class="pill"><i>${srcs.length||"–"}</i>sources</span><span class="pill"><i>${n}</i>outputs</span>`}
+function hutPanel(h){const list=outputsFor(h.id);
+ return `<section class="board"><div class="ribbon">${icon(h.id)}<h2>${esc(h.name)}</h2></div><p class="lead">${esc(h.what)}</p>
+ <ol class="steps">${h.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol><div class="meta"><span>${esc(h.roles)}</span><span>Budget ${esc(h.budget)}</span><span>Playbook v${esc(h.ver)}</span></div>
+ <div class="grid"><div><h3>What it makes</h3><div class="paper">${MOCK[h.mock]}</div><p class="note">Example layout with sample wording.</p></div>
+ <div><h3>Past outputs · ${list.length}</h3>${list.length?`<ul class="tl">${list.map((o,i)=>`<li class="${i?"":"new"}"><time>${fmt(o.date)}</time><b>${esc(o.title)}${o.tag?`<span class="tag">${esc(o.tag)}</span>`:""}</b><small>${esc(o.note||"")}</small></li>`).join("")}</ul>`:`<p class="note">Nothing made here yet. The first one will appear here.</p>`}<p class="note">Files live in the CSM repo under runs/ and trials/.</p></div></div>${nav()}</section>`}
+function mobPanel(m){const L=level(m.ups),lv=Math.floor(parseFloat(L.v))||0,pip=Math.round((parseFloat(L.v)-lv)*10);let extra="";
+ if(m.id==="librarian")extra=`<h3>Latest sources · ${srcs.length}</h3>${srcs.length?`<ul class="tl">${srcs.slice(0,6).map((s,i)=>`<li class="${i?"":"new"}"><time>${fmt(s.date||"")}</time><b>${s.url?`<a href="${esc(s.url)}">${esc(s.name)}</a>`:esc(s.name)}</b><small>${esc(s.title||"")}${s.status?" · "+esc(s.status):""}</small></li>`).join("")}</ul>`:`<p class="note">${dbState==="off"?"Sources load when the village has storage.":"Loading sources…"}</p>`}`;
+ if(m.id==="punch")extra=`<h3>Hand over a source</h3><form id="addsrc"><input id="s-url" type="url" placeholder="Link (X post, article, report)" required aria-label="Link"><input id="s-note" placeholder="Why it's useful (optional)" aria-label="Why it's useful"><div class="row"><button type="submit">Send to Librarian</button><span id="st"></span></div></form>`;
+ return `<section class="board"><div class="ribbon">${icon(m.id)}<h2>${esc(m.name)} the ${esc(m.animal)}</h2></div><p class="lead">${esc(m.role)}</p>
+ <div class="lv"><div class="badge" aria-label="Level ${lv}">${lv}</div><div style="flex:1"><b>Level ${lv}</b> <span class="note">v${esc(L.v)}</span><div class="meter" aria-label="${pip} of 10 pips">${Array.from({length:10},(_,i)=>`<i class="${i<pip?"on":""}"></i>`).join("")}</div></div></div>
+ <div class="grid"><div><h3>Recent upgrades</h3>${L.list.length?`<ul class="tl">${L.list.map((u,i)=>`<li class="${i?"":"new"}"><time>${esc(u.when||u.at||"")}</time><b>${esc(u.title||"")} <span class="tag">${esc(u.from||"")} → ${esc(u.to||"")}</span></b><small>${esc((u.changes||[]).join("; "))}</small></li>`).join("")}</ul>`:`<p class="note">No upgrades logged yet.</p>`}
+ ${m.peer?`<h3>Peer contract</h3><p class="contract">Librarian owns the stores; Punch owns the deliverables. Neither edits the other's files. Punch sends usage feedback (cards used, cards wrong, gaps); Librarian sends evidence packs and alerts when new evidence changes a live deliverable. Coach learns across both; you break ties.</p>`:""}</div><div>${extra||`<h3>When it's called</h3><p class="note">${esc(m.role)}</p>`}</div></div>${nav()}</section>`}
+const nav=()=>`<div class="chips">${HUTS.map(h=>`<button data-hut="${h.id}" aria-current="${current.id===h.id}">${esc(h.short)}</button>`).join("")}${MOBS.map(m=>`<button data-mob="${m.id}" aria-current="${current.id===m.id}">${esc(m.name)}</button>`).join("")}</div>`;
+function render(){hud();const p=$("#panel");p.innerHTML=current.type==="hut"?hutPanel(HUTS.find(h=>h.id===current.id)):mobPanel(MOBS.find(m=>m.id===current.id));const f=$("#addsrc");if(f)f.addEventListener("submit",addSource)}
+function open(type,id,scroll){current={type,id};render();try{history.replaceState(null,"","#"+id)}catch(e){}if(scroll)$("#panel").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-hut],[data-mob]");if(!t||t.closest("#panel .ribbon"))return;const fromMap=!!t.closest("#map");if(t.dataset.hut)open("hut",t.dataset.hut,fromMap);else open("mob",t.dataset.mob,fromMap)});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.closest("#map [data-hut],#map [data-mob]")){e.preventDefault();e.target.click()}});
 async function addSource(e){e.preventDefault();const st=$("#st"),url=$("#s-url").value.trim(),note=$("#s-note").value.trim();
  if(!db){st.textContent="Not saved: storage isn't available here. Paste the link to Claude instead.";return}
  const id="u"+Date.now();try{await db.doc("sources/"+id).set({id,name:"Shared via village",title:note,url,type:"link",topic:"",date:new Date().toLocaleDateString("en-CA"),routed:"Librarian",status:"requested",origin:"user",at:Date.now()});st.textContent="Saved. Librarian will card it next session.";$("#s-url").value="";$("#s-note").value=""}catch(err){st.textContent="Couldn't save just now; try again."}}
-
 const h0=(location.hash||"").slice(1);if(HUTS.some(h=>h.id===h0))current={type:"hut",id:h0};else if(MOBS.some(m=>m.id===h0))current={type:"mob",id:h0};
 render();
 addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h&&h!==current.id){if(HUTS.some(x=>x.id===h))open("hut",h);else if(MOBS.some(x=>x.id===h))open("mob",h)}});
-
 const use=window.claude?.use?window.claude.use("db"):Promise.resolve(null);
 const timer=setTimeout(()=>{if(dbState==="loading"){dbState="off";render()}},10000);
-const sub=(c,f)=>db.collection(c).onSnapshot(s=>{clearTimeout(timer);dbState="ok";f(s.docs.map(x=>({id:x.id,...x.data()})));if(!(current.type==="mob"&&current.id==="punch"))render()},()=>{});
+const sub=(c,f)=>db.collection(c).onSnapshot(s=>{clearTimeout(timer);dbState="ok";f(s.docs.map(x=>({id:x.id,...x.data()})));if(current.type==="mob"&&current.id==="punch")hud();else render()},()=>{});
 use.then(d=>{db=d;if(!d){clearTimeout(timer);dbState="off";render();return}
- sub("upgrades",l=>{ups=l});
- sub("outputs",l=>{outs=l});
- sub("sources",l=>{srcs=l.sort((p,q)=>String(q.date||"").localeCompare(String(p.date||"")))});
+ sub("upgrades",l=>{ups=l});sub("outputs",l=>{outs=l});sub("sources",l=>{srcs=l.sort((p,q)=>String(q.date||"").localeCompare(String(p.date||"")))});
 }).catch(()=>{clearTimeout(timer);dbState="off";render()});
 }
 </script>
