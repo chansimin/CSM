@@ -48,3 +48,7 @@ Delta mode: v2 cards (`01-cards-v2-base.md`, 61 cards) plus trial 1 cards (`tria
 - **X18** [P] Trump threatened a "tremendous tax" on US firms building data centres abroad (20 Nov); US hyperscalers' announced APAC builds include Microsoft Australia A$25bn, India US$17.5bn, Japan US$10bn, Google India US$15bn, Oracle Malaysia US$6.5bn · EXAGON "Cross-swans" (21 Nov) · Reported; used in P7 downswing (threat only, no rule)
 - **X19** [P] CISA alert (30 Nov) on agentic offensive frameworks: numerous intrusions across government and critical infrastructure · EXAGON "AI cyber threat" (2 Dec), citing CISA · Reported; used in P8
 - Site loop: also skimmed "Junk debt in an AI bust" (scenario model, judgment-heavy, not used); "Nvidia commitments against its share price" not read (overlaps X12).
+
+## Added via Punch (user), 16 Dec 2026
+- **X20** [P] Citi initiated Anthropic at Buy, US$185 PT, the highest of the initiations; 21 analysts average c.US$135; consensus revenue US$54.6bn (2026) → US$233bn (2028) · TIKR (15 Dec 2026), https://www.tikr.com/blog/anthropic-rises-5-as-banks-initiate-with-buys-citi-calls-it-the-most-attractive-investment · Verified; report-page detail (via @G2AIStack) kept out (paywalled)
+- **X21** [P, lead only] BofA Frontier AI survey (110 enterprise AI decision makers): Anthropic most-chosen primary provider (56%), Microsoft 25%, OpenAI 13% · @pequityresearch (X), 15 Dec 2026 · No public copy found; lead only
