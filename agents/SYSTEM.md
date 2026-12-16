@@ -1,29 +1,29 @@
-# Agent system (v3, after trial 1 and review 2, 13 Dec 2026)
+# Agent system (v4, 16 Dec 2026: peers and playbooks)
 
-Managed by **Punch** (Chief of Staff). Coach runs continuous improvement.
+Two peers, each a skill, working with each other; three sub-agents; four playbooks. Coach learns across both.
 
-## Roster
-| Agent | Sub-agents | Status |
+## Peers
+| Peer | Owns | Does | Version |
+|---|---|---|---|
+| **Punch** (monkey) | Deliverables | Runs playbooks: key themes · company primers · email activity updates · PPT drafting · fast briefs. Sends usage feedback to Librarian | 1.0 |
+| **Librarian** (owl) | Source database | Intake (links, X posts, paywall alternatives, site loop) · X views tracker and sentiment gauge · verification at figure level · source scores · evidence packs · alerts to Punch | 1.0 |
+
+**Contract:** neither edits the other's files; Librarian answers for wrong cards, Punch for unchecked load-bearing figures; Coach works across both; the user breaks ties on house views and confidentiality.
+
+## Sub-agents
+| Sub-agent | Called by | Job |
 |---|---|---|
-| Punch | Scoper · Dispatcher · Fast brief · Coach · Source intake | v0.5.2 (skill zip) |
-| Scout | Internal first, then repository, then search; 12–15 cards per theme hypothesis | v0.2 |
-| Keeper | Tracker custodian · **Metrics script** (new) | planned |
-| Profiler | Structure mapper · Asset census · Business model and funding · Announcements | planned |
-| Strategist | Theme builder · Structural analyst · Red team (capital and valuation checklist) · Calls tracker. 12 lenses, five executive tests, previous-version check, house views | v0.3 draft |
-| Auditor | Source verifier · Consistency checker · Tags and disclosures · Second pass (fact-diff script) · Claims register · Confidentiality screen (on request) | v0.3 |
-| Boss | Themes mode (insight test, 9–11 examples) · Primer mode · Board Q&A prep · Key debate | v4.2 |
-| Visualiser | Message-to-visual matcher · Framework builder · Chart and table specifier · Library keeper. **Optional** | v0.2 draft |
-| Producer | Key-themes table doc (`build_themes_table.py`) · Primer layouts (`build_themes.py`) | v0.2 (scripts) |
-| Coach (in Punch) | Final-version diff (script) · Attribution · Proposals · Ledger | v0.1 |
+| Checker (fox) | Punch | Independent check of load-bearing figures, board-level documents only |
+| Researchers (squirrels) | Either | Parallel research for broad jobs and big refreshes |
+| Coach (tortoise) | Both | Diff the user's final version; propose rule changes; ledger |
 
-## Themes doc flow
-Punch → Keeper → Scout → Strategist → Auditor → Boss → Auditor (script) → Producer → **Gate 2** → Coach. Visualiser only on request. **No micro approvals:** agents apply their leans; the user edits the final product (Gate 2) and Coach learns from the diff.
+## Retired roles (absorbed)
+Scout, Keeper → Librarian · Strategist, Boss, Auditor (in-run checks), Producer, Visualiser, Profiler → Punch's playbooks. Their reference files (lenses, insight-test examples, claims register, scripts) stay in the repo and are used by the playbooks.
 
 ## Token rules
-1. Delta mode whenever a previous version exists.
-2. Pass evidence cards, skeletons and specs between agents, not prose.
-3. Verify only what will be used, load-bearing claims first; reuse the claims register.
-4. Use scripts for mechanical checks (fact diff, metrics, Word build).
+1. Playbooks run in Punch's own context and read Librarian's stores; no live sub-agent call for small packs (each agent start-up costs c.50k tokens in Claude Code).
+2. Delta mode whenever a previous version exists.
+3. Verify only what will be used, load-bearing figures first; reuse the claims register.
+4. Scripts for mechanical work (source checks, fact diff, Word build).
 5. Nothing runs on a schedule unless the user asks.
-6. Each agent writes once: Strategist writes examples in final point-then-proof form; Boss rewrites messages, not examples.
-7. Budgets per themes doc: Scout ≤20 searches · Auditor ≤12 pages opened · target ≈110k tokens.
+6. No micro approvals: apply leans, hand over the final product, list the calls made.

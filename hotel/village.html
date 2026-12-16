@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Punch's village</title>
-<meta name="claude:search" content="A cosy illustrated village where a monkey named Punch runs a team of animal helpers. Each tree hut or cottage is a playbook (themes, company primers, email updates, slide drafting); tap one to see an example of what it makes and a list of past outputs. Animal characters (an owl librarian, a fox checker, squirrel researchers, a tortoise coach) wander the paths and show their level and recent upgrades. A village-life game look for an agent dashboard.">
+<meta name="claude:search" content="A cosy illustrated village where a monkey named Punch runs a team of animal helpers. Each tree hut or cottage is a playbook (themes, company primers, email updates, slide drafting); tap one to see an example of what it makes and a list of past outputs. Animal characters (an owl librarian with its own library tree, a fox checker, squirrel researchers, a tortoise coach) wander the paths and show their level and recent upgrades. A village-life game look for an agent dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -104,8 +104,8 @@ const HUTS=[
 
 /* Sub-agents and Punch = animals */
 const MOBS=[
- {id:"punch",name:"Punch",animal:"monkey",role:"Chief of Staff. Scopes each request, picks the playbook, calls the sub-agents, hands over the final product.",ups:["punch"],x:600,y:470},
- {id:"librarian",name:"Librarian",animal:"owl",role:"Source database. Builds, filters and optimises the evidence base (sources, X views tracker, internal evidence, claims register) and serves evidence packs.",ups:["librarian","scout","keeper"],x:360,y:520},
+ {id:"punch",name:"Punch",animal:"monkey",peer:true,role:"Chief of Staff and peer of Librarian. Owns the deliverables: runs the four playbooks and fast briefs, checks what it uses, and tells Librarian which cards made the final.",ups:["punch"],x:600,y:470},
+ {id:"librarian",name:"Librarian",animal:"owl",peer:true,role:"Peer of Punch. Owns the source database in the Library: takes in every link, keeps the X views tracker and sentiment gauge, verifies figures, scores sources by use and serves evidence packs.",ups:["librarian","scout","keeper"],x:262,y:548},
  {id:"checker",name:"Checker",animal:"fox",role:"Independent verifier. Checks load-bearing figures at source with fresh eyes, for board-level documents.",ups:["auditor"],x:860,y:470},
  {id:"squirrels",name:"Researchers",animal:"squirrels",role:"Parallel research team for broad jobs, such as a primer on ten companies at once.",ups:["researchers"],x:1050,y:380},
  {id:"coach",name:"Coach",animal:"tortoise",role:"Continuous improvement. Diffs the final version you used against ours and proposes rule changes.",ups:["coach"],x:150,y:560}
@@ -158,11 +158,17 @@ function animalSVG(m){
   <ellipse class="ring" cx="0" cy="42" rx="26" ry="6" fill="rgba(0,0,0,.15)" stroke="transparent"/><g class="bob">${g}</g>
   <text class="lbl" x="0" y="62" text-anchor="middle">${esc(m.name)}</text></g>`;
 }
-$("#huts").innerHTML=HUTS.map(hutSVG).join("");
+$("#huts").innerHTML=HUTS.map(hutSVG).join("")+`<g class="hit" tabindex="0" role="button" aria-label="The Library: Librarian's home" data-mob="librarian" transform="translate(370 470) scale(.85)">
+  <ellipse class="ring" cx="0" cy="40" rx="70" ry="12" fill="rgba(0,0,0,.12)" stroke="transparent"/>
+  <rect x="-14" y="-20" width="28" height="60" fill="#7a4b2a"/><circle cx="0" cy="-70" r="62" fill="#2f7a3a"/><circle cx="-44" cy="-44" r="34" fill="#3f8a3c"/><circle cx="46" cy="-42" r="32" fill="#3f8a3c"/>
+  <rect x="-46" y="-56" width="92" height="64" rx="10" fill="#f3e3c3"/><path d="M-56 -54 L0 -96 L56 -54Z" fill="#2f5d8a"/>
+  <rect x="-36" y="-44" width="72" height="8" fill="#8a5a35"/><rect x="-34" y="-36" width="8" height="18" fill="#d24d57"/><rect x="-24" y="-38" width="8" height="20" fill="#4f7fc0"/><rect x="-14" y="-34" width="8" height="16" fill="#e2a43a"/><rect x="18" y="-38" width="8" height="20" fill="#7b5cc4"/><rect x="-36" y="-18" width="72" height="6" fill="#8a5a35"/>
+  <circle cx="0" cy="-74" r="10" fill="#ffe7a8" stroke="#8a5a35" stroke-width="3"/>
+  <text class="lbl" x="0" y="64" text-anchor="middle">The Library</text></g>`;
 $("#mobs").innerHTML=MOBS.map(animalSVG).join("");
 
 /* wandering along the paths */
-const SPOTS={punch:[[600,470],[640,450],[560,480]],librarian:[[360,520],[320,500],[400,505]],checker:[[860,470],[900,440],[820,455]],squirrels:[[1050,380],[1090,360],[1010,400]],coach:[[150,560],[175,565],[130,575]]};
+const SPOTS={punch:[[600,470],[640,450],[560,480]],librarian:[[262,548],[240,552],[288,546]],checker:[[860,470],[900,440],[820,455]],squirrels:[[1050,380],[1090,360],[1010,400]],coach:[[150,560],[175,565],[130,575]]};
 function wander(){if(reduce)return;MOBS.forEach(m=>{const s=SPOTS[m.id],p=s[Math.floor(Math.random()*s.length)];const el=document.querySelector(`[data-mob="${m.id}"]`);if(el)el.style.transform=`translate(${p[0]}px,${p[1]}px)`})}
 const walker=setInterval(wander,4200);
 
@@ -190,7 +196,7 @@ function mobPanel(m){
  return `<div class="card"><h2>${esc(m.name)} the ${esc(m.animal)}</h2><p class="sub">${esc(m.role)}</p>
  <div class="row"><b>Level ${lv}</b><span class="note">v${esc(L.v)}</span></div><div class="meter" aria-label="${pip} of 10 pips">${Array.from({length:10},(_,i)=>`<i class="${i<pip?"on":""}"></i>`).join("")}</div>
  <h3>Recent upgrades</h3>${L.list.length?`<ul class="out">${L.list.map(u=>`<li><time>${esc(u.when||u.at||"")}</time><span>${esc(u.title||"")} <span class="tag">${esc(u.from||"")} → ${esc(u.to||"")}</span></span><small>${esc((u.changes||[]).join("; "))}</small></li>`).join("")}</ul>`:`<p class="sub">No upgrades logged yet.</p>`}
- ${extra}${nav()}</div>`;
+ ${m.peer?`<h3>Peer contract</h3><p class="note">Librarian owns the stores; Punch owns the deliverables. Neither edits the other's files. Punch sends usage feedback (cards used, cards wrong, gaps); Librarian sends evidence packs and alerts when new evidence changes a live deliverable. Coach learns across both; you break ties.</p>`:""}${extra}${nav()}</div>`;
 }
 const nav=()=>`<div class="chips">${HUTS.map(h=>`<button class="ghost" data-hut="${h.id}">${esc(h.short)}</button>`).join("")}${MOBS.map(m=>`<button class="ghost" data-mob="${m.id}">${esc(m.name)}</button>`).join("")}</div>`;
 function render(){
