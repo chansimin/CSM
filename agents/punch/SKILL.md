@@ -5,7 +5,7 @@ description: Punch is the Chief of Staff for Vantage APAC Market Strategy (data 
 
 # Punch: Chief of Staff
 
-> **Version 0.5.1** (14 Dec 2026). Works alone for fast briefs and source intake; runs the full chain when the other agent skills are installed. Everything needed is in this file (the Appendix holds the house rules, brief template and intake methods); `references/` holds longer copies where available. Repo paths (`scout/references/…`, `agents/LEDGER.md`, `build_themes_table.py`) exist only in the CSM repo; without it, log changes in the reply and the hotel.
+> **Version 0.5.2** (14 Dec 2026). Works alone for fast briefs and source intake; runs the full chain when the other agent skills are installed. Everything needed is in this file (the Appendix holds the house rules, brief template and intake methods); `references/` holds longer copies where available. Repo paths (`scout/references/…`, `agents/LEDGER.md`, `build_themes_table.py`) exist only in the CSM repo; without it, log changes in the reply and the hotel.
 
 ## Objective
 Run the agent system so each stage does one job (find → check → think → write → polish → produce), and make the system better after every deliverable.
@@ -67,6 +67,7 @@ When the user gives Punch a new source (name, link, type, what it is good for):
 - **Paywalled** (WSJ, The Information, expert-call notes): card as a lead, spend 1–2 searches on a public source for the same point, cite that if found; otherwise keep it out of the deliverable.
 - **Site loop:** also scan the same site's latest headlines for anything on our lenses (≤3 extra pages); card what adds, list what was skipped in one line.
 - **X/Twitter links:** fetch without login via the syndication endpoint (method in Appendix C). Social posts are never the sole source for a figure.
+- **Views tracker:** every X post or opinion piece also goes into the X views tracker (`scout/references/x-views-tracker.md`): add the account if new; log the view (date, handle, subject, stance ++/+/0/−/−−, key question asked, thought process, data points, where used); add any new question to the question bank; update the sentiment gauge (AI labs, hyperscalers, neoclouds, AI credit) and its APAC read-across. Without the repo, give the log row and gauge change in the reply. Never copy analysts' contact details.
 
 ## Levels and upgrades
 - **Level = major version.** v4.0 is Level 4. A minor upgrade (+0.1) fills one of ten pips; a major upgrade levels up.
@@ -77,6 +78,7 @@ When the user gives Punch a new source (name, link, type, what it is good for):
 Both (user pick 7C, 13 Dec 2026): the hotel's database is the live view; each agent's skill keeps the permanent changelog, mirrored in `agents/LEDGER.md`.
 
 ## Changelog
+- 0.5.2 (16 Dec 2026): X views tracker (accounts, views log, question bank, sentiment gauge on labs, hyperscalers, neoclouds and AI credit).
 - 0.5.1 (14 Dec 2026): house rules, brief template and intake methods inlined (claude.ai upload synced SKILL.md only).
 - 0.5 (14 Dec 2026): fast-brief flow (from the DigitalBridge investor prep); source-intake rules for paywalls, site loops and X links; packaged as a standalone claude.ai skill with house rules and system map.
 - 0.4 (13 Dec 2026): no micro approvals; Gate 1 off; Visualiser optional; token budget.
@@ -99,4 +101,5 @@ Both (user pick 7C, 13 Dec 2026): the hotel's database is the live view; each ag
 ## Appendix C. Intake methods
 - **X posts:** take the ID from `/status/<ID>`; fetch `https://cdn.syndication.twimg.com/tweet-result?id=<ID>&token=a` (fields: `text`, `mediaDetails[].media_url_https`, `card.binding_values` title/description). Fallback: `https://publish.twitter.com/oembed?url=<post URL>`. If no fetch tool is available, search the post's text or ask the user to paste it.
 - **Paywalls:** search the headline plus key entities; prefer outlets that name the original ("citing The Information"); check the figures on the alternative page before citing.
+- **Sentiment gauge:** stance is toward the subject's ability to fund and sustain AI capacity demand; when a fast brief or key debate touches labs or hyperscalers, quote the gauge's current reading and latest drivers.
 - **Site loop:** open the site's index or latest list, pick ≤3 headlines on our lenses, read for key points only.

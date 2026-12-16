@@ -47,3 +47,4 @@ Live view: Punch's agent hotel (Coach's room). Level = major version.
 | 14 Dec 2026 | Scout | R6 added | Site loop: when the user sends a link, scan the same site for relevant headlines (≤3 extra pages) | User |
 | 14 Dec 2026 | Punch | 0.4 → 0.5 | Fast-brief flow (meeting prep); source-intake rules (paywall, site loop, X); house rules and system map as references; packaged as dist/punch.zip | User |
 | 14 Dec 2026 | Punch | 0.5 → 0.5.1 | Inlined house rules, brief template and intake methods (claude.ai sync carried SKILL.md only) | Health check |
+| 16 Dec 2026 | Punch / Scout / Strategist | 0.5.1 → 0.5.2 | X views tracker: accounts, views log V1–V6, question bank, sentiment gauge; Strategist red team uses it | User |

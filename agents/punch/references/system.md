@@ -5,7 +5,7 @@ Managed by **Punch** (Chief of Staff). Coach runs continuous improvement.
 ## Roster
 | Agent | Sub-agents | Status |
 |---|---|---|
-| Punch | Scoper · Dispatcher · Fast brief · Coach · Source intake | v0.5.1 (skill zip) |
+| Punch | Scoper · Dispatcher · Fast brief · Coach · Source intake | v0.5.2 (skill zip) |
 | Scout | Internal first, then repository, then search; 12–15 cards per theme hypothesis | v0.2 |
 | Keeper | Tracker custodian · **Metrics script** (new) | planned |
 | Profiler | Structure mapper · Asset census · Business model and funding · Announcements | planned |
