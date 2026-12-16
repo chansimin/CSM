@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Punch's village</title>
+<meta name="claude:search" content="A cosy illustrated village where a monkey named Punch runs a team of animal helpers. Each tree hut or cottage is a playbook (themes, company primers, email updates, slide drafting); tap one to see an example of what it makes and a list of past outputs. Animal characters (an owl librarian, a fox checker, squirrel researchers, a tortoise coach) wander the paths and show their level and recent upgrades. A village-life game look for an agent dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#9fd8f2,#16244a);--sky2:light-dark(#d9f1fb,#2b3a6b);--grass:light-dark(#86c56b,#2f5a3a);--grass2:light-dark(#6aae55,#244a2f);--path:light-dark(#ecd4a2,#6f6250);--bg:light-dark(#fff8ec,#141a2e);--card:light-dark(#ffffff,#1e2742);--ink:light-dark(#2b2118,#f3ead9);--soft:light-dark(#6c5a48,#b9ad98);--acc:light-dark(#e2582a,#ff8a5c);--wood:#8a5a35;--line:light-dark(#ead9bf,#33405f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0}
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;padding:14px 16px 8px;max-width:1240px;margin:auto}
+header h1{font-size:clamp(28px,5vw,44px)}header p{margin:0;color:var(--soft)}
+#world{position:relative;max-width:1240px;margin:0 auto;padding:0 12px}
+svg#map{width:100%;height:auto;display:block;border-radius:22px;background:linear-gradient(var(--sky),var(--sky2) 38%,var(--grass) 38%)}
+.hit{cursor:pointer}.hit:focus{outline:none}.hit:focus-visible .ring,.hit:hover .ring{stroke:var(--acc);stroke-width:5}
+.lbl{font:600 15px Fredoka,sans-serif;fill:#2b2118;paint-order:stroke;stroke:#fff8ec;stroke-width:5px;stroke-linejoin:round;pointer-events:none}
+.mob{transition:transform 3.2s ease-in-out}
+@media(max-width:700px){.lbl{font-size:28px;stroke-width:8px}}
+@media (prefers-reduced-motion:reduce){.mob{transition:none}.bob{animation:none!important}}
+.bob{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-3px)}}
+#panel{max-width:1240px;margin:14px auto 40px;padding:0 12px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px}
+.card h2{font-size:clamp(24px,3.6vw,34px)}.sub{color:var(--soft);margin:4px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;padding:0;list-style:none}
+.steps li{background:light-dark(#fdeedd,#2a3456);border-radius:999px;padding:4px 12px;font-size:14px}
+.steps li b{color:var(--acc)}
+h3{font-size:19px;margin:14px 0 8px}
+.out{list-style:none;margin:0;padding:0}.out li{border-top:1px dashed var(--line);padding:9px 0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px}
+.out time{font-size:13px;color:var(--soft);grid-row:span 2;white-space:nowrap}.out small{color:var(--soft)}
+.tag{display:inline-block;font-size:12px;border-radius:6px;padding:0 6px;margin-left:6px;background:light-dark(#e8f4df,#26442f)}
+.mock{border:2px solid var(--line);border-radius:14px;padding:10px;background:light-dark(#fffdf8,#18203a);font-size:13px;overflow:hidden}
+.mock table{border-collapse:collapse;width:100%}.mock th{background:#1f3a5f;color:#fff;font-weight:700;text-align:left;padding:5px;font-size:12px}
+.mock td{border:1px solid light-dark(#d6dce6,#3a4870);padding:5px;vertical-align:top}.mock td:first-child{background:light-dark(#e8eef7,#24315a);font-weight:700}
+.or{color:#b04a00}.bl{color:#1f5fa8}:root[data-theme=dark] .or{color:#ff9d5c}:root[data-theme=dark] .bl{color:#7fb2ff}
+.slides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.slide{aspect-ratio:16/9;border:2px solid var(--line);border-radius:8px;padding:6px;font-size:11px;line-height:1.25;background:var(--card)}
+.slide b{display:block;font-family:Fredoka;font-size:12px;margin-bottom:4px}.bar{height:7px;border-radius:4px;background:var(--acc);margin:3px 0}
+.note{font-size:13px;color:var(--soft);margin-top:6px}
+.meter{display:flex;gap:3px;margin:6px 0}.meter i{flex:1;height:9px;border-radius:3px;background:var(--line)}.meter i.on{background:var(--acc)}
+button,input,textarea,select{font:inherit;font-size:16px}
+button{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:700}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,textarea{width:100%;border:2px solid var(--line);border-radius:10px;padding:9px;background:var(--bg);color:var(--ink)}
+form{display:grid;gap:8px;margin-top:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+#st{font-size:13px;color:var(--soft)}
+</style>
+</head>
+<body>
+<header><h1>Punch's village</h1><p>Tap a hut to see what it makes and what it has made. Tap an animal to meet it.</p></header>
+<div id="world">
+<svg id="map" viewBox="0 0 1200 640" role="img" aria-label="Village map with four playbook huts and animal helpers">
+ <defs>
+  <radialGradient id="sun"><stop offset="0" stop-color="#fff6b0"/><stop offset="1" stop-color="#ffd25a"/></radialGradient>
+ </defs>
+ <circle cx="1080" cy="70" r="40" fill="url(#sun)"/>
+ <g fill="#fff" opacity=".85"><ellipse cx="200" cy="70" rx="60" ry="18"/><ellipse cx="240" cy="58" rx="40" ry="18"/><ellipse cx="760" cy="95" rx="70" ry="16"/></g>
+ <path d="M0 250 Q200 200 420 240 T820 230 T1200 245 V640 H0Z" fill="var(--grass2)"/>
+ <path d="M0 290 Q300 260 600 285 T1200 280 V640 H0Z" fill="var(--grass)"/>
+ <path d="M80 640 C200 520 380 470 600 450 S1000 430 1130 360" stroke="var(--path)" stroke-width="54" fill="none" stroke-linecap="round"/>
+ <path d="M600 450 C590 380 520 340 470 300" stroke="var(--path)" stroke-width="34" fill="none" stroke-linecap="round"/>
+ <path d="M760 445 C800 400 860 370 930 330" stroke="var(--path)" stroke-width="34" fill="none" stroke-linecap="round"/>
+ <path d="M330 495 C300 470 250 440 210 420" stroke="var(--path)" stroke-width="34" fill="none" stroke-linecap="round"/>
+ <ellipse cx="1010" cy="560" rx="120" ry="40" fill="#7cc6e8" opacity=".9"/><ellipse cx="1000" cy="552" rx="70" ry="14" fill="#bfe8f7" opacity=".6"/>
+ <g id="trees" fill="#4f9a45"><circle cx="40" cy="300" r="34"/><circle cx="1160" cy="300" r="30"/><circle cx="690" cy="300" r="26"/><circle cx="1150" cy="470" r="24"/></g>
+ <g id="huts"></g>
+ <g id="mobs"></g>
+</svg>
+</div>
+<main id="panel"></main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Playbooks = huts */
+const HUTS=[
+ {id:"themes",name:"Themes tree hut",short:"Themes",x:210,y:330,kind:"tree",col:"#c96f3b",ver:"1.0",
+  what:"Key-themes document: a recap table and a predictions table, in the exec layout.",
+  steps:["Scope","Librarian pack","Think: lenses, red team","Write: insight test","Check at source","Build Word"],
+  roles:"Absorbs Strategist, Boss, Auditor and Producer steps",budget:"≈60k tokens on a delta run",mock:"themes"},
+ {id:"primer",name:"Primer cottage",short:"Company primers",x:470,y:250,kind:"cottage",col:"#4f7fc0",ver:"1.0",
+  what:"Company primer: 3–5 takeaways with nuance, a key-numbers table, risks and what to watch.",
+  steps:["Scope","Librarian pack (large)","Takeaways","Key numbers","Check every figure","Build Word"],
+  roles:"Absorbs Profiler, Strategist (primer mode) and Boss (primer mode)",budget:"≈50k tokens",mock:"primer"},
+ {id:"email",name:"Post hut",short:"Email activity update",x:930,y:240,kind:"post",col:"#d24d57",ver:"1.0",
+  what:"Exec email: subject with the one-line shift, top line, 5–8 bullets with bold numbers, watch next, sentiment. Fast meeting briefs live here too.",
+  steps:["Scope","Librarian pack (in-hut)","Write ≤350 words","Check 2–3 figures","Paste-ready"],
+  roles:"Absorbs Scout (window search) and Boss (tone)",budget:"≈25k tokens",mock:"email"},
+ {id:"ppt",name:"Slide studio",short:"PPT drafting",x:760,y:360,kind:"studio",col:"#7b5cc4",ver:"1.0",
+  what:"Slide storyline first (one takeaway title per slide), then slide text, chart specs and speaker notes; pptx on request.",
+  steps:["Scope","Storyline","Librarian pack","Slide text","Visual specs","Check titles"],
+  roles:"Absorbs Visualiser and Producer (pptx)",budget:"≈40k tokens",mock:"ppt"}
+];
+
+/* Sub-agents and Punch = animals */
+const MOBS=[
+ {id:"punch",name:"Punch",animal:"monkey",role:"Chief of Staff. Scopes each request, picks the playbook, calls the sub-agents, hands over the final product.",ups:["punch"],x:600,y:470},
+ {id:"librarian",name:"Librarian",animal:"owl",role:"Source database. Builds, filters and optimises the evidence base (sources, X views tracker, internal evidence, claims register) and serves evidence packs.",ups:["librarian","scout","keeper"],x:360,y:520},
+ {id:"checker",name:"Checker",animal:"fox",role:"Independent verifier. Checks load-bearing figures at source with fresh eyes, for board-level documents.",ups:["auditor"],x:860,y:470},
+ {id:"squirrels",name:"Researchers",animal:"squirrels",role:"Parallel research team for broad jobs, such as a primer on ten companies at once.",ups:["researchers"],x:1050,y:380},
+ {id:"coach",name:"Coach",animal:"tortoise",role:"Continuous improvement. Diffs the final version you used against ours and proposes rule changes.",ups:["coach"],x:150,y:560}
+];
+
+/* Past outputs (seed; the db "outputs" collection adds to these) */
+const SEED=[
+ {hut:"themes",title:"Key themes 2026, predictions 2027: v3.5",date:"2026-12-16",note:"Citi initiation (public facts) in P4; 72 examples",tag:"latest"},
+ {hut:"themes",title:"Key themes v3.4",date:"2026-12-14",note:"EXAGON research and site loop; ERCOT queue example"},
+ {hut:"themes",title:"Key themes v3.3",date:"2026-12-13",note:"Lambda pre-IPO round added to valuations theme"},
+ {hut:"themes",title:"Key themes v3.2",date:"2026-12-13",note:"Public alternatives to paywalled sources"},
+ {hut:"themes",title:"Key themes v3 / v3.1",date:"2026-12-13",note:"First run of the upgraded agents, about 90k tokens"},
+ {hut:"themes",title:"Trial 1 (from scratch)",date:"2026-12-13",note:"Table layout; about 230k tokens"},
+ {hut:"email",title:"Investor meeting brief",date:"2026-12-14",note:"Fast brief: five themes with voice-over numbers"},
+ {hut:"email",title:"Activity update 1–16 Dec (trial arm B)",date:"2026-12-16",note:"Librarian plus playbook; one figure corrected after"},
+ {hut:"email",title:"Activity update 1–16 Dec (trial arm A)",date:"2026-12-16",note:"Old agent chain; most accurate, worst fit"}
+];
+
+/* Example output mock-ups (layout examples, sample text) */
+const MOCK={
+ themes:`<table><tr><th>KEY MESSAGE</th><th>SUPPORTING STATEMENTS</th><th>EVIDENCE</th><th>SO WHAT</th></tr>
+ <tr><td>Capital became a differentiator</td><td>Costs rose for everyone; access divided IG-anchored from weaker credits</td><td><span class="or">Access held for IG-anchored deals: 30+ lenders</span><br><span class="bl">Same borrower, two prices: c.7.6% secured vs c.16.6% unsecured</span></td><td>Tenant credit sets our cost of capital</td></tr></table>
+ <table style="margin-top:8px"><tr><th>KEY PREDICTIONS</th><th>KEY DEBATE</th><th>UPSWING ~ DOWNSWING</th></tr><tr><td>Capital stays a differentiator in 2027</td><td>Pricing problem or timing problem?</td><td>▲ Private credit fills gaps<br>▼ A second flagship stall</td></tr></table>`,
+ primer:`<b style="font-family:Fredoka;font-size:15px">Company X: what matters</b><ol style="margin:6px 0 8px;padding-left:18px"><li>Scale built fast, but most MW is still under construction</li><li>Customer mix decides its cost of debt</li><li>Exit value rests on proving delivery</li></ol>
+ <table><tr><th>Key number</th><th>Value</th><th>Source</th></tr><tr><td>Live / under construction</td><td>xx / xx MW</td><td>Company, Dec</td></tr><tr><td>Debt facilities</td><td>US$x.xbn</td><td>Reuters</td></tr></table>`,
+ email:`<b>Subject:</b> APAC DC activity update: 1–16 Dec | Capital now prices delivery<br><br><b>Top line:</b> Demand held, but lenders and buyers priced execution, not just the tenant.<br><ul style="margin:6px 0;padding-left:18px"><li><b>US$20–25bn:</b> platform sale paused over valuation; pipeline discounted</li><li><b>MYR89.64/kW:</b> Malaysia's new load charge, up about tenfold</li><li><b>53 of 137 GW:</b> share of APAC pipeline advanced enough to progress</li></ul><b>Watch next:</b> licence deadline, Q1 financing closes<br><b>Sentiment:</b> labs ++ · hyperscalers + · neoclouds −− · credit −`,
+ ppt:`<div class="slides"><div class="slide"><b>Demand is not the constraint</b><div class="bar" style="width:90%"></div><div class="bar" style="width:62%"></div><div class="bar" style="width:40%"></div></div><div class="slide"><b>Capital now prices delivery</b>Secured c.7.6%<br>Unsecured c.16.6%</div><div class="slide"><b>Power decides location</b>Regional sites with grid access win</div></div><div class="note">Titles alone tell the story; each slide has 2–4 proof points and a speaker note.</div>`
+};
+
+/* ---------- drawing ---------- */
+function hutSVG(h){
+ const c=h.col;let g="";
+ if(h.kind==="tree")g=`<rect x="-14" y="-10" width="28" height="90" fill="#7a4b2a"/><circle cx="0" cy="-60" r="70" fill="#3f8a3c"/><circle cx="-50" cy="-30" r="40" fill="#4f9a45"/><circle cx="52" cy="-28" r="38" fill="#4f9a45"/>
+  <rect x="-48" y="-50" width="96" height="62" rx="8" fill="${c}"/><path d="M-60 -48 L0 -92 L60 -48Z" fill="#7a3f22"/><rect x="-12" y="-22" width="24" height="34" rx="4" fill="#4a2c18"/><circle cx="-30" cy="-30" r="8" fill="#ffe7a8"/><path d="M-30 80 L-30 12 M30 80 L30 12" stroke="#7a4b2a" stroke-width="5"/><path d="M-30 30 H30 M-30 52 H30" stroke="#7a4b2a" stroke-width="4"/>`;
+ if(h.kind==="cottage")g=`<rect x="-62" y="-30" width="124" height="80" rx="6" fill="#f6ead2"/><path d="M-76 -26 L0 -92 L76 -26Z" fill="${c}"/><rect x="-14" y="10" width="28" height="40" rx="4" fill="#6b4425"/><rect x="-50" y="-12" width="24" height="22" fill="#ffe7a8" stroke="#6b4425" stroke-width="3"/><rect x="26" y="-12" width="24" height="22" fill="#ffe7a8" stroke="#6b4425" stroke-width="3"/><rect x="34" y="-90" width="14" height="30" fill="#8b5a3c"/>`;
+ if(h.kind==="post")g=`<rect x="-60" y="-34" width="120" height="84" rx="10" fill="#fbe3c4"/><path d="M-72 -30 Q0 -100 72 -30Z" fill="${c}"/><rect x="-14" y="8" width="28" height="42" rx="12" fill="#6b4425"/><rect x="-48" y="-14" width="26" height="18" rx="3" fill="#fff" stroke="${c}" stroke-width="3"/><path d="M-48 -14 L-35 -4 L-22 -14" stroke="${c}" stroke-width="3" fill="none"/><rect x="70" y="0" width="8" height="50" fill="#7a4b2a"/><rect x="60" y="-18" width="30" height="22" rx="5" fill="${c}"/>`;
+ if(h.kind==="studio")g=`<rect x="-66" y="-30" width="132" height="80" rx="8" fill="#efe6fb"/><path d="M-78 -26 L-40 -80 H40 L78 -26Z" fill="${c}"/><rect x="-46" y="-14" width="56" height="36" rx="4" fill="#fff" stroke="${c}" stroke-width="3"/><rect x="-40" y="4" width="10" height="12" fill="${c}"/><rect x="-26" y="-4" width="10" height="20" fill="${c}"/><rect x="-12" y="-10" width="10" height="26" fill="#e2582a"/><rect x="22" y="10" width="26" height="40" rx="4" fill="#6b4425"/>`;
+ return `<g class="hit" tabindex="0" role="button" aria-label="${esc(h.name)}: ${esc(h.short)}" data-hut="${h.id}" transform="translate(${h.x} ${h.y})">
+  <ellipse class="ring" cx="0" cy="${h.kind==="tree"?82:52}" rx="78" ry="14" fill="rgba(0,0,0,.12)" stroke="transparent" stroke-width="0"/>${g}
+  <text class="lbl" x="0" y="${h.kind==="tree"?108:78}" text-anchor="middle">${esc(h.short)}</text></g>`;
+}
+function animalSVG(m){
+ const a=m.animal;let g="";
+ if(a==="monkey")g=`<ellipse cx="0" cy="18" rx="16" ry="20" fill="#9a6338"/><circle cx="0" cy="-12" r="17" fill="#9a6338"/><circle cx="-17" cy="-14" r="7" fill="#9a6338"/><circle cx="17" cy="-14" r="7" fill="#9a6338"/><ellipse cx="0" cy="-8" rx="11" ry="10" fill="#f0c9a0"/><circle cx="-5" cy="-12" r="2.2" fill="#2b2118"/><circle cx="5" cy="-12" r="2.2" fill="#2b2118"/><path d="M-4 -4 Q0 0 4 -4" stroke="#2b2118" stroke-width="1.8" fill="none"/><path d="M14 30 Q34 30 30 8" stroke="#9a6338" stroke-width="5" fill="none"/><circle cx="-18" cy="16" r="10" fill="#f28c38"/><circle cx="-18" cy="9" r="6" fill="#f28c38"/><circle cx="-20" cy="8" r="1.4" fill="#2b2118"/>`;
+ if(a==="owl")g=`<ellipse cx="0" cy="10" rx="20" ry="26" fill="#8c6a4f"/><ellipse cx="0" cy="16" rx="12" ry="16" fill="#e9d6b8"/><circle cx="-8" cy="-6" r="8" fill="#fff"/><circle cx="8" cy="-6" r="8" fill="#fff"/><circle cx="-8" cy="-6" r="3.5" fill="#2b2118"/><circle cx="8" cy="-6" r="3.5" fill="#2b2118"/><path d="M-3 2 L0 7 L3 2Z" fill="#f2a33a"/><path d="M-18 -14 L-12 -22 L-6 -14 M18 -14 L12 -22 L6 -14" fill="#8c6a4f"/><rect x="-22" y="34" width="44" height="8" rx="2" fill="#4f7fc0"/><rect x="-18" y="28" width="36" height="7" rx="2" fill="#d24d57"/>`;
+ if(a==="fox")g=`<path d="M14 26 Q40 30 34 4 Q28 20 14 16Z" fill="#e2702a"/><ellipse cx="0" cy="16" rx="15" ry="18" fill="#e2702a"/><path d="M-16 -4 L0 -30 L16 -4 L0 6Z" fill="#e2702a"/><path d="M-16 -4 L-14 -26 L-6 -16Z M16 -4 L14 -26 L6 -16Z" fill="#c95a1d"/><path d="M-8 -2 L0 6 L8 -2Z" fill="#fff"/><circle cx="-6" cy="-10" r="2" fill="#2b2118"/><circle cx="6" cy="-10" r="2" fill="#2b2118"/><circle cx="20" cy="4" r="9" fill="none" stroke="#5b4a3a" stroke-width="3"/><path d="M26 11 L33 18" stroke="#5b4a3a" stroke-width="4"/>`;
+ if(a==="squirrels")g=[[-16,0],[16,6]].map(([dx,dy])=>`<g transform="translate(${dx} ${dy}) scale(.8)"><path d="M10 20 Q34 10 22 -20 Q14 -2 8 6Z" fill="#b5652f"/><ellipse cx="0" cy="14" rx="11" ry="14" fill="#c97a3e"/><circle cx="0" cy="-6" r="10" fill="#c97a3e"/><circle cx="-6" cy="-14" r="3.5" fill="#c97a3e"/><circle cx="6" cy="-14" r="3.5" fill="#c97a3e"/><circle cx="-3" cy="-7" r="1.6" fill="#2b2118"/><circle cx="3" cy="-7" r="1.6" fill="#2b2118"/><ellipse cx="0" cy="14" rx="5" ry="6" fill="#f1d3a6"/></g>`).join("");
+ if(a==="tortoise")g=`<ellipse cx="0" cy="20" rx="30" ry="8" fill="#6aa04a"/><path d="M-28 18 Q0 -26 28 18Z" fill="#5d8a3f"/><path d="M-14 10 L0 -6 L14 10 M-20 16 H20" stroke="#3f6a2a" stroke-width="3" fill="none"/><circle cx="34" cy="10" r="9" fill="#8bbf6a"/><circle cx="37" cy="7" r="1.8" fill="#2b2118"/><rect x="-6" y="-20" width="12" height="8" rx="2" fill="#f6ead2" stroke="#6b4425"/>`;
+ return `<g class="mob hit" tabindex="0" role="button" aria-label="${esc(m.name)}, the ${esc(m.animal)}" data-mob="${m.id}" style="transform:translate(${m.x}px,${m.y}px)">
+  <ellipse class="ring" cx="0" cy="42" rx="26" ry="6" fill="rgba(0,0,0,.15)" stroke="transparent"/><g class="bob">${g}</g>
+  <text class="lbl" x="0" y="62" text-anchor="middle">${esc(m.name)}</text></g>`;
+}
+$("#huts").innerHTML=HUTS.map(hutSVG).join("");
+$("#mobs").innerHTML=MOBS.map(animalSVG).join("");
+
+/* wandering along the paths */
+const SPOTS={punch:[[600,470],[640,450],[560,480]],librarian:[[360,520],[320,500],[400,505]],checker:[[860,470],[900,440],[820,455]],squirrels:[[1050,380],[1090,360],[1010,400]],coach:[[150,560],[175,565],[130,575]]};
+function wander(){if(reduce)return;MOBS.forEach(m=>{const s=SPOTS[m.id],p=s[Math.floor(Math.random()*s.length)];const el=document.querySelector(`[data-mob="${m.id}"]`);if(el)el.style.transform=`translate(${p[0]}px,${p[1]}px)`})}
+const walker=setInterval(wander,4200);
+
+/* ---------- data ---------- */
+let db=null,ups=[],outs=[],srcs=[],msgs=[],dbState="loading",current={type:"hut",id:"themes"};
+const level=ids=>{const l=ups.filter(u=>ids.includes(String(u.agent||"").toLowerCase())&&u.status!=="requested");
+ const v=l.map(u=>String(u.to||"0")).sort((a,b)=>parseFloat(b)-parseFloat(a))[0]||"0.1";
+ return {v,list:l.sort((a,b)=>String(b.at||"").localeCompare(String(a.at||""))).slice(0,4)}};
+const fmt=d=>{const t=new Date(String(d).length===10?d+"T12:00":d);return isNaN(t)?esc(d):t.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})};
+
+function hutPanel(h){
+ const list=[...outs.filter(o=>o.hut===h.id),...SEED.filter(o=>o.hut===h.id)].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ return `<div class="card"><h2>${esc(h.name)}</h2><p class="sub">${esc(h.what)}</p>
+ <ul class="steps">${h.steps.map((s,i)=>`<li><b>${i+1}</b> ${esc(s)}</li>`).join("")}</ul>
+ <p class="note">${esc(h.roles)} · Budget ${esc(h.budget)} · Playbook v${esc(h.ver)}</p>
+ <div class="grid"><section><h3>What it makes</h3><div class="mock">${MOCK[h.mock]}</div><p class="note">Example layout with sample wording.</p></section>
+ <section><h3>Past outputs (${list.length})</h3>${list.length?`<ul class="out">${list.map(o=>`<li><time>${fmt(o.date)}</time><span>${esc(o.title)}${o.tag?`<span class="tag">${esc(o.tag)}</span>`:""}</span><small>${esc(o.note||"")}</small></li>`).join("")}</ul>`:`<p class="sub">Nothing made here yet. The first one will appear here.</p>`}
+ <p class="note">Files live in the CSM repo under runs/ and trials/.</p></section></div>${nav()}</div>`;
+}
+function mobPanel(m){
+ const L=level(m.ups),lv=Math.floor(parseFloat(L.v))||0,pip=Math.round((parseFloat(L.v)-lv)*10);
+ let extra="";
+ if(m.id==="librarian")extra=`<h3>Latest sources (${srcs.length})</h3>${srcs.length?`<ul class="out">${srcs.slice(0,6).map(s=>`<li><time>${fmt(s.date||"")}</time><span>${s.url?`<a href="${esc(s.url)}">${esc(s.name)}</a>`:esc(s.name)}</span><small>${esc(s.title||"")} · ${esc(s.status||"")}</small></li>`).join("")}</ul>`:`<p class="sub">${dbState==="off"?"Sources load when the village has storage.":"Loading sources…"}</p>`}`;
+ if(m.id==="punch")extra=`<h3>Hand Punch a source</h3><form id="addsrc"><input id="s-url" type="url" placeholder="Link (X post, article, report)" required aria-label="Link"><input id="s-note" placeholder="Why it's useful (optional)" aria-label="Why it's useful"><div class="row"><button type="submit">Add to the source list</button><span id="st"></span></div></form>`;
+ return `<div class="card"><h2>${esc(m.name)} the ${esc(m.animal)}</h2><p class="sub">${esc(m.role)}</p>
+ <div class="row"><b>Level ${lv}</b><span class="note">v${esc(L.v)}</span></div><div class="meter" aria-label="${pip} of 10 pips">${Array.from({length:10},(_,i)=>`<i class="${i<pip?"on":""}"></i>`).join("")}</div>
+ <h3>Recent upgrades</h3>${L.list.length?`<ul class="out">${L.list.map(u=>`<li><time>${esc(u.when||u.at||"")}</time><span>${esc(u.title||"")} <span class="tag">${esc(u.from||"")} → ${esc(u.to||"")}</span></span><small>${esc((u.changes||[]).join("; "))}</small></li>`).join("")}</ul>`:`<p class="sub">No upgrades logged yet.</p>`}
+ ${extra}${nav()}</div>`;
+}
+const nav=()=>`<div class="chips">${HUTS.map(h=>`<button class="ghost" data-hut="${h.id}">${esc(h.short)}</button>`).join("")}${MOBS.map(m=>`<button class="ghost" data-mob="${m.id}">${esc(m.name)}</button>`).join("")}</div>`;
+function render(){
+ const p=$("#panel");
+ if(current.type==="hut")p.innerHTML=hutPanel(HUTS.find(h=>h.id===current.id));
+ else p.innerHTML=mobPanel(MOBS.find(m=>m.id===current.id));
+ const f=$("#addsrc");if(f)f.addEventListener("submit",addSource);
+}
+function open(type,id,scroll){current={type,id};render();try{location.hash=id}catch(e){}if(scroll)$("#panel").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-hut],[data-mob]");if(!t)return;const fromMap=!!t.closest("svg");
+ if(t.dataset.hut)open("hut",t.dataset.hut,fromMap);else open("mob",t.dataset.mob,fromMap)});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.closest("svg [data-hut],svg [data-mob]")){e.preventDefault();e.target.click()}});
+async function addSource(e){e.preventDefault();const st=$("#st"),url=$("#s-url").value.trim(),note=$("#s-note").value.trim();
+ if(!db){st.textContent="Not saved: storage isn't available here. Paste the link to Claude instead.";return}
+ const id="u"+Date.now();try{await db.doc("sources/"+id).set({id,name:"Shared via village",title:note,url,type:"link",topic:"",date:new Date().toLocaleDateString("en-CA"),routed:"Librarian",status:"requested",origin:"user",at:Date.now()});st.textContent="Saved. Librarian will card it next session.";$("#s-url").value="";$("#s-note").value=""}catch(err){st.textContent="Couldn't save just now; try again."}}
+
+const h0=(location.hash||"").slice(1);if(HUTS.some(h=>h.id===h0))current={type:"hut",id:h0};else if(MOBS.some(m=>m.id===h0))current={type:"mob",id:h0};
+render();
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h&&h!==current.id){if(HUTS.some(x=>x.id===h))open("hut",h);else if(MOBS.some(x=>x.id===h))open("mob",h)}});
+
+const use=window.claude?.use?window.claude.use("db"):Promise.resolve(null);
+const timer=setTimeout(()=>{if(dbState==="loading"){dbState="off";render()}},10000);
+const sub=(c,f)=>db.collection(c).onSnapshot(s=>{clearTimeout(timer);dbState="ok";f(s.docs.map(x=>({id:x.id,...x.data()})));if(!(current.type==="mob"&&current.id==="punch"))render()},()=>{});
+use.then(d=>{db=d;if(!d){clearTimeout(timer);dbState="off";render();return}
+ sub("upgrades",l=>{ups=l});
+ sub("outputs",l=>{outs=l});
+ sub("sources",l=>{srcs=l.sort((p,q)=>String(q.date||"").localeCompare(String(p.date||"")))});
+}).catch(()=>{clearTimeout(timer);dbState="off";render()});
+}
+</script>
+</body>
+</html>

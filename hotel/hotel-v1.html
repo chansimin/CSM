@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Punch's agent hotel</title>
+<meta name="claude:search" content="A cute side-view 2D office, like a side-scrolling MMO town, where a small macaque named Punch runs a team of pigeon agents at their desks on two floors joined by a ladder. Walk your avatar around, click characters to see their level, personality and changelog, request upgrades, add sources, and call a lobby stand-up where agents ask their open questions in speech bubbles. Social virtual-hotel game style, agent org chart, team room.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#9ad8f5,#132a44);--ink:light-dark(#1b2a41,#f1f6fc);--soft:light-dark(#4a5d78,#a9bfd6);
+--panel:light-dark(#fffaf3,#1d3858);--line:light-dark(#1b2a41,#7d9cc0);--acc:#ff7a8a;--acc2:#ffcf5a;--chip:light-dark(#ffeef1,#2a4a70);
+--wallU:light-dark(#ffe6c9,#3a3558);--wallL:light-dark(#fff2de,#453f66);--wain:light-dark(#f4cfa6,#5a4f7a);--wallLine:light-dark(#f7d7b3,#433d62);--sky1:light-dark(#8fd3f4,#0f1d3d);--sky2:light-dark(#e6f7ff,#2c3f73);--cloud:light-dark(#ffffff,#3c4f86)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.px{font-family:"Pixelify Sans",Nunito,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(26px,4vw,40px)}h2{font-size:28px}h3{font-size:18px;margin:18px 0 6px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:14px max(3vw,16px) 8px}
+.bar .tools{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit}
+.btn{font:700 16px "Pixelify Sans",sans-serif;background:var(--panel);color:var(--ink);border:3px solid var(--line);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.btn.hot{background:var(--acc2);color:#1b2a41}
+.btn:focus-visible,.chip:focus-visible,.opt:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,#scene .t:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;padding:4px max(3vw,16px) 28px;max-width:1500px;margin:0 auto}
+@media(max-width:920px){main{grid-template-columns:minmax(0,1fr)}}
+#stage{position:relative;background:var(--wallU);border:3px solid var(--line);border-radius:16px;overflow:hidden;align-self:start}
+#roomname{position:absolute;left:12px;top:10px;font:700 18px "Pixelify Sans",sans-serif;background:var(--panel);border:2px solid var(--line);border-radius:8px;padding:4px 10px;z-index:3}
+#scene{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none}
+#scene .walk{cursor:pointer}#scene .mob:focus{outline:none}#scene .mob:focus-visible .body{filter:drop-shadow(0 0 3px #ff7a8a)}
+#scene .mob{cursor:pointer}
+.ntag{font:700 12px "Pixelify Sans",sans-serif}
+#bub{position:absolute;inset:44px 0 auto 0;height:58%;pointer-events:none;z-index:2;overflow:hidden}
+.b{position:absolute;max-width:min(340px,86%);background:#fff;color:#1b2a41;border:2px solid #1b2a41;border-radius:12px;padding:6px 10px 6px 8px;font-size:14px;line-height:1.35;display:flex;gap:6px;align-items:flex-start;transition:top .35s,opacity .35s;box-shadow:0 2px 0 #1b2a41}
+.b b{font-family:"Pixelify Sans",sans-serif;white-space:nowrap}
+.b.you{background:#ffe3e8}
+.b svg{flex:none}
+@media(prefers-reduced-motion:reduce){.b{transition:none}}
+#dock{border-top:3px solid var(--line);background:var(--panel);padding:8px}
+#chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+#chips:empty{display:none}
+.chip{font:700 15px "Pixelify Sans",sans-serif;background:var(--acc2);color:#1b2a41;border:2px solid #1b2a41;border-radius:20px;padding:6px 12px;min-height:40px;cursor:pointer}
+.chip.alt{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.chip .lean{font:800 11px Nunito,sans-serif;margin-left:4px;color:#1b2a41;opacity:.7}
+#chat{display:flex;gap:6px}
+#chat input{flex:1;font:16px Nunito,sans-serif;padding:8px 12px;border:2px solid var(--line);border-radius:20px;background:light-dark(#fff,#13283f);color:var(--ink);min-height:44px}
+#hint{font-size:13px;color:var(--soft);margin:6px 4px 0}
+aside{background:var(--panel);border:3px solid var(--line);border-radius:16px;box-shadow:0 5px 0 var(--line);padding:16px 18px 22px;align-self:start}
+@media(min-width:921px){aside{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}}
+.who{display:flex;gap:12px;align-items:center}
+.who svg{flex:none;background:var(--chip);border-radius:12px}
+.role{color:var(--soft);margin:2px 0 0;font-size:15px}
+.lv{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 2px}
+.lvb{font:700 16px "Pixelify Sans",sans-serif;background:var(--acc2);color:#1b2a41;border:2px solid #1b2a41;border-radius:8px;padding:2px 8px}
+.pips{display:flex;gap:3px}.pips i{width:12px;height:12px;border:2px solid var(--line);border-radius:3px}.pips i.on{background:var(--acc)}
+.pend{font:700 13px Nunito,sans-serif;color:#b04a00;background:#ffe6cc;border-radius:6px;padding:2px 6px}
+ul{padding-left:20px;margin:4px 0}li{margin:2px 0}
+.q{border:2px solid var(--line);border-radius:12px;padding:10px;margin:10px 0;background:var(--chip)}
+.q p{margin:0 0 6px;font-weight:800}
+.opt{display:block;width:100%;text-align:left;font:15px/1.4 Nunito,sans-serif;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:8px;padding:8px 10px;margin:5px 0;min-height:44px;cursor:pointer}
+.opt b{font-family:"Pixelify Sans",sans-serif;margin-right:6px}
+.opt.on{background:var(--acc);color:#1b2a41;border-color:#1b2a41}
+.lean{font:800 12px Nunito,sans-serif;color:var(--soft);margin-left:4px}
+label{display:block;font-size:14px;color:var(--soft);margin:8px 0 2px}
+input[type=text],input[type=url],input[type=search],select,textarea{width:100%;font:16px Nunito,sans-serif;padding:8px;border:2px solid var(--line);border-radius:8px;background:light-dark(#fff,#13283f);color:var(--ink)}
+textarea{min-height:56px;resize:vertical}
+.log{border-left:4px solid var(--acc);padding:4px 10px;margin:8px 0;background:var(--chip);border-radius:0 8px 8px 0}
+.log small{display:block;color:var(--soft)}
+.log.req{border-left-color:#f29a1a}
+.src{padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.src small{color:var(--soft)}
+a{color:inherit}
+.find{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 8px;margin:4px 0;font-size:14px}
+.sev{font:700 12px "Pixelify Sans",sans-serif;padding:2px 6px;border-radius:4px;color:#fff;height:fit-content}
+.s-B{background:#d93a2b}.s-F{background:#f2a516;color:#1b2a41}.s-N{background:#4a90c8}.s-P{background:#2f9e5b}
+.status{font-size:14px;color:var(--soft);margin:6px 0 0}
+.note{font-size:13px;color:var(--soft)}
+@media(max-width:600px){
+ .bar .note{display:none}.bar{padding-top:10px}h1{font-size:26px}
+ #stage{border-radius:12px}#roomname{display:none}
+ #bub{position:static;inset:auto;height:auto;max-height:150px;overflow-y:auto;pointer-events:auto;border-top:3px solid var(--line);background:var(--panel);padding:4px 8px}
+ #bub:empty{display:none}
+ .b{position:static;max-width:100%;margin:4px 0;padding:4px 8px;box-shadow:none;font-size:14px;transition:none}
+ .b.old{opacity:.55}
+ .ntag{font-size:14px}
+ #dock{padding:6px}.chip{min-height:44px}
+ #hint{font-size:12px}
+}
+details{border-top:2px dashed var(--line);margin-top:14px;padding-top:4px}
+summary{font:700 18px "Pixelify Sans",sans-serif;cursor:pointer;min-height:44px;display:flex;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;font-size:22px}details[open]>summary::after{content:"–"}
+.back{display:none;margin-bottom:12px}
+@media(max-width:600px){
+ .bar{flex-wrap:nowrap;padding:8px 12px 6px}.bar h1{font-size:20px;white-space:nowrap}.bar .btn{padding:6px 12px;min-height:44px;font-size:15px;white-space:nowrap}
+ main{padding:0 0 24px;gap:12px}
+ #stage{border-radius:0;border-left:0;border-right:0}
+ aside{border-radius:0;border-left:0;border-right:0;box-shadow:none;padding:14px 16px 24px}
+ .back{display:block}
+}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div><h1>Punch's agent hotel</h1><p class="note" style="margin:4px 0 0">Tap the floor to walk, tap anyone to talk; the ladder takes you upstairs. Say "check the hotel" in chat and Claude reads what you left here.</p></div>
+  <div class="tools"><button class="btn hot" id="b-stand">Call stand-up</button></div>
+</div>
+<main>
+  <div id="stage">
+    <div id="roomname"></div>
+    <svg id="scene" role="img" aria-label="Side view of the agent office with a mezzanine; each agent stands at their desk"></svg>
+    <div id="bub" aria-live="polite"></div>
+    <div id="dock"><div id="chips"></div>
+      <form id="chat"><input id="say" type="text" autocomplete="off" placeholder="Say something…" aria-label="Chat message"><button class="btn" type="submit">Say</button></form>
+      <p id="hint"></p></div>
+  </div>
+  <aside id="card" aria-live="polite"></aside>
+</main>
+<script>
+{
+let bubbles=[];
+/* ======================= data ======================= */
+const AG=[
+{id:"punch",name:"Punch",fixed:1,role:"Chief of Staff · runs the hotel",home:"lobby",hx:4,hy:0,ver:"0.1",n:0,
+ look:{monkey:1},greet:"Hi! I keep everyone on track. Got a new source for Scout?",
+ pers:"Small but firmly in charge. Scrappy, loyal and a little bossy about running things in order; never lets go of a deliverable (or the plush).",
+ obj:"Scopes each request (template, audience, deadline), runs the agents in order, routes new sources to Scout, and owns continuous improvement through Coach.",
+ subs:["Scoper: template, audience and length up front","Dispatcher: runs the flow with two approval gates","Delta mode: only what changed since the last version","Coach: continuous improvement (own desk)"]},
+{id:"boss",role:"CEO · style and messages",home:"boss",hx:3,hy:2,ver:"4.0",n:1,names:["Boss","Sterling","Mori"],
+ look:{feather:"#9ea6b3",skin:"#f6d3b3",hair:"slick",hc:"#b9c0c8",shirt:"#2b3a55",pants:"#1f2a3a",eyes:"calm",brow:"flat",mouth:"smirk",acc:["tie"]},greet:"Is that a slogan I hear?",
+ pers:"Calm, measured and quietly demanding. Reads everything as the board would, allergic to slogans and absolutes, with a dry sense of humour.",
+ obj:"Makes every output compelling for the board: insight first, accurate, balanced, absorbable in one read. Changes how things are said, never the facts or the view.",
+ subs:["Themes mode","Primer mode","Board Q&A prep: the five hardest board questions"]},
+{id:"auditor",role:"Evidence and compliance · in training",home:"auditor",hx:3,hy:3,ver:"0.1",n:2,names:["Receipts","Vera","Auditor"],
+ look:{feather:"#b4bcc8",skin:"#f3c9a5",hair:"bun",hc:"#b5562b",shirt:"#2b7a78",pants:"#24464a",eyes:"round",brow:"raised",mouth:"flat",acc:["glasses","lens"]},greet:"Lovely. Source?",
+ pers:"Polite but unbudging. 'Source?' is her favourite word, she enjoys a good footnote, and she never lets a number past without checking it.",
+ obj:"Every claim is true, sourced, dated, tagged and safe for its audience. Verifies, flags and tags; never rewrites style.",
+ subs:["Source verifier: load-bearing claims first","Consistency checker","Confidentiality screen","Tags and disclosures","Second pass: fact-diff script","Claims register: reuses past verdicts"],test:1},
+{id:"coach",role:"Continuous improvement · reports to Punch",home:"coach",hx:3,hy:3,ver:"0.1",n:3,names:["Kaizen","Coach","Miso"],
+ look:{feather:"#aeb8c4",skin:"#e8b48f",hair:"short",hc:"#2a1f1a",shirt:"#ff8a3d",pants:"#3a4a6a",eyes:"happy",mouth:"grin",acc:["cap","whistle"]},greet:"Is that the final version? I'd love a copy!",
+ pers:"Warm, upbeat and a little nosy. Spots patterns, celebrates small wins, and always asks for the final version.",
+ obj:"Makes every deliverable teach the system something: asks for the final version, logs what changed and who should have caught it, and proposes rule changes.",
+ subs:["Asks for the final version, every time","Diffs agent output against your final","Attributes each change to an agent and type","Proposes rule changes after two repeats","Versions approved changes","Reports how each agent is improving"],ledger:1},
+{id:"profiler",role:"Company primer builder · hiring next",home:"profiler",hx:3,hy:3,ver:null,n:4,names:["Dossier","Iris","Profiler"],
+ look:{feather:"#bcc3cd",skin:"#fbe0c8",hair:"bob",hc:"#1f1a24",shirt:"#4a9c6d",pants:"#2f4a3a",eyes:"wide",mouth:"o",acc:["camera"]},greet:"Who owns what? I need the org chart!",
+ pers:"Meticulous and curious. Loves org charts, hates look-alike entities, and de-duplicates everything twice.",
+ obj:"Builds the factual base of a company primer to the Samsung and SoftBank template.",subs:["Structure mapper","Asset census","Business model and funding","Announcements timeline"]},
+{id:"strategist",role:"Thinking partner and red team",home:"strategist",hx:3,hy:3,ver:null,n:5,names:["Gambit","Sage","Rook"],
+ look:{feather:"#a3abb8",skin:"#d9a27e",hair:"swoop",hc:"#5a3b1a",shirt:"#6b58b3",pants:"#2e2a4a",eyes:"round",brow:"furrow",mouth:"flat",acc:["scarf"]},greet:"What would make this wrong?",
+ pers:"Thoughtful contrarian. Asks 'what would make this wrong?', labels firm calls and hypotheses, and enjoys a good debate.",
+ obj:"Turns verified evidence into a view and stress-tests it before Boss writes it.",subs:["Theme builder","Red team, with a capital and valuation checklist","Calls tracker: scores each prediction a year later","Primer mode: takeaways and nuances"]},
+{id:"scout",role:"Research · keeper of the source repository",home:"scout",hx:3,hy:3,ver:"0.1",n:6,names:["Radar","Kit","Scout"],
+ look:{feather:"#b0bac6",skin:"#f2c6a0",hair:"short",hc:"#e0b04a",shirt:"#8cc63f",pants:"#3a5a2a",eyes:"wide",mouth:"grin",acc:["capback","bino"]},greet:"Fresh news just in! No opinions, just sources.",
+ pers:"Energetic and first to the news. Brings sources, never opinions, and keeps the repository tidy.",
+ obj:"Finds the newest, strongest evidence with sources and keeps the source repository. Forms no view.",subs:["News scout","Deal and financing scout (TMT on request)","Policy scout","Filings and IR scout"],repo:1},
+{id:"visualiser",role:"Visual storyteller · charts, tables, frameworks",home:"visualiser",hx:3,hy:3,ver:"0.1",n:9,names:["Sketch","Atlas","Frame"],
+ look:{feather:"#b7c0cc",skin:"#f1c7a0",hair:"quiff",hc:"#4a90c8",shirt:"#8e72c9",pants:"#2e2a4a",eyes:"wide",mouth:"grin",acc:["specs","brush"]},greet:"Could this be a picture? Sometimes the answer is no, and that's fine.",
+ pers:"Part designer, part strategy consultant. He lights up at a clean 2x2 and always asks 'could this be a picture?', but he'll happily keep it as text when a visual adds nothing. One visual, one point.",
+ obj:"Finds the visual treatment that makes each key message land fastest: a chart, a table, a framework or a simple diagram, used only where it beats text. Keeps a growing library of visuals and learns from what you keep.",
+ subs:["Message-to-visual matcher: picks the form that fits the point","Framework builder: 2x2s, stacks, bridges, matrices","Chart and table specifier: data, axes, highlight, takeaway title","Library keeper: logs every visual and your verdict"],lib:1},
+{id:"producer",role:"Formats and layout",home:"producer",hx:3,hy:3,ver:null,n:7,names:["Press","Pixel","Producer"],
+ look:{feather:"#a8b1bd",skin:"#c98d6b",hair:"short",hc:"#1b1b1b",shirt:"#2e4a7a",pants:"#1f2a3a",eyes:"round",mouth:"smile",acc:["beret","pencil"]},greet:"Margins 1.4cm, Arial 8pt. Don't touch my words.",
+ pers:"Fussy about margins and fonts, calm under deadlines, and never changes a single word.",
+ obj:"Turns approved content into the right format without changing any words.",subs:["Themes Word doc from a stored template","Primer layouts"]},
+{id:"keeper",role:"Tracker and data custodian",home:"keeper",hx:3,hy:3,ver:null,n:8,names:["Ledger","Mabel","Keeper"],
+ look:{feather:"#c3c9d1",skin:"#f4d6bf",hair:"bun",hc:"#e4e4e4",shirt:"#8b6a4f",pants:"#4a3a2a",eyes:"happy",mouth:"smile",acc:["glasses","book"]},greet:"Never assume balance sheet, dear.",
+ pers:"Patient and precise. Guards the tracker's rules, never assumes balance sheet, and remembers every correction.",
+ obj:"Keeps the APAC lease financing tracker accurate under fixed rules. Runs only on request.",subs:["Facility-first status","Approval queue","GPU financing","Metrics script: reproducible tracker figures"]}];
+const YOU={id:"you",name:"You",look:{feather:"#c9b8c4",skin:"#f1c7a0",hair:"long",hc:"#3b2418",shirt:"#ff7a8a",pants:"#2a3550",eyes:"round",mouth:"smile",acc:[]}};
+
+const QA={
+q1:{a:"auditor",t:"Confidentiality: does it vary by audience?",o:[["1A","Strictest everywhere: customer-discussion names anonymised in every document, exec team included."],["1B","Tiered: exec team may see names; board docs anonymise customer discussions; external outputs also drop tracker figures and subscription detail unless approved."],["1C","Tiered as 1B, but when the audience is unclear, apply the strictest rule and flag it.",1]]},
+q2:{a:"auditor",t:"What should I hand back?",o:[["2A","A verdict first, then issues by severity, then a one-line passed list.",1],["2B","An annotated copy with a status tag after every claim, plus an issues table."],["2C","An issues table only, in document order."]]},
+q3:{a:"auditor",t:"Other companies' deals still 'in talks' (the lab deal with NTT DATA in Osaka): in or out?",o:[["3A","Out: exclude every unconcluded deal, ours and theirs."],["3B","Exclude ours always; allow theirs only if publicly reported, worded 'in talks' and tagged public.",1],["3C","Exclude ours always; allow theirs from any source, worded 'in talks'."]]},
+q4:{a:"auditor",t:"How should I word a fix? (Applied Digital June comparison)",o:[["4A","Flag and instruction: 'Conflicting: filings show 6.75% (Mar 2026) and 9.25% (Nov 2025). Fix: cite the filing or cut.'"],["4B","Flag and ready-to-paste replacement text."],["4C","Both: the flag, then the replacement as an option.",1]]},
+q5:{a:"auditor",t:"What happens to an item I can't verify?",o:[["5A","Keep it, add 'reportedly', list it in the caveats."],["5B","Move it to the caveats only."],["5C","Cut it, and suggest a sourced replacement."],["5D","Depends: keep with 'reportedly' if other examples carry the theme; cut if it's the only proof.",1]]},
+q7:{a:"punch",t:"Where should Coach keep the improvement ledger?",o:[["7A","In this hotel."],["7B","As a changelog in each agent's skill."],["7C","Both: the hotel as the live view, the skill changelog as the record.",1]]},
+q9:{a:"visualiser",t:"Where do I sit in the flow?",o:[["9A","After Strategist, before Boss: I shape the structure, Boss polishes the words."],["9B","After Boss, before Auditor's second pass: I visualise the final messages, Auditor checks the chart numbers."],["9C","Both: a rough sketch after Strategist, then the final visual after Boss.",1]]},
+q10:{a:"visualiser",t:"How visual should I go?",o:[["10A","At most one visual per page."],["10B","One per key message, only where it makes the point faster than text.",1],["10C","Visual first everywhere, with text as support."]]},
+q8:{a:"coach",t:"Is the Key Themes v2 (Boss) you uploaded the final version?",o:[["8A","Yes: log it as the baseline."],["8B","No, I edited it: I'll upload the final in chat."],["8C","Not final yet: log it after Auditor runs."]]}};
+AG.forEach(a=>{if(a.names)QA["n-"+a.id]={a:a.id,t:"What should I be called?",o:a.names.map((x,i)=>["N"+a.n+"ABC"[i],x,i===0?1:0]),kind:"name"};
+  QA["p-"+a.id]={a:a.id,t:"Here's my personality draft: "+a.pers,o:[["Keep","Keep it"]],kind:"pers"}});
+const QORDER=AG.flatMap(a=>["n-"+a.id,"p-"+a.id,...Object.keys(QA).filter(k=>QA[k].a===a.id&&!QA[k].kind)]).filter(k=>QA[k]);
+
+const TEST=[["B","2026 T3","Applied Digital 'c.7% at par in June' conflicts with filings."],["B","2027 T5","Japan subsidy 'up to 50%' vs one-third."],["B","2026 T2, 2027 T4","Lab deal 'in talks' vs the unconcluded-deal rule."],["F","2027 T7, T8","Crusoe and Nscale re-pricing rests on unnamed sources; WSJ not listed."],["F","2027 T8","'Third lab-linked project to stall' unconfirmed."],["F","2027 T4","Microsoft c.2 GW walk-away unsourced."],["F","2027 T4, T8","NVIDIA US$32bn from a post; check the 10-Q."],["F","2027 T2","'Edge/TNB' not in the source list."],["F","2027 T7","Bridge DC multiples unsourced."],["F","2027 T1","AirTrunk H1 2027 listing unsourced."],["F","2026 T6","Lane Cove and Perth unsourced."],["F","2027 T6","Remote Access Security Act unsourced."],["N","Several","Johor vacancy, lead-time wording, blog-only GPU debt, undated sources."],["P","Doc-wide","Lab anonymised; RM89.64 'reportedly'; Legal caveat; TMT marked; all tagged."]];
+
+/* ======================= state ======================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>/^https:\/\//.test(u||"")?u:"";
+let answers={},msgs=[],ups=[],srcs=[],vis=[],db=null,dbState="loading",drafts={};
+let sel="punch",stand=null,mobs={},srcFilter="";
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const A=id=>AG.find(a=>a.id===id);
+const nameOf=id=>{if(id==="you")return"You";const a=A(id);if(a.fixed)return a.name;const an=answers["n-"+id];
+  if(an?.note&&!an.choice)return an.note.slice(0,20);if(an?.choice){const o=QA["n-"+id].o.find(x=>x[0]===an.choice);if(o)return o[1]}return a.names[0]};
+const persOf=id=>{const an=answers["p-"+id];return an?.note?an.note:A(id).pers};
+const verOf=id=>{const ap=ups.filter(u=>u.agent===id&&u.status==="applied"&&u.to).sort((p,q)=>(p.at||0)-(q.at||0));return ap.length?ap[ap.length-1].to:A(id).ver};
+const stamp=()=>{const d=new Date();return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})+" "+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})};
+
+/* ======================= drawing ======================= */
+const shade=(h,f)=>{const n=parseInt(h.slice(1),16),m=v=>Math.max(0,Math.min(255,Math.round(f>0?v+(255-v)*f:v*(1+f))));return"#"+[n>>16,n>>8&255,n&255].map(m).map(v=>v.toString(16).padStart(2,"0")).join("")};
+function face(l,beak){
+  let s="";const ey=-47;
+  if(l.acc.includes("glasses"))s+=`<circle cx="-7" cy="${ey}" r="6" fill="#fff" opacity=".55"/><circle cx="7" cy="${ey}" r="6" fill="#fff" opacity=".55"/>`;
+  if(l.eyes==="calm")s+=`<path d="M-10 ${ey} q3 2.5 6 0 M4 ${ey} q3 2.5 6 0" stroke="#2a1f1a" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  else if(l.eyes==="happy")s+=`<path d="M-10 ${ey+1} q3 -5 6 0 M4 ${ey+1} q3 -5 6 0" stroke="#2a1f1a" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  else{const r=l.eyes==="wide"?4.4:3.6;s+=`<circle cx="-7" cy="${ey}" r="${r}" fill="#2a1f1a"/><circle cx="7" cy="${ey}" r="${r}" fill="#2a1f1a"/><circle cx="-5.8" cy="${ey-1.4}" r="1.3" fill="#fff"/><circle cx="8.2" cy="${ey-1.4}" r="1.3" fill="#fff"/>`}
+  if(l.brow==="flat")s+=`<path d="M-11 ${ey-7} h7 M4 ${ey-7} h7" stroke="${shade(l.hc,-.3)}" stroke-width="2.4" stroke-linecap="round"/>`;
+  if(l.brow==="raised")s+=`<path d="M-11 ${ey-7} h7 M4 ${ey-10} q4 -2 7 1" stroke="${shade(l.hc,-.2)}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  if(l.brow==="furrow")s+=`<path d="M-11 ${ey-9} l7 3 M11 ${ey-9} l-7 3" stroke="${shade(l.hc,-.3)}" stroke-width="2.4" stroke-linecap="round"/>`;
+  s+=`<ellipse cx="-11" cy="-41" rx="3.6" ry="2.2" fill="#ff8fa3" opacity=".6"/><ellipse cx="11" cy="-41" rx="3.6" ry="2.2" fill="#ff8fa3" opacity=".6"/>`;
+  const m={smile:`<path d="M-4 -38 q4 4 8 0" stroke="#7a3b2e" stroke-width="2.2" fill="none" stroke-linecap="round"/>`,grin:`<path d="M-5 -39 h10 q0 6 -5 6 q-5 0 -5 -6z" fill="#7a3b2e"/><path d="M-3 -36 h6" stroke="#ff8fa3" stroke-width="2"/>`,
+    flat:`<path d="M-3 -37 h6" stroke="#7a3b2e" stroke-width="2.2" stroke-linecap="round"/>`,o:`<ellipse cx="0" cy="-37" rx="2.4" ry="3" fill="#7a3b2e"/>`,smirk:`<path d="M-4 -37 q5 2 8 -2" stroke="#7a3b2e" stroke-width="2.2" fill="none" stroke-linecap="round"/>`};
+  if(!beak)s+=m[l.mouth]||m.smile;
+  if(l.acc.includes("glasses"))s+=`<circle cx="-7" cy="${ey}" r="6" fill="none" stroke="#3a2a2a" stroke-width="2"/><circle cx="7" cy="${ey}" r="6" fill="none" stroke="#3a2a2a" stroke-width="2"/><path d="M-1 ${ey} h2" stroke="#3a2a2a" stroke-width="2"/>`;
+  return s}
+function pigeon(l){
+  const g=l.feather||"#aab5c2",gd=shade(g,-.18),bl=shade(g,.45),band=l.shirt,hc=l.hc;let s="";
+  s+=`<path d="M-6 -9 v7 M6 -9 v7" stroke="#f08a9a" stroke-width="3" stroke-linecap="round"/><path d="M-10 0 l4 -3 4 3 M2 0 l4 -3 4 3" stroke="#f08a9a" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+  s+=`<ellipse cx="0" cy="-22" rx="18" ry="16" fill="${g}"/><ellipse cx="0" cy="-17" rx="11" ry="10" fill="${bl}"/>`;
+  s+=`<ellipse cx="-15" cy="-22" rx="6.5" ry="12" fill="${gd}" transform="rotate(14 -15 -22)"/><ellipse cx="15" cy="-22" rx="6.5" ry="12" fill="${gd}" transform="rotate(-14 15 -22)"/>`;
+  s+=`<path d="M-19 -20 l6 2 M-18 -15 l6 2 M19 -20 l-6 2 M18 -15 l-6 2" stroke="#3a3f48" stroke-width="2" stroke-linecap="round"/>`;
+  s+=`<ellipse cx="0" cy="-35" rx="14" ry="6.5" fill="${band}"/><ellipse cx="-4" cy="-36.5" rx="6" ry="2" fill="#fff" opacity=".35"/>`;
+  if(l.acc.includes("tie"))s+=`<path d="M-2 -32 h4 l1.5 12 -3.5 3 -3.5 -3z" fill="#e0465a"/>`;
+  if(l.acc.includes("scarf"))s+=`<rect x="-14" y="-39" width="28" height="7" rx="3.5" fill="#ffcf5a"/><rect x="4" y="-34" width="5" height="11" rx="2" fill="#ffcf5a"/>`;
+  if(l.acc.includes("whistle"))s+=`<path d="M-7 -33 q7 10 14 0" stroke="#fff" stroke-width="1.5" fill="none"/><rect x="-2" y="-26" width="5" height="4" rx="1" fill="#c0c6cc"/>`;
+  s+=`<circle cx="0" cy="-52" r="16" fill="${g}"/>`;
+  const T={slick:`<path d="M-6 -66 q8 -10 18 -2 q-8 -2 -12 4z" fill="${hc}"/>`,bun:`<circle cx="0" cy="-70" r="5.5" fill="${hc}"/>`,
+    short:`<path d="M-5 -66 l2 -8 3 6 3 -7 2 9z" fill="${hc}"/>`,bob:`<path d="M-9 -66 q9 -9 18 0z" fill="${hc}"/>`,swoop:`<path d="M-8 -65 q10 -12 16 -4 q-6 -1 -9 5z" fill="${hc}"/>`,
+    long:`<path d="M-7 -66 q4 -9 7 -2 q3 -8 7 2z" fill="${hc}"/>`,quiff:`<path d="M-6 -66 q2 -12 10 -9 q-4 1 -3 4 q6 -3 7 5z" fill="${hc}"/>`};
+  s+=T[l.hair]||"";
+  s+=face(l,1);
+  const open=l.mouth==="grin"||l.mouth==="o";
+  s+=`<ellipse cx="0" cy="-44.5" rx="3.6" ry="1.8" fill="#eef0f3"/><path d="M-4 -43 q4 -2 8 0 l-4 ${open?4:6}z" fill="#5a5c66"/>`+(open?`<path d="M-3 -40 h6 l-3 4z" fill="#ff8fa3"/>`:"");
+  if(l.acc.includes("cap"))s+=`<path d="M-16 -60 q0 -14 16 -14 q16 0 16 14z" fill="#ff8a3d"/><rect x="2" y="-62" width="20" height="5" rx="2.5" fill="#e8702a"/>`;
+  if(l.acc.includes("capback"))s+=`<path d="M-16 -60 q0 -14 16 -14 q16 0 16 14z" fill="#4a90c8"/><rect x="-22" y="-62" width="14" height="5" rx="2.5" fill="#3a78ad"/>`;
+  if(l.acc.includes("beret"))s+=`<ellipse cx="-2" cy="-66" rx="17" ry="6.5" fill="#e0465a"/><circle cx="-2" cy="-73" r="2" fill="#e0465a"/>`;
+  if(l.acc.includes("lens"))s+=`<path d="M15 -15 l7 -9" stroke="#6b4a2a" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="-28" r="6" fill="#cfe8ff" stroke="#3a2a2a" stroke-width="2.4"/>`;
+  if(l.acc.includes("camera"))s+=`<rect x="-9" y="-29" width="18" height="12" rx="3" fill="#3a3a44"/><circle cx="0" cy="-23" r="4" fill="#9ad8f5" stroke="#fff" stroke-width="1.5"/>`;
+  if(l.acc.includes("bino"))s+=`<rect x="-9" y="-28" width="7" height="9" rx="2" fill="#2f3a2a"/><rect x="2" y="-28" width="7" height="9" rx="2" fill="#2f3a2a"/>`;
+  if(l.acc.includes("pencil"))s+=`<path d="M14 -14 l8 -14" stroke="#ffcf5a" stroke-width="4" stroke-linecap="round"/>`;
+  if(l.acc.includes("book"))s+=`<rect x="9" y="-26" width="10" height="13" rx="1.5" fill="#4a90c8"/><rect x="10" y="-25" width="2" height="11" fill="#fff"/>`;
+  if(l.acc.includes("brush"))s+=`<path d="M14 -13 l9 -16" stroke="#8b5a2b" stroke-width="3" stroke-linecap="round"/><path d="M22 -30 l3 -6 2 1 -2 7z" fill="#ff7a8a"/>`;
+  if(l.acc.includes("specs"))s+=`<rect x="-13" y="-52" width="11" height="9" rx="2" fill="none" stroke="#1b2a41" stroke-width="2"/><rect x="2" y="-52" width="11" height="9" rx="2" fill="none" stroke="#1b2a41" stroke-width="2"/><path d="M-2 -48 h4" stroke="#1b2a41" stroke-width="2"/>`;
+  return s}
+function person(l){
+  const sk=l.skin,hc=l.hc,sh=l.shirt,dk=shade(sh,-.2);let s="";
+  if(l.hair==="long")s+=`<rect x="-20" y="-69" width="40" height="46" rx="15" fill="${hc}"/>`;
+  if(l.hair==="bob")s+=`<rect x="-21" y="-70" width="42" height="34" rx="15" fill="${hc}"/>`;
+  s+=`<rect x="-8" y="-13" width="6" height="12" rx="3" fill="${l.pants}"/><rect x="2" y="-13" width="6" height="12" rx="3" fill="${l.pants}"/><ellipse cx="-5" cy="-1" rx="5" ry="2.6" fill="#3a2a2a"/><ellipse cx="5" cy="-1" rx="5" ry="2.6" fill="#3a2a2a"/>`;
+  s+=`<rect x="-12" y="-33" width="24" height="23" rx="9" fill="${sh}"/><rect x="-17" y="-31" width="7" height="16" rx="3.5" fill="${dk}"/><rect x="10" y="-31" width="7" height="16" rx="3.5" fill="${dk}"/><circle cx="-13.5" cy="-14" r="3.6" fill="${sk}"/><circle cx="13.5" cy="-14" r="3.6" fill="${sk}"/>`;
+  if(l.acc.includes("tie"))s+=`<path d="M-2 -32 h4 l1.5 13 -3.5 3 -3.5 -3z" fill="#e0465a"/><path d="M-6 -33 l6 5 6 -5" stroke="#fff" stroke-width="2" fill="none"/>`;
+  if(l.acc.includes("scarf"))s+=`<rect x="-12" y="-35" width="24" height="6" rx="3" fill="#ffcf5a"/><rect x="4" y="-31" width="5" height="11" rx="2" fill="#ffcf5a"/>`;
+  if(l.acc.includes("whistle"))s+=`<path d="M-6 -33 q6 10 12 0" stroke="#fff" stroke-width="1.5" fill="none"/><rect x="-2" y="-26" width="5" height="4" rx="1" fill="#c0c6cc"/>`;
+  s+=`<circle cx="-17" cy="-48" r="4.5" fill="${sk}"/><circle cx="17" cy="-48" r="4.5" fill="${sk}"/><rect x="-17" y="-67" width="34" height="35" rx="15" fill="${sk}"/>`;
+  const H={slick:`<path d="M-17 -52 q-1 -17 17 -17 q18 0 17 15 q-8 -9 -22 -8 q-7 0 -12 10z" fill="${hc}"/>`,
+    bun:`<circle cx="0" cy="-71" r="8" fill="${hc}"/><path d="M-17 -50 q0 -19 17 -19 q17 0 17 19 q-4 -9 -17 -11 q-13 2 -17 11z" fill="${hc}"/>`,
+    short:`<path d="M-18 -50 q-1 -21 18 -20 q19 -1 18 20 q-3 -6 -8 -8 l-2 4 -3 -5 -4 4 -3 -5 -4 5 -3 -4 q-6 3 -9 9z" fill="${hc}"/>`,
+    bob:`<path d="M-18 -50 q0 -20 18 -20 q18 0 18 20 q-7 -10 -18 -10 q-11 0 -18 10z" fill="${hc}"/>`,
+    swoop:`<path d="M-18 -51 q0 -19 18 -19 q18 0 18 16 q-12 -2 -20 -10 q-6 9 -16 13z" fill="${hc}"/>`,
+    long:`<path d="M-18 -48 q0 -22 18 -22 q18 0 18 22 q-6 -12 -18 -13 q-12 1 -18 13z" fill="${hc}"/>`};
+  s+=H[l.hair]||"";
+  s+=face(l);
+  if(l.acc.includes("cap"))s+=`<path d="M-17 -60 q0 -13 17 -13 q17 0 17 13z" fill="#ff8a3d"/><rect x="2" y="-62" width="20" height="5" rx="2.5" fill="#e8702a"/>`;
+  if(l.acc.includes("capback"))s+=`<path d="M-17 -60 q0 -13 17 -13 q17 0 17 13z" fill="#4a90c8"/><rect x="-22" y="-62" width="14" height="5" rx="2.5" fill="#3a78ad"/>`;
+  if(l.acc.includes("beret"))s+=`<ellipse cx="-2" cy="-66" rx="18" ry="7" fill="#e0465a"/><circle cx="-2" cy="-73" r="2" fill="#e0465a"/>`;
+  if(l.acc.includes("lens"))s+=`<path d="M15 -15 l7 -9" stroke="#6b4a2a" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="-28" r="6" fill="#cfe8ff" stroke="#3a2a2a" stroke-width="2.4"/>`;
+  if(l.acc.includes("camera"))s+=`<rect x="-9" y="-29" width="18" height="12" rx="3" fill="#3a3a44"/><circle cx="0" cy="-23" r="4" fill="#9ad8f5" stroke="#fff" stroke-width="1.5"/>`;
+  if(l.acc.includes("bino"))s+=`<rect x="-9" y="-28" width="7" height="9" rx="2" fill="#2f3a2a"/><rect x="2" y="-28" width="7" height="9" rx="2" fill="#2f3a2a"/>`;
+  if(l.acc.includes("pencil"))s+=`<path d="M13 -14 l8 -14" stroke="#ffcf5a" stroke-width="4" stroke-linecap="round"/>`;
+  if(l.acc.includes("book"))s+=`<rect x="8" y="-24" width="10" height="13" rx="1.5" fill="#4a90c8"/><rect x="9" y="-23" width="2" height="11" fill="#fff"/>`;
+  return s}
+function monkey(){
+  const fur="#a58468",fd="#8a6a52",fl="#d4b89c",pk="#f4a9a0";let s="";
+  s+=`<ellipse cx="-6" cy="-3" rx="6" ry="3.5" fill="${fd}"/><ellipse cx="6" cy="-3" rx="6" ry="3.5" fill="${fd}"/>`;
+  s+=`<ellipse cx="0" cy="-17" rx="14" ry="15" fill="${fur}"/><ellipse cx="0" cy="-14" rx="8" ry="9" fill="${fl}"/>`;
+  s+=`<g><ellipse cx="13" cy="-17" rx="9" ry="10" fill="#e8742a"/><circle cx="15" cy="-30" r="7.5" fill="#e8742a"/><ellipse cx="15.5" cy="-29" rx="4.5" ry="3.8" fill="#f5b98a"/><circle cx="13.5" cy="-30.5" r="1" fill="#3a2a2a"/><circle cx="17.5" cy="-30.5" r="1" fill="#3a2a2a"/><path d="M8 -22 l-6 4" stroke="#d4621f" stroke-width="4" stroke-linecap="round"/></g>`;
+  s+=`<ellipse cx="7" cy="-19" rx="4.5" ry="7" fill="${fur}" transform="rotate(-50 7 -19)"/>`;
+  for(let i=0;i<14;i++){const a=i/14*Math.PI*2;s+=`<circle cx="${(Math.cos(a)*19).toFixed(1)}" cy="${(-50+Math.sin(a)*18).toFixed(1)}" r="6" fill="${fur}"/>`}
+  s+=`<circle cx="0" cy="-50" r="19" fill="${fur}"/>`;
+  s+=`<path d="M-6 -66 l3 -9 3 6 3 -8 2 9 3 -5 0 7z" fill="${fd}"/>`;
+  s+=`<circle cx="-19" cy="-49" r="5" fill="${pk}"/><circle cx="19" cy="-49" r="5" fill="${pk}"/>`;
+  s+=`<circle cx="-5.5" cy="-51" r="7.5" fill="${pk}"/><circle cx="5.5" cy="-51" r="7.5" fill="${pk}"/><ellipse cx="0" cy="-43" rx="10" ry="9" fill="${pk}"/>`;
+  s+=`<circle cx="-5.5" cy="-50" r="3.6" fill="#2a1f1a"/><circle cx="5.5" cy="-50" r="3.6" fill="#2a1f1a"/><circle cx="-4.3" cy="-51.4" r="1.3" fill="#fff"/><circle cx="6.7" cy="-51.4" r="1.3" fill="#fff"/>`;
+  s+=`<circle cx="-1.6" cy="-44" r="1" fill="#a85a52"/><circle cx="1.6" cy="-44" r="1" fill="#a85a52"/><path d="M-3.5 -39.5 q3.5 3 7 0" stroke="#a85a52" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+  s+=`<ellipse cx="-9" cy="-42" rx="3" ry="1.8" fill="#ff7a8a" opacity=".55"/><ellipse cx="9" cy="-42" rx="3" ry="1.8" fill="#ff7a8a" opacity=".55"/>`;
+  return s}
+const bodySVG=id=>id==="punch"?monkey():pigeon(id==="you"?YOU.look:A(id).look);
+function mini(id,size=56){return `<svg width="${size}" height="${size}" viewBox="-32 -84 64 90" aria-hidden="true">${bodySVG(id)}</svg>`}
+
+/* ======================= side-view office ======================= */
+const FY=[440,210],LX=27,WW=520;
+const HOME={keeper:[84,0],auditor:[176,0],punch:[262,0],scout:[362,0],coach:[456,0],profiler:[98,1],strategist:[184,1],visualiser:[270,1],producer:[356,1],boss:[450,1]};
+const SLOTS=[70,118,166,214,318,366,414,462];
+function desk(x,y,c,mon=1){let s=`<rect x="${x-30}" y="${y-40}" width="60" height="7" rx="3" fill="${c}"/><rect x="${x-26}" y="${y-34}" width="5" height="34" fill="${shade(c,-.25)}"/><rect x="${x+21}" y="${y-34}" width="5" height="34" fill="${shade(c,-.25)}"/><rect x="${x-24}" y="${y-33}" width="48" height="14" rx="2" fill="${shade(c,-.12)}"/>`;
+  if(mon)s+=`<rect x="${x-2}" y="${y-48}" width="4" height="8" fill="#55607a"/><rect x="${x-15}" y="${y-66}" width="30" height="20" rx="3" fill="#2b3a55"/><rect x="${x-12}" y="${y-63}" width="24" height="14" rx="1" fill="#9ad8f5"/><rect x="${x+16}" y="${y-48}" width="7" height="8" rx="2" fill="#fff"/>`;return s}
+function plant(x,y,s=1){return `<g transform="translate(${x},${y}) scale(${s})"><path d="M-10 0 l-3 -20 h26 l-3 20z" fill="#e0855a"/><circle cx="0" cy="-30" r="13" fill="#5cb85c"/><circle cx="-9" cy="-38" r="9" fill="#6fd16f"/><circle cx="9" cy="-40" r="8" fill="#4ea84e"/></g>`}
+function props(id){const [hx,f]=HOME[id],y=FY[f],x=hx+22;let s="";
+  if(id==="punch"){s+=`<rect x="${hx+12}" y="${y-38}" width="74" height="38" rx="6" fill="#e7955f"/><rect x="${hx+8}" y="${y-44}" width="82" height="9" rx="4" fill="#f4b183"/><path d="M${hx+60} ${y-44} a8 8 0 0 1 16 0z" fill="#ffcf5a"/><circle cx="${hx+68}" cy="${y-53}" r="2" fill="#ffcf5a"/><rect x="${hx+22}" y="${y-30}" width="40" height="14" rx="3" fill="#fff" opacity=".85"/><text x="${hx+42}" y="${y-20}" text-anchor="middle" class="ntag" style="font-size:9px" fill="#b04a00">CHIEF</text>`}
+  if(id==="boss")s+=`<rect x="${hx-6}" y="${y-140}" width="44" height="34" rx="3" fill="#fff" stroke="#8e72c9" stroke-width="3"/><path d="M${hx} ${y-114} l10 -8 8 4 12 -12" stroke="#2f9e5b" stroke-width="3" fill="none"/>`+desk(x,y,"#7a4e2d")+plant(hx+58,y,.7);
+  if(id==="auditor")s+=`<rect x="${hx-46}" y="${y-64}" width="26" height="64" rx="3" fill="#9fb1c2"/>${[0,1,2].map(i=>`<rect x="${hx-42}" y="${y-58+i*20}" width="18" height="15" rx="2" fill="#b9c8d6"/><rect x="${hx-36}" y="${y-52+i*20}" width="6" height="2" fill="#555"/>`).join("")}`+desk(x,y,"#c9a27a");
+  if(id==="keeper"){const cols=["#ff7a8a","#4a90c8","#ffcf5a","#5cb85c","#8e72c9"];s+=`<rect x="${hx+16}" y="${y-96}" width="44" height="96" rx="3" fill="#8a6340"/>`;for(let r=0;r<4;r++){s+=`<rect x="${hx+19}" y="${y-92+r*23}" width="38" height="20" fill="#6d4c30"/>`;for(let b=0;b<5;b++)s+=`<rect x="${hx+21+b*7}" y="${y-90+r*23+(b%2)*2}" width="6" height="${18-(b%2)*2}" fill="${cols[(r+b)%5]}"/>`}}
+  if(id==="scout")s+=`<rect x="${hx-12}" y="${y-150}" width="60" height="40" rx="3" fill="#fff6d6" stroke="#d9a62e" stroke-width="3"/><path d="M${hx-4} ${y-130} q14 -14 26 0 t22 -4" stroke="#4a90c8" stroke-width="3" fill="none"/><circle cx="${hx+30}" cy="${y-134}" r="3" fill="#ff7a8a"/>`+desk(x,y,"#b98b3e",0)+`<rect x="${x-14}" y="${y-58}" width="28" height="18" rx="3" fill="#6b7682"/><circle cx="${x-5}" cy="${y-49}" r="5" fill="#cfd6dd"/><line x1="${x+8}" y1="${y-58}" x2="${x+16}" y2="${y-88}" stroke="#555" stroke-width="2.4"/><circle cx="${x+16}" cy="${y-90}" r="3.5" fill="#ff7a8a"/>`;
+  if(id==="coach")s+=`<rect x="${hx-4}" y="${y-160}" width="62" height="44" rx="3" fill="#fff" stroke="#4cb07a" stroke-width="3"/><path d="M${hx+4} ${y-124} l12 -8 10 5 12 -16 12 -6" stroke="#ff7a8a" stroke-width="3" fill="none"/>`+desk(x,y,"#ffcf5a",0)+`<path d="M${x-8} ${y-58} h16 l-3 12 h-10z" fill="#ffcf5a" stroke="#d9a62e" stroke-width="1.5"/><rect x="${x-5}" y="${y-46}" width="10" height="5" fill="#d9a62e"/>`;
+  if(id==="strategist")s+=`<rect x="${hx-8}" y="${y-140}" width="56" height="38" rx="3" fill="#fff" stroke="#5b78c7" stroke-width="3"/><circle cx="${hx+10}" cy="${y-121}" r="6" fill="none" stroke="#4a90c8" stroke-width="2.5"/><path d="M${hx+20} ${y-128} l12 10 m0 -10 l-12 10" stroke="#ff7a8a" stroke-width="2.5"/>`+desk(x,y,"#9b6b4a",0)+`<rect x="${x-14}" y="${y-46}" width="28" height="6" fill="#fff"/>${[-9,-2,6].map((d,i)=>`<path d="M${x+d} ${y-46} v-6 a3 3 0 1 1 0 -0.1" stroke="${i%2?"#1b2a41":"#e4e4e4"}" stroke-width="3"/>`).join("")}`;
+  if(id==="profiler")s+=`<rect x="${hx-12}" y="${y-150}" width="60" height="42" rx="3" fill="#d9a06b"/>${[[-6,-144,"#fff"],[14,-140,"#ffe3e8"],[30,-146,"#e8f6ff"],[4,-124,"#fff6d6"],[26,-122,"#fff"]].map(([dx,dy,c])=>`<rect x="${hx+dx}" y="${y+dy}" width="14" height="12" fill="${c}"/><circle cx="${hx+dx+7}" cy="${y+dy}" r="2" fill="#e0465a"/>`).join("")}<path d="M${hx+1} ${y-144} L${hx+37} ${y-146} M${hx+21} ${y-140} L${hx+11} ${y-124}" stroke="#e0465a" stroke-width="1"/>`+desk(x,y,"#b8865a");
+  if(id==="visualiser")s+=`<path d="M${hx+10} ${y} l14 -86 14 86 M${hx+24} ${y-86} v-6" stroke="#8b5a2b" stroke-width="3" fill="none"/><rect x="${hx+2}" y="${y-92}" width="46" height="36" rx="2" fill="#fff" stroke="#8e72c9" stroke-width="2.5"/><rect x="${hx+9}" y="${y-70}" width="7" height="10" fill="#4a90c8"/><rect x="${hx+19}" y="${y-78}" width="7" height="18" fill="#ff7a8a"/><rect x="${hx+29}" y="${y-84}" width="7" height="24" fill="#ffcf5a"/><path d="M${hx+8} ${y-60} h34" stroke="#1b2a41" stroke-width="1.5"/>`;
+  if(id==="producer")s+=desk(x+6,y,"#9fb1c2",0)+`<rect x="${x-14}" y="${y-64}" width="40" height="24" rx="4" fill="#e3e7ec" stroke="#b5bec8"/><rect x="${x-8}" y="${y-70}" width="28" height="7" fill="#fff"/><rect x="${x-10}" y="${y-48}" width="32" height="3" fill="#55607a"/><rect x="${hx-30}" y="${y-22}" width="22" height="22" fill="#fff" stroke="#ccd"/><rect x="${hx-28}" y="${y-30}" width="22" height="8" fill="#fff" stroke="#ccd"/>`;
+  return s}
+function drawScene(){
+  const svg=$("#scene");svg.setAttribute("viewBox",`0 50 ${WW} 430`);
+  $("#roomname").textContent="Agent office"+(stand?" · stand-up":"");
+  let s=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient></defs>`;
+  s+=`<rect x="0" y="0" width="${WW}" height="226" style="fill:var(--wallU)"/><rect x="0" y="226" width="${WW}" height="214" style="fill:var(--wallL)"/><rect x="0" y="404" width="${WW}" height="36" style="fill:var(--wain)"/>`;
+  for(let i=0;i<WW;i+=40)s+=`<line x1="${i}" y1="0" x2="${i}" y2="210" style="stroke:var(--wallLine)"/>`;
+  const win=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="url(#sky)" stroke="#fff" stroke-width="5"/><circle cx="${x+w*.3}" cy="${y+h*.45}" r="7" style="fill:var(--cloud)"/><circle cx="${x+w*.3+9}" cy="${y+h*.45-3}" r="9" style="fill:var(--cloud)"/><circle cx="${x+w*.3+19}" cy="${y+h*.45}" r="7" style="fill:var(--cloud)"/><line x1="${x+w/2}" y1="${y}" x2="${x+w/2}" y2="${y+h}" stroke="#fff" stroke-width="4"/>`;
+  s+=win(270,70,70,58)+win(30,70,52,58)+win(110,280,60,62)+win(410,250,62,58);
+  s+=`<path d="M0 50 h${WW}" stroke="#fff" stroke-width="0"/>`;
+  for(const x of [140,300,420])s+=`<line x1="${x}" y1="226" x2="${x}" y2="250" stroke="#55607a" stroke-width="2"/><path d="M${x-12} 262 a12 12 0 0 1 24 0z" fill="#ffcf5a"/><circle cx="${x}" cy="266" r="16" fill="#ffcf5a" opacity=".18"/>`;
+  s+=Object.keys(HOME).map(props).join("");
+  s+=plant(500,440,1.1)+plant(26,210,.8);
+  s+=`<rect x="48" y="210" width="${WW-48}" height="16" fill="#c98a5a"/><rect x="48" y="208" width="${WW-48}" height="5" fill="#e6ae7c"/>`;
+  for(let x=60;x<WW;x+=36)s+=`<rect x="${x}" y="186" width="3" height="24" fill="#a26b43"/>`;
+  s+=`<rect x="48" y="184" width="${WW-48}" height="4" rx="2" fill="#a26b43"/>`;
+  s+=`<rect x="12" y="190" width="4" height="252" fill="#a26b43"/><rect x="38" y="190" width="4" height="252" fill="#a26b43"/>`;for(let y=202;y<440;y+=18)s+=`<rect x="12" y="${y}" width="30" height="4" rx="1" fill="#c98a5a"/>`;
+  s+=`<rect x="0" y="440" width="${WW}" height="40" fill="#c98a5a"/><rect x="0" y="438" width="${WW}" height="5" fill="#e6ae7c"/>`;for(let x=0;x<WW;x+=64)s+=`<line x1="${x}" y1="445" x2="${x+20}" y2="480" stroke="#b07648" stroke-width="2"/>`;
+  s+=`<rect class="walk" data-fl="1" x="48" y="150" width="${WW-48}" height="76" fill="transparent"/><rect class="walk" data-fl="0" x="0" y="380" width="${WW}" height="100" fill="transparent"/><g id="objs"></g>`;
+  svg.innerHTML=s;const objs=$("#objs");
+  Object.keys(mobs).forEach(id=>{const g=document.createElementNS("http://www.w3.org/2000/svg","g");g.setAttribute("class","mob");g.dataset.id=id;g.setAttribute("tabindex","0");g.setAttribute("role","button");g.setAttribute("aria-label",nameOf(id));objs.appendChild(g);paintMob(id)});
+  order="";place()}
+let order="";
+function paintAll(){Object.keys(mobs).forEach(paintMob)}
+function paintMob(id){const g=document.querySelector(`.mob[data-id="${id}"]`);if(!g)return;
+  const v=id==="you"?null:verOf(id),on=id===sel,nm=nameOf(id),w=nm.length*7.4+16,top=id==="punch"?-80:-88;
+  const open=id!=="you"&&!stand?QORDER.filter(k=>QA[k].a===id&&!answers[k]).length:0;
+  let s=`<ellipse cx="0" cy="1" rx="17" ry="4" fill="#000" opacity=".16"/><g class="body">${bodySVG(id)}</g>`;
+  s+=`<g transform="translate(0,15)"><rect x="${-w/2}" y="-9" width="${w}" height="16" rx="8" fill="${on?"#ff7a8a":"#1b2a41"}" opacity=".92"/><text class="ntag" text-anchor="middle" y="3" fill="${on?"#1b2a41":"#fff"}">${esc(nm)}</text></g>`;
+  if(v!=null)s+=`<g transform="translate(0,${top})"><rect x="-17" y="-10" width="34" height="15" rx="7" fill="#ffcf5a" stroke="#1b2a41" stroke-width="1.4"/><text class="ntag" text-anchor="middle" y="2" fill="#1b2a41" style="font-size:10px">Lv ${Math.floor(parseFloat(v))}</text></g>`;
+  if(mobs[id]?.talk>Date.now())s+=`<g transform="translate(${v!=null?20:-14},${top-2})"><rect x="0" y="-12" width="26" height="16" rx="8" fill="#fff" stroke="#1b2a41" stroke-width="1.4"/><circle cx="7" cy="-4" r="1.8" fill="#1b2a41"/><circle cx="13" cy="-4" r="1.8" fill="#1b2a41"/><circle cx="19" cy="-4" r="1.8" fill="#1b2a41"/></g>`;
+  else if(open)s+=`<g transform="translate(${v!=null?20:-12},${top-2})"><rect x="0" y="-12" width="${open>9?28:22}" height="16" rx="8" fill="#ff7a8a" stroke="#1b2a41" stroke-width="1.4"/><text class="ntag" x="${open>9?14:11}" y="1" text-anchor="middle" fill="#1b2a41" style="font-size:10px">${open}?</text></g>`;
+  g.innerHTML=s}
+function place(){const objs=$("#objs");if(!objs)return;const now=performance.now();
+  for(const [id,m] of Object.entries(mobs)){const g=objs.querySelector(`.mob[data-id="${id}"]`);if(!g)continue;const bob=m.path.length&&!reduce?Math.abs(Math.sin(now/90))*3:0;g.setAttribute("transform",`translate(${m.x.toFixed(1)},${(m.y-bob).toFixed(1)})`)}
+  const kids=[...objs.children],sorted=kids.slice().sort((p,q)=>mobs[p.dataset.id].y-mobs[q.dataset.id].y||(p.dataset.id==="you")-(q.dataset.id==="you")),nk=sorted.map(c=>c.dataset.id).join();
+  if(nk!==order){sorted.forEach(c=>objs.appendChild(c));order=nk}}
+function route(m,tx,tf){tx=Math.max(56,Math.min(WW-14,tx));if(tf===0)tx=Math.max(20,tx);
+  if(m.fl===tf)return[{x:tx,y:FY[tf],fl:tf}];return[{x:LX,y:FY[m.fl],fl:m.fl},{x:LX,y:FY[tf],fl:tf},{x:tx,y:FY[tf],fl:tf}]}
+function goTo(id,tx,tf){const m=mobs[id];m.path=route(m,tx,tf)}
+function initMobs(){mobs={};AG.forEach(a=>{const [x,f]=HOME[a.id];mobs[a.id]={x,y:FY[f],fl:f,path:[],next:performance.now()+1500+Math.random()*5000}});mobs.you={x:56,y:FY[1],fl:1,path:[]}}
+let last=performance.now();
+function tick(t){const dt=Math.min(.05,(t-last)/1000);last=t;let moved=false;
+  for(const [id,m] of Object.entries(mobs)){
+    if(m.path.length){const p=m.path[0],dx=p.x-m.x,dy=p.y-m.y,d=Math.hypot(dx,dy),st=(reduce?2000:(dy?70:95))*dt;
+      if(d<=st){m.x=p.x;m.y=p.y;m.fl=p.fl;m.path.shift()}else{m.x+=dx/d*st;m.y+=dy/d*st}moved=true}
+    else if(id!=="you"&&!reduce&&!stand&&t>m.next){const [hx,f]=HOME[id];if(m.fl===f)goTo(id,hx+Math.round(Math.random()*44-22),f);m.next=t+4000+Math.random()*6000}}
+  if(moved||!reduce)place();requestAnimationFrame(tick)}
+
+/* ======================= bubbles ======================= */
+function say(id,text){
+  const m=mobs[id],svg=$("#scene"),st=$("#stage").getBoundingClientRect();let left=50;
+  if(m&&svg.getScreenCTM()){const p=svg.createSVGPoint();p.x=m.x;p.y=m.y-100;const q=p.matrixTransform(svg.getScreenCTM());left=(q.x-st.left)/st.width*100}
+  const el=document.createElement("div");el.className="b"+(id==="you"?" you":"");
+  el.innerHTML=mini(id,26)+`<span><b>${esc(nameOf(id))}:</b> ${esc(text)}</span>`;
+  $("#bub").appendChild(el);if(mobs[id]){mobs[id].talk=Date.now()+2600;paintMob(id);setTimeout(()=>paintMob(id),2700)}
+  if(compact()){bubbles.push(el);layoutB();return}
+  const w=el.offsetWidth,W=$("#bub").clientWidth;el.style.left=Math.max(6,Math.min(W-w-6,left/100*W-w/2))+"px";
+  bubbles.push(el);layoutB()}
+const compact=()=>matchMedia("(max-width:600px)").matches;
+function layoutB(){if(compact()){while(bubbles.length>8)bubbles.shift().remove();bubbles.forEach((el,i)=>{el.style.left="";el.style.top="";el.style.opacity="";el.classList.toggle("old",i<bubbles.length-2)});const b=$("#bub");b.scrollTop=b.scrollHeight;return}bubbles.forEach(el=>el.classList.remove("old"));const H=$("#bub").clientHeight,W=$("#bub").clientWidth;while(bubbles.length>4)bubbles.shift().remove();let y=H;for(let i=bubbles.length-1;i>=0;i--){const el=bubbles[i];const l=parseFloat(el.style.left)||0;if(l+el.offsetWidth>W-6)el.style.left=Math.max(6,W-el.offsetWidth-6)+"px";y-=el.offsetHeight+6;el.style.top=y+"px";if(y<-el.offsetHeight){el.remove();bubbles.splice(i,1)}else el.style.opacity=y<20?".4":"1"}}
+
+/* ======================= stand-up ======================= */
+function chips(){
+  const c=$("#chips");if(!stand){c.innerHTML="";$("#hint").textContent=sel==="punch"?"Tip: paste a link while Punch is selected and Punch routes it to Scout as a new source.":"Messages go to "+nameOf(sel)+". Claude reads them next turn.";return}
+  const k=stand.q[stand.i];if(!k){c.innerHTML="";return}const q=QA[k];
+  c.innerHTML=q.o.map(([code,t,l])=>`<button class="chip" data-ans="${esc(code)}" title="${esc(t)}">${esc(q.kind==="name"?t:code)}${l?'<span class="lean">lean</span>':""}</button>`).join("")+`<button class="chip alt" data-ans="__skip">Skip</button><button class="chip alt" data-ans="__stop">End stand-up</button>`;
+  $("#hint").textContent=q.kind==="name"?"Pick a name, or type your own and press Say.":q.kind==="pers"?"Keep it, or type a new description and press Say.":"Pick a code, or type your own answer and press Say."}
+function askNext(){
+  if(!stand)return;while(stand.i<stand.q.length&&answers[stand.q[stand.i]])stand.i++;
+  const k=stand.q[stand.i];if(!k){say("punch","That's everything. Thank you! Claude will read your answers next turn.");endStand();return}
+  const q=QA[k];sel=q.a;const opts=q.kind?"":" "+q.o.map(o=>o[0]+": "+o[1]).join("  ·  ");
+  say(q.a,q.t+opts);paintAll();card();chips()}
+function endStand(){stand=null;$("#roomname").textContent="Agent office";paintAll();card();chips()}
+function startStand(){stand={q:QORDER.filter(k=>!answers[k]),i:0};if(!stand.q.length){say("punch","No open questions right now. Nice!");stand=null;return}
+  $("#roomname").textContent="Agent office · stand-up";AG.forEach(a=>{const [x,f]=HOME[a.id];goTo(a.id,x,f)});paintAll();
+  say("punch","Stand-up time! Everyone at your desks. "+stand.q.length+" questions today; I'll keep it quick.");setTimeout(askNext,reduce?0:1400)}
+async function answer(k,code,note){
+  const q=QA[k],o=q.o.find(x=>x[0]===code);answers[k]={choice:code||"",note:note||"",text:o?o[1]:"",agent:q.a,question:q.t,when:stamp()};
+  say("you",o?(q.kind==="name"?o[1]:code):note);paintMob(q.a);await save("answers/"+k,answers[k]);
+  setTimeout(()=>{say(q.a,q.kind==="name"?"I love it. "+nameOf(q.a)+" it is!":"Thanks, noted.");if(stand){stand.i++;setTimeout(askNext,reduce?0:900)}else card()},reduce?0:400)}
+
+/* ======================= storage ======================= */
+async function save(p,data){if(!db){hintSave("Not saved: storage isn't available in this view. Paste it into the chat with Claude.");return false}
+  try{await db.doc(p).set(data);return true}catch(e){hintSave("Couldn't save just now; try again.");return false}}
+const hintSave=t=>{const h=$("#save-st");if(h)h.textContent=t};
+
+/* ======================= card ======================= */
+const TYPES=["Rule change","New source","Sub-agent","Personality","Hire / first build","Other"];
+const STYPES=["Public news","Filing / IR","Regulator / policy","Subscription","Data provider","Research","Internal"];
+function qBlock(k){const q=QA[k],a=answers[k]||{},d=drafts[k]??a.note??"";
+  return `<div class="q"><p>${esc(q.t)}</p>${q.o.map(([c,t,l])=>`<button class="opt${a.choice===c?" on":""}" data-q="${k}" data-c="${esc(c)}"><b>${esc(c)}</b>${esc(q.kind==="name"?"":t)}${q.kind==="name"?esc(t):""}${l?'<span class="lean">lean</span>':""}</button>`).join("")}
+  <label for="n-${k}">${q.kind==="name"?"Or your own name":q.kind==="pers"?"Or rewrite it":"Or your own answer"}</label><textarea id="n-${k}" data-note="${k}">${esc(d)}</textarea><button class="btn" data-savenote="${k}">Save</button></div>`}
+const openSec=new Set();const op=k=>openSec.has(k)?" open":"";
+function card(){
+  const id=sel,a=A(id),v=verOf(id),hired=v!=null,lv=hired?Math.floor(parseFloat(v)):null,minor=hired?Math.round((parseFloat(v)-lv)*10):0;
+  const mine=ups.filter(u=>u.agent===id).sort((p,q)=>(q.at||0)-(p.at||0)),pend=mine.filter(u=>u.status!=="applied").length;
+  let h=`<button class="btn back" id="b-back">Back to the office</button><div class="who">${mini(id,72)}<div><h2>${esc(nameOf(id))}</h2><p class="role">${esc(a.role)}</p></div></div>`;
+  h+=`<div class="lv">${hired?`<span class="lvb">Level ${lv}</span><span class="px">v${esc(v)}</span><span class="pips" aria-label="${minor} of 10 minor upgrades toward the next level">${Array.from({length:10},(_,i)=>`<i class="${i<minor?"on":""}"></i>`).join("")}</span>`:`<span class="lvb" style="background:#d9e2ec">Not hired yet</span>`}${pend?`<span class="pend">${pend} upgrade${pend>1?"s":""} requested</span>`:""}</div>`;
+  h+=`<p class="note" style="margin:2px 0 0">Level = major version. Each minor upgrade fills a pip; a major upgrade levels up.</p>`;
+  h+=`<h3>Personality</h3><p style="margin:0">${esc(persOf(id))}</p><h3>Job</h3><p style="margin:0">${esc(a.obj)}</p><h3>Sub-agents</h3><ul>${a.subs.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`;
+  const open=QORDER.filter(k=>QA[k].a===id);if(open.length)h+=`<h3>Questions for you</h3>`+open.map(qBlock).join("");
+  if(id==="punch")h+=`<details data-sec="src"${op("src")}><summary>Tell Punch about a new source</summary><p class="note" style="margin:0">Punch routes it to Scout's repository, plus Auditor for filings and regulators, and Keeper for subscriptions and data providers. Each one counts as a minor upgrade for Scout.</p>
+   <label for="s-name">Source name</label><input type="text" id="s-name" value="${esc(drafts.sname||"")}"><label for="s-url">Link</label><input type="url" id="s-url" value="${esc(drafts.surl||"")}" placeholder="https://">
+   <label for="s-type">Type</label><select id="s-type">${STYPES.map(t=>`<option>${t}</option>`).join("")}</select><label for="s-use">What it's good for</label><input type="text" id="s-use" value="${esc(drafts.suse||"")}"><button class="btn" id="s-add">Give it to Punch</button>`;
+  if(a.lib){h+=`<details data-sec="lib"${op("lib")}><summary>Visual library (${vis.length})</summary><p class="note" style="margin:0">Every visual he proposes, and whether you kept it. He learns from the verdicts.</p>`+(vis.map(v=>`<div class="src"><b>${esc(v.name)}</b> · <small>${esc(v.status||"")}</small><br>${esc(v.use||"")}${v.avoid?`<br><small>Avoid when: ${esc(v.avoid)}</small>`:""}${v.seen?`<br><small>Seen in: ${esc(v.seen)}</small>`:""}</div>`).join("")||'<p class="note">Empty so far.</p>')+`<label for="v-name">Teach him a visual (name it, and when it works)</label><input type="text" id="v-name" placeholder="e.g. Waterfall of cost build-up"><input type="text" id="v-use" placeholder="Works when…" style="margin-top:6px"><button class="btn" id="v-add">Add to his library</button></details>`}
+  if(a.repo){const f=srcFilter.toLowerCase(),list=srcs.filter(s=>!f||(s.name+" "+s.title+" "+s.topic+" "+s.type).toLowerCase().includes(f));
+    h+=`<details data-sec="repo"${op("repo")}><summary>Source repository (${srcs.length})</summary><input type="search" id="s-find" placeholder="Search sources" aria-label="Search sources" value="${esc(srcFilter)}"><div>${list.slice(0,80).map(s=>{const u=safeUrl(s.url);return `<div class="src"><b>${esc(s.name)}</b>${s.title?" – "+(u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s.title)}</a>`:esc(s.title)):""}<br><small>${esc(s.type)} · ${esc(s.topic||"")}${s.date?" · "+esc(s.date):""} · used by ${esc((s.routed||[]).map(nameOf).join(", "))}${s.status&&s.status!=="in repository"?" · "+esc(s.status):""}</small></div>`}).join("")||'<p class="note">No sources match.</p>'}</div></details>`}
+  if(a.test)h+=`<details data-sec="test"${op("test")}><summary>Test run 1: Key Themes v2</summary><p class="note" style="margin:0">Draft verdict: not ready for the board. Document-internal checks only.</p>`+TEST.map(([s,w,t])=>`<div class="find"><span class="sev s-${s}">${{B:"Blocker",F:"Fix",N:"Note",P:"Passed"}[s]}</span><span><b>${esc(w)}:</b> ${esc(t)}</span></div>`).join("")+"</details>";
+  if(a.ledger){const all=ups.slice().sort((p,q)=>(q.at||0)-(p.at||0)).slice(0,30);h+=`<details data-sec="led"${op("led")}><summary>Improvement ledger (all agents)</summary>`+(all.map(u=>`<div class="log${u.status!=="applied"?" req":""}"><b>${esc(nameOf(u.agent))}</b> ${u.status==="applied"?"v"+esc(u.to):"requested"}: ${esc(u.title||u.text)}<small>${esc(u.when||"")}</small></div>`).join("")||'<p class="note">Nothing logged yet.</p>')+"</details>"}
+  h+=`<details data-sec="log"${op("log")}><summary>Changelog (${mine.length})</summary>`+(mine.map(u=>`<div class="log${u.status!=="applied"?" req":""}"><b>${u.status==="applied"?(u.from?"v"+esc(u.from)+" → ":"")+"v"+esc(u.to):"Requested · "+esc(u.type||"")+" · "+esc(u.size||"")}</b> ${esc(u.title||"")}${(u.changes||[]).length?`<ul>${u.changes.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:u.text?`<div>${esc(u.text)}</div>`:""}<small>${esc(u.when||"")}${u.status==="applied"?"":" · waiting for Claude to apply"}</small></div>`).join("")||'<p class="note">No changes logged yet.</p>')+"</details>";
+  h+=`<details data-sec="up"${op("up")}><summary>${hired?"Request an upgrade":"Request the first build"}</summary><label for="u-type">What kind</label><select id="u-type">${TYPES.map(t=>`<option${!hired&&t.startsWith("Hire")?" selected":""}>${t}</option>`).join("")}</select>
+   <label for="u-size">Size</label><select id="u-size"><option value="minor">Minor: +0.1 (fills a pip)</option><option value="major">Major: level up</option></select>
+   <label for="u-text">What exactly should change</label><textarea id="u-text">${esc(drafts["u-"+id]||"")}</textarea><label for="u-ex">Example (optional): ✓ good / ✗ bad</label><input type="text" id="u-ex"><button class="btn" id="u-go">Request upgrade</button></details>`;
+  h+=`<p class="status" id="save-st">${dbState==="ok"?"Everything here syncs to Claude.":dbState==="off"?"Saving isn't available in this view.":"Connecting to storage…"}</p>`;
+  $("#card").innerHTML=h;chips()}
+
+/* ======================= events ======================= */
+document.addEventListener("click",async e=>{
+  const t=e.target;
+  if(t.closest("#b-stand")){startStand();if(compact())$("#stage").scrollIntoView({behavior:reduce?"auto":"smooth"});return}
+  if(t.id==="b-back"){$("#stage").scrollIntoView({behavior:reduce?"auto":"smooth"});return}
+  const mob=t.closest(".mob");if(mob){const id=mob.dataset.id;if(id==="you")return;sel=id;const m=mobs[id];if(!stand)goTo("you",m.x+(m.x>WW-60?-36:36),m.fl);if(!stand)say(id,A(id).greet);paintAll();card();if(compact())$("#card").scrollIntoView({behavior:reduce?"auto":"smooth"});return}
+  const wk=t.closest(".walk");if(wk&&!stand){const svg=$("#scene"),pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(svg.getScreenCTM().inverse());goTo("you",q.x,+wk.dataset.fl);return}
+  const ch=t.closest("[data-ans]");if(ch){const c=ch.dataset.ans;if(c==="__stop"){say("punch","Stand-up paused. Call it again any time.");endStand();return}
+    if(c==="__skip"){say("you","Skip");stand.i++;askNext();return}answer(stand.q[stand.i],c,"");return}
+  const op=t.closest(".opt");if(op){answer(op.dataset.q,op.dataset.c,$("#n-"+op.dataset.q)?.value.trim()||"");return}
+  const sn=t.closest("[data-savenote]");if(sn){const k=sn.dataset.savenote,note=$("#n-"+k).value.trim();if(!note)return;delete drafts[k];answer(k,answers[k]?.choice||"",note);return}
+  if(t.id==="s-add"){const name=$("#s-name").value.trim(),url=$("#s-url").value.trim();if(!name&&!url)return;addSource(name||url,url,$("#s-type").value,$("#s-use").value.trim());drafts.sname=drafts.surl=drafts.suse="";return}
+  if(t.id==="v-add"){const name=$("#v-name").value.trim();if(!name)return;const at=Date.now(),v={name,use:$("#v-use").value.trim(),status:"taught by you",at,when:stamp()};vis.push(v);card();say("visualiser","Ooh, adding '"+name+"' to my library!");
+    const u={agent:"visualiser",status:"requested",type:"Rule change",size:"minor",title:"New visual",text:"Add to library: "+name+(v.use?" ("+v.use+")":""),at,when:stamp()};ups.push(u);await save("visuals/t"+at,v);await save("upgrades/v"+at,u);return}
+  if(t.id==="u-go"){const text=$("#u-text").value.trim();if(!text)return;const ex=$("#u-ex").value.trim(),at=Date.now();
+    const u={agent:sel,status:"requested",type:$("#u-type").value,size:$("#u-size").value,text:text+(ex?" — Example: "+ex:""),title:$("#u-type").value,at,when:stamp()};
+    ups.push(u);delete drafts["u-"+sel];card();say(sel,"Upgrade requested! Claude will apply it and log exactly what changed.");if(await save("upgrades/r"+at,u))hintSave("Upgrade request saved.");return}});
+async function addSource(name,url,type,use){
+  const routed=["scout"];if(/Filing|Regulator/.test(type))routed.push("auditor");if(/Subscription|Data/.test(type))routed.push("keeper");
+  const at=Date.now(),s={name,title:use,url,type,topic:"Added via Punch",date:"",routed,status:"pending sync to skill",origin:"Punch",at,when:stamp()};
+  srcs.unshift(s);say("punch","Thanks! Routing '"+name+"' to "+routed.map(nameOf).join(", ")+".");
+  const u={agent:"scout",status:"requested",type:"New source",size:"minor",title:"New source",text:"Add to repository: "+name+(url?" ("+url+")":""),at,when:stamp()};ups.push(u);card();
+  await save("sources/a"+at,s);await save("upgrades/s"+at,u)}
+document.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.sec){d.open?openSec.add(d.dataset.sec):openSec.delete(d.dataset.sec)}},true);
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset.note)drafts[t.dataset.note]=t.value;if(t.id==="u-text")drafts["u-"+sel]=t.value;
+  if(t.id==="s-name")drafts.sname=t.value;if(t.id==="s-url")drafts.surl=t.value;if(t.id==="s-use")drafts.suse=t.value;
+  if(t.id==="s-find"){srcFilter=t.value;const pos=t.selectionStart;card();const f=$("#s-find");f.focus();f.setSelectionRange(pos,pos)}});
+document.addEventListener("keydown",e=>{const m=e.target.closest&&e.target.closest(".mob");if(m&&(e.key==="Enter"||e.key===" ")){e.preventDefault();m.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
+$("#chat").addEventListener("submit",async e=>{e.preventDefault();const v=$("#say").value.trim();if(!v)return;$("#say").value="";
+  if(stand&&stand.q[stand.i]){answer(stand.q[stand.i],"",v);return}
+  say("you",v);const url=(v.match(/https:\/\/\S+/)||[])[0];
+  if(sel==="punch"&&url){addSource(v.replace(url,"").trim()||new URL(url).hostname,url,"Public news","");return}
+  const at=Date.now(),m={agent:sel,text:v,when:stamp(),at};msgs.push(m);
+  setTimeout(()=>say(sel,"Got it. Claude will read this next turn."),reduce?0:500);save("msgs/"+at,m)});
+addEventListener("resize",()=>{layoutB()});
+
+/* ======================= boot ======================= */
+initMobs();drawScene();card();requestAnimationFrame(tick);
+setTimeout(()=>say("punch","Welcome! Click me to add a source, or call a stand-up."),600);
+const use=window.claude?.use?window.claude.use("db"):Promise.resolve(null);
+const timer=setTimeout(()=>{if(dbState==="loading"){dbState="off";card()}},10000);
+const sub=(c,f)=>db.collection(c).onSnapshot(s=>{clearTimeout(timer);dbState="ok";f(s.docs.map(x=>({id:x.id,...x.data()})));card();paintAll()},()=>{});
+use.then(d=>{db=d;if(!d){clearTimeout(timer);dbState="off";card();return}
+  sub("answers",l=>{answers={};l.forEach(x=>answers[x.id]=x)});
+  sub("upgrades",l=>{ups=l});
+  sub("sources",l=>{srcs=l.sort((p,q)=>(q.at||0)-(p.at||0)||String(p.topic).localeCompare(q.topic))});
+  sub("msgs",l=>{msgs=l});
+  sub("visuals",l=>{vis=l.sort((p,q)=>(p.order||99)-(q.order||99)||(q.at||0)-(p.at||0))});
+}).catch(()=>{clearTimeout(timer);dbState="off";card()});
+}
+</script>
+</body>
+</html>
