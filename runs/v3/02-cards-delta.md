@@ -7,7 +7,7 @@ Delta mode: v2 cards (`01-cards-v2-base.md`, 61 cards) plus trial 1 cards (`tria
 - **D2** [P] KKR and Singtel are taking full ownership of STT GDC at c.S$13.8bn (US$10.9bn) enterprise value · Verdict · https://www.verdict.co.uk/kkr-singtel-to-acquire-stt-gdc/ · Reported
 - **D3** [P] Bain sought a buyer for ≥40% of Bridge Data Centres at c.US$5bn valuation (Apr 2026) · https://invezz.com/ca/news/2026/04/23/bain-capital-eyes-dollar5b-valuation-in-bridge-data-centres-stake-sale/ · Reported
 - **D4** [P] Digital Edge explored a sale at up to c.US$10bn; PDG ran a strategic review for a minority sale · w.media · https://w.media/?p=39681 · Reported
-- **D5** [P] Blue Owl put the Stack APAC sale on hold after failing to agree valuation with a BlackRock-backed group (sought >US$30bn) · The Edge Malaysia · https://theedgemalaysia.com/node/829241 (Dec 2026) · Reported, check
+- **D5** [P] Blue Owl put the Stack APAC sale on hold after failing to agree valuation with a BlackRock-backed group (deal valued at US$20–25bn including debt, per The Edge, 10 Dec; corrected 16 Dec from ">US$30bn") · The Edge Malaysia · https://theedgemalaysia.com/node/829241 (Dec 2026) · Reported, check
 - **D6** [P] Q1 2026 DC M&A value c.US$16.5bn (White & Case) · https://mergers.whitecase.com/explorer/charticle/print/3699296 · Reported
 
 ## Lens 3 · Pricing and returns
