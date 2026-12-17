@@ -1,5 +1,5 @@
 {
- "title": "APAC Data Centre Key Themes 2026 and Predictions for 2027 (v3.5)",
+ "title": "APAC Data Centre Key Themes 2026 and Predictions for 2027 (v3.6)",
  "recap": {
   "heading": "2026: What we've seen",
   "lead": "Capital, power and delivery capability, rather than demand, separated the market in 2026: buyers kept pre-committing, but financing, location and valuations increasingly rewarded those who could prove delivery.",
@@ -127,10 +127,11 @@
       "Dec 2026"
      ],
      [
-      "Hyperscaler-anchored scale moves faster: SK's Ulsan AI campus with AWS is nearing 900 MW, according to SK's chairman",
-      "Korea Times",
-      "https://www.koreatimes.co.kr/business/tech-science/20260913/sk-chairman-says-ulsan-ai-data-center-expansion-nearing-900-megawatts",
-      "Sep 2026"
+      "Lab leases need hyperscaler credit to finance: TeraWulf's US$5.25bn notes due 2031 for a 401 MW campus leased to Anthropic for 20 years lean on Google, which offers a lease-termination fee rather than a guarantee of the notes",
+      "TeraWulf; Blockspace",
+      "https://finviz.com/news/433048/terawulf-inc-announces-proposed-offering-of-525-billion-of-senior-secured-notes-to-finance-justified-data-campus",
+      "Dec 2026",
+      "https://blockspace.media/insight/terawulf-anthropic-kentucky-campus-debt/"
      ],
      [
       "Builders carry the delivery risk: Nscale paused its Anthropic-linked US campus pending financing, and Anthropic can reportedly terminate if the site is not financed or delivered",
@@ -615,7 +616,7 @@
  },
  "evidence_note": [
   "Facts are drawn from Vantage internal tracking and research, TMT Finance* and public sources; public sources are linked. * marks subscription content.",
-  "Verification (Auditor v0.4): load-bearing public claims were checked at source on 13 Dec 2026 (Wood Mackenzie via Intelligent CIO, datacenterHawk, Cushman & Wakefield, Transgrid, NST, Developing Telecoms, Reuters via WHTC, The Edge, Mingtiandi, Fortune, The Tech Capital, Kitco/Reuters, Light Reading, Korea Times, Shulman, Moody's, GCN citing Bloomberg, AI Weekly citing The Information; TIKR on Anthropic initiations). EXAGON Research is secondary analysis; its figures are reported as it attributes them to filings and outlets, not checked at the filing. Other public examples are as reported by the named outlet; WSJ (paywalled; the timing point is corroborated by Moody's) and Morgan Stanley Research (slide seen via a social post) are Reported, and both concern US neoclouds. Internal examples follow the Vantage tracker as of 2026 YTD.",
+  "Verification (Auditor v0.4): load-bearing public claims were checked at source on 13 Dec 2026 (Wood Mackenzie via Intelligent CIO, datacenterHawk, Cushman & Wakefield, Transgrid, NST, Developing Telecoms, Reuters via WHTC, The Edge, Mingtiandi, Fortune, The Tech Capital, Kitco/Reuters, Light Reading, Korea Times, Shulman, Moody's, GCN citing Bloomberg, AI Weekly citing The Information; TIKR on Anthropic initiations; TeraWulf release, 14 Dec). EXAGON Research is secondary analysis; its figures are reported as it attributes them to filings and outlets, not checked at the filing. Other public examples are as reported by the named outlet; WSJ (paywalled; the timing point is corroborated by Moody's) and Morgan Stanley Research (slide seen via a social post) are Reported, and both concern US neoclouds. Internal examples follow the Vantage tracker as of 2026 YTD.",
   "Caveats: Malaysia's MYR89.64/kW load charge is from press reports citing Bernama, not the Energy Commission notice. Anthropic's Donghae commitment is a reported non-binding letter of intent; Anthropic–NTT DATA Osaka is in talks. Japan's subsidy is reported at up to 50% for fully decarbonised data centres; other rates vary by source. Australian causer-pays and 'use it or pay for it' items are proposals under consultation."
  ],
  "qa": [

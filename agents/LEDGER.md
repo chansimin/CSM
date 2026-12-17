@@ -49,3 +49,4 @@ Live view: Punch's agent hotel (Coach's room). Level = major version.
 | 14 Dec 2026 | Punch | 0.5 → 0.5.1 | Inlined house rules, brief template and intake methods (claude.ai sync carried SKILL.md only) | Health check |
 | 16 Dec 2026 | Punch / Scout / Strategist | 0.5.1 → 0.5.2 | X views tracker: accounts, views log V1–V6, question bank, sentiment gauge; Strategist red team uses it | User |
 | 16 Dec 2026 | Punch / Librarian | Punch 0.5.2 → 1.0; Librarian 0.2 → 1.0 | Peer model with contract; four playbooks inline in Punch; intake, X tracker and gauge to Librarian; sub-agents Checker, Researchers, Coach; SYSTEM v4 | User (P1) |
+| 17 Dec 2026 | Librarian / Punch | 1.0 → 1.1 each | Lease deal framework (9 deal-card blocks, 6 flag rules, 7 lessons) and tracker (comps table), public facts only; playbooks use it | User |
